@@ -1,26 +1,14 @@
-import { useState, useEffect } from 'react';
+import { useSyncExternalStore } from 'react';
 
 export const useMediaQuery = (query) => {
-  const [matches, setMatches] = useState(false);
-
-  useEffect(() => {
+  const subscribe = (callback) => {
     const media = window.matchMedia(query);
-    
-    // Set initial value
-    setMatches(media.matches);
+    media.addEventListener('change', callback);
+    return () => media.removeEventListener('change', callback);
+  };
 
-    // Create event listener
-    const listener = (event) => {
-      setMatches(event.matches);
-    };
+  const getSnapshot = () => window.matchMedia(query).matches;
+  const getServerSnapshot = () => false;
 
-    // Start listening for changes
-    media.addEventListener('change', listener);
-
-    return () => {
-      media.removeEventListener('change', listener);
-    };
-  }, [query]);
-
-  return matches;
+  return useSyncExternalStore(subscribe, getSnapshot, getServerSnapshot);
 };
