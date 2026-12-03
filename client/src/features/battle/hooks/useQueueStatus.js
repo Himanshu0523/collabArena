@@ -20,7 +20,7 @@ export const useQueueStatus = (queueTime) => {
     return `${secs}s`;
   };
 
-  const getQueueMessage = (status, time) => {
+  const getQueueMessage = (status) => {
     switch (status) {
       case 'searching':
         return `Searching for opponent${dots}`;
