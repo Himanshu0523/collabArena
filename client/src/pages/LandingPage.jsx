@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { 
-  Code, Swords, Trophy, Users, Zap, Globe, Shield, 
-  Terminal, Star, ArrowRight, Play, TrendingUp, Clock,
+  Code, Swords, Trophy, Users, Shield, 
+  Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -11,10 +11,6 @@ const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
   const [topPlayers, setTopPlayers] = useState([]);
   const [liveBattles, setLiveBattles] = useState(0);
-
-  useEffect(() => {
-    fetchLiveStats();
-  }, []);
 
   const fetchLiveStats = async () => {
     try {
@@ -28,15 +24,15 @@ const LandingPage = () => {
       setTopPlayers(players.slice(0, 3));
       setLiveBattles(battles.count || 0);
     } catch (error) {
-      console.log('Using fallback stats');
-      setTopPlayers([
-        { username: 'CodeMaster', rating: 2450, wins: 342 },
-        { username: 'AlgoQueen', rating: 2380, wins: 298 },
-        { username: 'DebugKing', rating: 2310, wins: 276 }
-      ]);
-      setLiveBattles(47);
+      console.error('Unable to load live landing-page statistics:', error);
+      setTopPlayers([]);
+      setLiveBattles(null);
     }
   };
+
+  useEffect(() => {
+    fetchLiveStats();
+  }, []);
 
   const features = [
     {
@@ -211,7 +207,7 @@ const LandingPage = () => {
               </div>
               <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6">
                 <Swords className="w-6 h-6 text-purple-400 mb-3" />
-                <div className="text-3xl font-bold text-white mb-1">{liveBattles}</div>
+                <div className="text-3xl font-bold text-white mb-1">{liveBattles ?? '—'}</div>
                 <div className="text-gray-400 text-sm">Live Battles Now</div>
               </div>
               <div className="bg-gray-800/50 backdrop-blur-sm border border-gray-700/50 rounded-2xl p-6">
