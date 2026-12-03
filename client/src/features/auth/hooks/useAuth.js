@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useToast } from "../../../shared/components/Toast/Toast";
+import { useToast } from "../../../shared/components/Toast/ToastContext";
 
 import {
   loginUser,
@@ -26,7 +26,7 @@ export const useAuth = () => {
   const getErrorMessage = (err, fallback) =>
     typeof err === "string" ? err : err?.message || fallback;
 
-  const getPostLoginPath = () => {
+  const getPostLoginPath = useCallback(() => {
     const requestedPath = location.state?.from?.pathname;
     if (
       typeof requestedPath === "string" &&
@@ -37,7 +37,7 @@ export const useAuth = () => {
       return requestedPath;
     }
     return "/dashboard";
-  };
+  }, [location.state]);
 
   const login = useCallback(
     async (credentials) => {
@@ -55,7 +55,7 @@ export const useAuth = () => {
         return { success: false, error: message };
       }
     },
-    [dispatch, navigate, toast, location.state]
+    [dispatch, navigate, toast, getPostLoginPath]
   );
 
   const register = useCallback(
