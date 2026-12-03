@@ -1,20 +1,20 @@
 import { Link } from 'react-router-dom';
 import { RefreshCw, Home, AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { checkAllServices, checkBackendHealth } from '../shared/services/healthCheck';
 
 const ServerErrorPage = () => {
   const [isRetrying, setIsRetrying] = useState(false);
   const [serviceStatus, setServiceStatus] = useState(null);
 
-  const checkServices = async () => {
+  const checkServices = useCallback(async () => {
     const statuses = await checkAllServices();
     setServiceStatus(statuses);
-  };
+  }, []);
 
   useEffect(() => {
     void checkServices();
-  }, []);
+  }, [checkServices]);
 
   const handleRetry = async () => {
     setIsRetrying(true);
@@ -24,7 +24,7 @@ const ServerErrorPage = () => {
       if (isHealthy) {
         window.location.reload();
       }
-    } catch (error) {
+    } catch {
       // Still down
     } finally {
       setIsRetrying(false);
