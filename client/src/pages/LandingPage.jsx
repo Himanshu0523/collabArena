@@ -5,35 +5,10 @@ import {
   Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
-import { useState, useEffect, useCallback } from 'react';
+
 
 const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
-  const [topPlayers, setTopPlayers] = useState([]);
-  const [liveBattles, setLiveBattles] = useState(0);
-
-  const fetchLiveStats = useCallback(async () => {
-    try {
-      const [playersRes, battlesRes] = await Promise.all([
-        fetch('/api/leaderboard/top?limit=3'),
-        fetch('/api/battles/live-count')
-      ]);
-      const players = await playersRes.json();
-      const battles = await battlesRes.json();
-      
-      setTopPlayers(players.slice(0, 3));
-      setLiveBattles(battles.count || 0);
-    } catch (error) {
-      console.error('Unable to load live landing-page statistics:', error);
-      setTopPlayers([]);
-      setLiveBattles(null);
-    }
-  }, []);
-
-  useEffect(() => {
-    void fetchLiveStats();
-  }, [fetchLiveStats]);
-
   const features = [
     {
       icon: <Swords className="w-6 h-6" />,
