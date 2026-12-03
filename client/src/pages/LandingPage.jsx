@@ -9,6 +9,8 @@ import {
 
 const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
+  const liveBattles = null;
+  const topPlayers = [];
   const features = [
     {
       icon: <Swords className="w-6 h-6" />,
@@ -207,8 +209,8 @@ const LandingPage = () => {
             <div className="flex items-center gap-3">
               <Crown className="w-8 h-8 text-yellow-400" />
               <div>
-                <h3 className="text-white font-bold text-lg">Season 5 Champions</h3>
-                <p className="text-gray-400 text-sm">Current top performers</p>
+                <h3 className="text-white font-bold text-lg">Leaderboard</h3>
+                <p className="text-gray-400 text-sm">Live rankings appear when leaderboard data is available</p>
               </div>
             </div>
             <div className="flex items-center gap-6">
