@@ -1,7 +1,7 @@
 import { useNavigate } from 'react-router-dom';
 import Button from '@/shared/components/Button/Button';
 
-export default function RematchButton({ battleId }) {
+export default function RematchButton() {
   const navigate = useNavigate();
 
   const handleRematch = () => {
