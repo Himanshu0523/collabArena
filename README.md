@@ -1,633 +1,516 @@
+# ⚔️ CodeCollab Arena
+
 <p align="center">
-  <picture>
-    <source media="(prefers-color-scheme: dark)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=40&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=800&lines=⚔️+CODECOLLAB+ARENA;WHERE+CODE+MEETS+COMBAT;BUILD+%C2%B7+BATTLE+%C2%B7+CONQUER" />
-    <source media="(prefers-color-scheme: light)" srcset="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=40&duration=3000&pause=1000&color=1D4ED8&center=true&vCenter=true&width=800&lines=⚔️+CODECOLLAB+ARENA;WHERE+CODE+MEETS+COMBAT;BUILD+%C2%B7+BATTLE+%C2%B7+CONQUER" />
-    <img alt="CodeCollab Arena" src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=40&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=800&lines=⚔️+CODECOLLAB+ARENA;WHERE+CODE+MEETS+COMBAT;BUILD+%C2%B7+BATTLE+%C2%B7+CONQUER" />
-  </picture>
+  <img src="https://readme-typing-svg.demolab.com?font=Fira+Code&weight=800&size=36&duration=3000&pause=1000&color=3B82F6&center=true&vCenter=true&width=800&lines=CODECOLLAB+ARENA;WHERE+CODE+MEETS+COMPETITION;BUILD+%C2%B7+BATTLE+%C2%B7+IMPROVE" alt="CodeCollab Arena animated heading" />
 </p>
 
 <p align="center">
-  <img src="https://img.shields.io/badge/Architecture-Microservices-3B82F6?style=for-the-badge&logo=microgen&logoColor=white" />
-  <img src="https://img.shields.io/badge/Real--time-WebSocket-10B981?style=for-the-badge&logo=socket.io&logoColor=white" />
-  <img src="https://img.shields.io/badge/AI-Powered-8B5CF6?style=for-the-badge&logo=openai&logoColor=white" />
+  <b>A competitive programming and real-time collaboration platform for developers.</b>
+</p>
+
+<p align="center">
+  <img src="https://img.shields.io/badge/Architecture-Microservices-3B82F6?style=for-the-badge" />
+  <img src="https://img.shields.io/badge/Real--Time-Socket.IO-10B981?style=for-the-badge&logo=socket.io&logoColor=white" />
+  <img src="https://img.shields.io/badge/AI-Coach-8B5CF6?style=for-the-badge" />
   <img src="https://img.shields.io/badge/License-MIT-yellow?style=for-the-badge" />
 </p>
 
 <p align="center">
-  <a href="https://github.com/yourusername/codecollab-arena/stargazers">
-    <img src="https://img.shields.io/github/stars/yourusername/codecollab-arena?style=social" alt="GitHub stars" />
+  <a href="https://github.com/Himanshu0523/collabArena/stargazers">
+    <img src="https://img.shields.io/github/stars/Himanshu0523/collabArena?style=social" alt="GitHub stars" />
   </a>
-  <a href="https://github.com/yourusername/codecollab-arena/network/members">
-    <img src="https://img.shields.io/github/forks/yourusername/codecollab-arena?style=social" alt="GitHub forks" />
+  <a href="https://github.com/Himanshu0523/collabArena/network/members">
+    <img src="https://img.shields.io/github/forks/Himanshu0523/collabArena?style=social" alt="GitHub forks" />
   </a>
-  <a href="https://github.com/yourusername/codecollab-arena/issues">
-    <img src="https://img.shields.io/github/issues/yourusername/codecollab-arena?style=social" alt="GitHub issues" />
+  <a href="https://github.com/Himanshu0523/collabArena/issues">
+    <img src="https://img.shields.io/github/issues/Himanshu0523/collabArena" alt="GitHub issues" />
   </a>
 </p>
 
-<br />
+---
 
-<div align="center">
-  <table>
-    <tr>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Gem%20Stone.png" width="60" />
-        <br /><strong>Real-time Battles</strong>
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Brain.png" width="60" />
-        <br /><strong>AI Socratic Coach</strong>
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Magnifying%20Glass%20Tilted%20Left.png" width="60" />
-        <br /><strong>Spectator Mode</strong>
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Chart%20Increasing.png" width="60" />
-        <br /><strong>ELO Ranking</strong>
-      </td>
-      <td align="center">
-        <img src="https://raw.githubusercontent.com/Tarikul-Islam-Anik/Animated-Fluent-Emojis/master/Emojis/Objects/Locked%20with%20Key.png" width="60" />
-        <br /><strong>Secure Sandbox</strong>
-      </td>
-    </tr>
-  </table>
-</div>
+## 🎯 Overview
+
+**CodeCollab Arena** is a competitive coding platform where developers battle each other on programming problems in real time, get guidance from an AI coach, and track their progress through rankings.
+
+Instead of practising in isolation, players are matched against opponents of similar skill, see live battle events, and learn from post-battle feedback.
+
+| Feature                | Purpose                                                 |
+| ---------------------- | ------------------------------------------------------- |
+| ⚔️ Real-Time Battles | Solve the same problem head-to-head in a timed room     |
+| 🔄 Live Code Sync      | Synchronize code updates between connected users        |
+| 🤖 AI Socratic Coach   | Contextual hints that guide rather than give answers    |
+| 👁️ Spectator Mode    | Watch supported live battles (read-only)                |
+| 🏆 ELO Leaderboard     | Skill-based ranking and matchmaking                     |
+| 🚀 Code Execution      | Evaluate submissions in an isolated sandbox (Judge0 CE) |
+| 📊 Analytics           | Understand your progress over time                      |
 
 ---
 
-## 🎯 The Vision
+## 🚦 Project Status
+
+This project is **under active development**. The architecture below describes the target design; not every part is finished.
+
+| Area                                                                   | Status                                                                      |
+| ---------------------------------------------------------------------- | --------------------------------------------------------------------------- |
+| Auth: `POST /register`, `POST /login`, `GET /me`, JWT middleware | ✅ Implemented                                                              |
+| Frontend auth flow (Redux thunks, Axios, protected routes)             | ✅ Implemented                                                              |
+| Token refresh (`/refresh-token`)                                     | ⚠️ Client handling exists, **backend endpoint not yet implemented** |
+| OAuth (GitHub / Google)                                                | 🔜 Planned                                                                  |
+| Battles, matchmaking, execution, leaderboard, AI coach, tournaments    | 🚧 In progress / planned                                                    |
+
+See [`TODO.md`](./TODO.md) for the working task list. Please update the table above as features land.
+
+---
+
+## 📁 Repository Structure
+
+```text
+collabArena/
+├── backend/             # API gateway, microservices, shared middleware
+├── client/              # React frontend (Vite)
+├── Concept_learn.md     # Concept notes
+├── TODO.md              # Task tracking
+├── client-design.txt    # Frontend design notes
+├── new_learning.txt     # Learning notes
+└── README.md
+```
+
+---
+
+## 🏛️ Architecture
+
+The platform follows a microservice design behind a single API gateway. This is the logical architecture; confirm each service's status in the table above.
+
+```mermaid
+flowchart TB
+    U["Players / Spectators / Admins"]
+
+    subgraph CLIENT["Frontend (React 18)"]
+        UI["React Application"]
+        STATE["Redux Toolkit + React Query"]
+        SOCKET["Socket.IO Client"]
+    end
+
+    subgraph EDGE["API Gateway :5000"]
+        GW["Routing"]
+        RL["Rate Limiting"]
+        SEC["CORS + Helmet"]
+    end
+
+    subgraph SERVICES["Microservices"]
+        AUTH["Auth :5001"]
+        USER["User :5002"]
+        BATTLE["Battle :5003"]
+        EXEC["Execution :5004"]
+        LEADER["Leaderboard :5005"]
+        AI["AI Coach :5006"]
+        PROBLEM["Problems :5007"]
+        MATCH["Matchmaking :5008"]
+        TOURN["Tournament :5009"]
+        NOTIFY["Notification :5010"]
+    end
+
+    subgraph DATA["Data and Infrastructure"]
+        MONGO[("MongoDB")]
+        REDIS[("Redis")]
+        QUEUE["BullMQ Jobs"]
+        SANDBOX["Judge0 CE Sandbox"]
+    end
+
+    U --> UI
+    UI --> STATE
+    UI --> SOCKET
+    STATE --> GW
+    SOCKET --> BATTLE
+
+    GW --> RL --> SEC
+    SEC --> AUTH
+    SEC --> USER
+    SEC --> BATTLE
+    SEC --> EXEC
+    SEC --> LEADER
+    SEC --> AI
+    SEC --> PROBLEM
+    SEC --> MATCH
+    SEC --> TOURN
+    SEC --> NOTIFY
+
+    AUTH --> MONGO
+    USER --> MONGO
+    BATTLE --> MONGO
+    BATTLE --> REDIS
+    PROBLEM --> MONGO
+    TOURN --> MONGO
+    MATCH --> REDIS
+    LEADER --> REDIS
+    AI --> QUEUE
+    EXEC --> SANDBOX
+```
+
+### Service responsibilities
+
+| Service      | Port | Responsibility                                  |
+| ------------ | ---- | ----------------------------------------------- |
+| API Gateway  | 5000 | Routing, rate limiting, CORS, security headers  |
+| Auth         | 5001 | Registration, login, JWT issuing and validation |
+| User         | 5002 | Profiles, stats, battle history                 |
+| Battle       | 5003 | Battle rooms and real-time events (WebSocket)   |
+| Execution    | 5004 | Submission orchestration via Judge0 CE          |
+| Leaderboard  | 5005 | ELO rankings (Redis sorted sets)                |
+| AI Coach     | 5006 | Hints, explanations, post-battle feedback       |
+| Problems     | 5007 | Problems and test cases                         |
+| Matchmaking  | 5008 | ELO-based opponent matching                     |
+| Tournament   | 5009 | Tournaments and brackets                        |
+| Notification | 5010 | User notifications and events                   |
+
+---
+
+## 🔄 Real-Time Battle Lifecycle
+
+1. Players join the matchmaking queue.
+2. Matchmaking pairs players with similar ELO (±100 threshold).
+3. A battle room is created.
+4. Players (and spectators) connect to the room over Socket.IO.
+5. Code updates are synchronized through Redis Pub/Sub.
+6. Players submit solutions.
+7. The execution service runs them in Judge0 CE.
+8. Results are returned, the winner is determined, and ELO is updated.
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor A as Player A
+    actor B as Player B
+    actor S as Spectator
+    participant M as Matchmaking
+    participant WS as Battle Service
+    participant R as Redis Pub/Sub
+    participant E as Execution Service
+    participant J as Judge0 CE
+    participant DB as MongoDB
+
+    A->>M: join_queue
+    B->>M: join_queue
+    M->>M: Find compatible opponent
+    M-->>A: match_found
+    M-->>B: match_found
+
+    A->>WS: Join room
+    B->>WS: Join room
+    S->>WS: Watch room (read-only)
+
+    loop During battle
+        A->>WS: code_change
+        WS->>R: Publish room update
+        R-->>WS: Broadcast to subscribers
+        WS-->>B: opponent_code
+        WS-->>S: spectator_code
+    end
+
+    A->>WS: submit_solution
+    WS->>E: Run submission
+    E->>J: Create submission
+    J-->>E: Result (tests passed, time, memory)
+    E-->>WS: Execution result
+    WS-->>A: submission_result
+    WS-->>B: opponent_submitted
+    WS->>DB: Save battle result
+    WS->>R: Update ELO in leaderboard
+```
+
+---
+
+## 🤖 AI-Assisted Learning
+
+The AI Coach is designed to help developers understand problems rather than just reveal answers: contextual hints, algorithm explanations, complexity analysis, alternative approaches, and post-submission feedback.
+
+```mermaid
+flowchart LR
+    A["Developer hits a problem"] --> B["AI receives problem context"]
+    B --> C["Targeted hint"]
+    C --> D["Developer attempts solution"]
+    D --> E["Review and feedback"]
+    E --> F["Developer learns and iterates"]
+```
+
+AI feedback supports learning; it does not replace validating code against test cases.
+
+---
+
+## 🗄️ Data Architecture
+
+**MongoDB** (persistent): users and sessions, profiles and stats, problems and test cases, battles and results, tournaments.
+
+**Redis** (fast operational data): caching, matchmaking queue (sorted sets), battle Pub/Sub, leaderboard (sorted sets), rate-limit counters, and BullMQ job queues.
+
+Redis is not a replacement for durable storage; persistent records live in MongoDB.
+
+---
+
+## 🔐 Security
+
+| Area           | Control                                          |
+| -------------- | ------------------------------------------------ |
+| Passwords      | bcrypt hashing                                   |
+| Authentication | JWT (7-day expiry) verified by shared middleware |
+| HTTP           | Helmet secure headers                            |
+| API            | Rate limiting, input validation, CORS allowlist  |
+| Secrets        | Environment variables, never committed           |
+| Code execution | Judge0 CE in isolated Docker containers          |
+
+Sandbox goals for execution: CPU and memory limits, timeouts, no network access, restricted filesystem and syscalls, non-root execution, cleanup after each run. These must be configured and tested in the real Judge0 deployment before running untrusted code in production.
+
+---
+
+## 🔑 Authentication Flow
+
+```mermaid
+sequenceDiagram
+    autonumber
+    actor User
+    participant UI as React + Redux
+    participant AX as Axios Client
+    participant GW as API Gateway
+    participant AUTH as Auth Service
+    participant DB as MongoDB
+
+    User->>UI: Submit login / register form
+    UI->>UI: useAuth() dispatches loginUser / registerUser
+    UI->>AX: authApi.login() / register()
+    AX->>GW: POST /api/auth/login or /register
+    GW->>AUTH: Proxy request
+    AUTH->>AUTH: Validate payload
+    AUTH->>DB: Find or create user
+    DB-->>AUTH: User record
+    AUTH->>AUTH: Compare / hash password (bcrypt)
+    AUTH->>AUTH: Sign JWT (7d)
+    AUTH-->>GW: { token, user }
+    GW-->>AX: Response
+    AX-->>UI: Update Redux state and localStorage
+    UI-->>User: Navigate to onboarding / dashboard
+```
+
+**Current behaviour**
+
+- The gateway maps `/api/auth/*` to `backend/services/auth-service`.
+- The auth service implements `POST /register`, `POST /login`, and `GET /me`.
+- `backend/shared/middleware.js` verifies the JWT on protected routes (`Authorization: Bearer <token>`).
+- The client stores `accessToken` and `user` in `localStorage`.
+- The client Axios instance has token-refresh handling, but the auth service does **not** yet expose `/refresh-token`.
+
+**Checklist**
+
+- [X] Registration and login
+- [X] Password hashing
+- [X] JWT verification middleware
+- [X] Protected frontend routes
+- [ ] Refresh-token endpoint
+- [ ] Role-based authorization
+- [ ] Logout and session invalidation
+- [ ] OAuth (GitHub / Google)
+
+---
+
+## 🧩 Frontend Architecture
+
+The frontend is feature-based so modules can be developed independently. Representative layout:
+
+```text
+client/
+└── src/
+    ├── main.jsx
+    ├── App.jsx
+    ├── app/
+    │   ├── router/        # AppRouter, PrivateRoute, PublicRoute, RoleBasedRoute
+    │   ├── providers/     # Redux, Query, Socket, Theme, Notification
+    │   ├── store/         # Redux Toolkit store
+    │   └── config/        # env, endpoints, constants, feature flags
+    ├── features/
+    │   ├── auth/
+    │   ├── battle/
+    │   ├── problems/
+    │   ├── code-execution/
+    │   ├── ai-coach/
+    │   ├── hybrid-analysis/
+    │   ├── spectators/
+    │   ├── leaderboard/
+    │   ├── profile/
+    │   ├── dashboard/
+    │   ├── notifications/
+    │   ├── tournaments/
+    │   ├── anti-cheat/
+    │   ├── cognitive-fingerprint/
+    │   └── analytics/
+    ├── shared/            # components, hooks, services (axios, socket), utils, constants
+    ├── layouts/           # Main, Auth, Dashboard, Arena
+    └── pages/             # Home, NotFound, ServerError
+```
+
+Some feature folders are planned and may not be populated yet.
+
+---
+
+## ⚙️ Technology Stack
+
+| Layer        | Technology              | Why                                              |
+| ------------ | ----------------------- | ------------------------------------------------ |
+| Frontend     | React 18 + Vite         | Component-based UI for real-time apps            |
+| Styling      | Tailwind CSS            | Utility-first, easy dark mode                    |
+| State        | Redux Toolkit           | Predictable state, WebSocket-friendly middleware |
+| Server state | React Query             | Data fetching and caching                        |
+| HTTP         | Axios                   | API client with interceptors                     |
+| Editor       | Monaco Editor           | VS Code engine, multi-language support           |
+| Real-time    | Socket.IO               | Rooms, auto-reconnect, long-poll fallback        |
+| Backend      | Node.js + Express       | Service runtime and routing                      |
+| Database     | MongoDB                 | Flexible schema for battle data                  |
+| Cache        | Redis                   | Sorted sets, Pub/Sub, rate limiting              |
+| Queue        | BullMQ                  | Background AI-analysis jobs                      |
+| Execution    | Judge0 CE               | Open source, Docker-isolated, many languages     |
+| Containers   | Docker / Docker Compose | Local dev and deployment                         |
+
+---
+
+## 📈 Scalability Strategy
+
+Start simple and scale based on measurements.
+
+| Stage                      | Focus                                                   |
+| -------------------------- | ------------------------------------------------------- |
+| Development                | Correctness, testing, modular code                      |
+| Production MVP             | Monitoring, backups, security, reliability              |
+| Horizontal scaling         | Load balancing, stateless services, Redis strategy      |
+| Distributed infrastructure | Multi-region, orchestration (Kubernetes), observability |
+
+Docker Compose is used for local development and small deployments, with Kubernetes as the longer-term target.
+
+**Metrics to measure before claiming capacity:** concurrent users and WebSocket connections, requests per second, p95/p99 latency, database and Redis latency, execution queue depth, execution failure rate, CPU and memory use.
+
+> No capacity or cost figures (for example "100,000 users") are claimed here until backed by load-test results.
+
+---
+
+## 🧪 Testing and Quality
+
+| Type        | Validates                                      |
+| ----------- | ---------------------------------------------- |
+| Unit        | Business logic and utilities                   |
+| Integration | API and database interactions                  |
+| Auth        | Login, registration, authorization             |
+| WebSocket   | Room membership and event delivery             |
+| Execution   | Valid, invalid, and resource-heavy submissions |
+| Load        | Concurrent users and connection stability      |
+
+Run only the scripts defined in each package's `package.json`:
+
+```bash
+npm run lint
+npm test
+npm run build
+```
+
+---
+
+## 🚀 Getting Started
+
+### Prerequisites
+
+- Node.js (LTS recommended) and npm
+- Git
+- MongoDB (local or Atlas)
+- Redis
+- Docker (for Judge0 CE and local infrastructure)
+
+### 1. Clone
+
+```bash
+git clone https://github.com/Himanshu0523/collabArena.git
+cd collabArena
+```
+
+### 2. Install dependencies
+
+```bash
+# Frontend
+cd client
+npm install
+
+# Backend: repeat for the gateway and each service you want to run
+cd ../backend
+# e.g. cd services/auth-service && npm install
+```
+
+### 3. Configure environment variables
+
+Copy each package's example env file (if present) and fill in real values:
+
+```env
+NODE_ENV=development
+PORT=5000
+
+MONGODB_URI=your_mongodb_connection_string
+REDIS_URL=your_redis_connection_string
+
+JWT_SECRET=your_secure_random_secret
+CLIENT_URL=http://localhost:5173
+```
+
+Variable names must match what each service actually reads. **Never commit real credentials.**
+
+### 4. Run
+
+Start the gateway and the services you need, then the frontend:
+
+```bash
+npm run dev
+```
+
+Use this only in packages that define a `dev` script.
+
+---
+
+## 🌱 Roadmap
+
+- [X] Auth service (register, login, `/me`) and frontend auth flow
+- [ ] Refresh-token endpoint
+- [ ] Battle rooms and reliable reconnection
+- [ ] ELO matchmaking
+- [ ] Judge0 execution integration and sandbox hardening
+- [ ] AI coach workflows
+- [ ] Leaderboard and tournaments
+- [ ] Test coverage and CI
+- [ ] Health checks and observability
+- [ ] Load testing and deployment automation
+
+---
+
+## 🤝 Contributing
+
+Contributions, bug reports, and ideas are welcome.
+
+1. Fork the repository.
+2. Create a feature branch: `git checkout -b feature/your-feature`
+3. Make your changes and run the available checks.
+4. Commit: `git commit -m "feat: describe your change"`
+5. Push and open a pull request.
+
+Please don't commit `.env` files, build output, or `node_modules`.
+
+---
+
+## 📄 License
+
+Released under the MIT License. See [`LICENSE`](./LICENSE).
+
+---
+
+## 👨‍💻 Author
+
+**Himanshu Satpute** · [@Himanshu0523](https://github.com/Himanshu0523)
+
+---
 
 <p align="center">
-  <b>CodeCollab Arena</b> is not another coding platform.<br />
-  It's a <b>real-time competitive programming colosseum</b> where developers battle, learn from AI, and build their coding legacy.
+  <b>⚔️ CodeCollab Arena</b><br />
+  <i>Build. Battle. Improve.</i>
 </p>
-
-```mermaid
-mindmap
-  root((CodeCollab Arena))
-    Real-time Battles
-      Live Code Sync
-      WebSocket Rooms
-      ELO Matchmaking
-    AI Intelligence
-      Socratic Coach
-      Hybrid Solution Generator
-      Cognitive Fingerprint
-    Community
-      Spectator Mode
-      Global Leaderboard
-      Tournaments
-    Infrastructure
-      10 Microservices
-      1 API Gateway
-      Docker Containers
-      Horizontal Scaling
-```
-
----
-
-## 📐 The Grand Architecture
-
-> **Click on any diagram to zoom in. Every component is designed for infinite horizontal scaling.**
-
-### 🏛️ System Architecture — The Big Picture
-
-This is the entire battlefield, from the user's browser down to the deepest database shard.
-
-```mermaid
-graph TB
-    subgraph ClientLayer["🌐 Client Layer"]
-        direction LR
-        Browser1["🖥️ Player A<br/>Browser"]
-        Browser2["🖥️ Player B<br/>Browser"]
-        Browser3["👁️ Spectator<br/>Browser"]
-        BrowserN["🛡️ Admin<br/>Browser"]
-    end
-
-    subgraph CDN["☁️ CloudFlare CDN"]
-        StaticAssets["Static Assets<br/>DDoS Protection"]
-    end
-
-    subgraph FrontendLayer["🎨 Frontend Layer - React 18"]
-        direction TB
-        subgraph Providers["Provider Ecosystem"]
-            ReduxProvider["🔴 Redux<br/>Store"]
-            QueryProvider["🟠 React<br/>Query"]
-            SocketProvider["🟢 Socket.io<br/>Client"]
-            ThemeProvider["🔵 Theme<br/>Context"]
-            NotifProvider["🟣 Notification<br/>System"]
-        end
-        subgraph Features["16 Feature Modules"]
-            AuthMod["🔐 Auth"]
-            BattleMod["⚔️ Battle"]
-            ProblemMod["📚 Problems"]
-            AIMod["🤖 AI Coach"]
-            LeaderMod["🏆 Leaderboard"]
-        end
-    end
-
-    subgraph GatewayLayer["🚪 API Gateway Layer"]
-        Gateway["API Gateway<br/>Port 5000"]
-        RateLimit["Rate Limiter"]
-        CorsProtect["CORS Protection"]
-        HelmetSec["Helmet Security"]
-    end
-
-    subgraph ServiceLayer["⚙️ Microservice Mesh"]
-        direction LR
-        AuthSvc["🔐 Auth<br/>:5001"]
-        UserSvc["👤 User<br/>:5002"]
-        BattleSvc["⚔️ Battle<br/>:5003<br/>WebSocket"]
-        ExecSvc["🚀 Execution<br/>:5004"]
-        LeaderSvc["🏆 Leaderboard<br/>:5005"]
-        AISvc["🤖 AI Coach<br/>:5006"]
-        ProblemSvc["📚 Problems<br/>:5007"]
-        MatchSvc["🎯 Matchmaking<br/>:5008"]
-        TournSvc["🏟️ Tournament<br/>:5009"]
-        NotifSvc["📢 Notification<br/>:5010<br/>WebSocket"]
-    end
-
-    subgraph DataLayer["💾 Data Persistence Layer"]
-        direction TB
-        subgraph MongoCluster["MongoDB Cluster"]
-            AuthDB["auth-db"]
-            UserDB["users-db"]
-            BattleDB["battles-db"]
-            ProblemDB["problems-db"]
-        end
-        subgraph RedisCluster["Redis Cluster"]
-            CacheLayer["Cache Layer"]
-            PubSub["Pub/Sub"]
-            LeaderboardSet["Leaderboard<br/>Sorted Sets"]
-            JobQueue["Job Queue<br/>BullMQ"]
-        end
-        subgraph Sandbox["🐳 Judge0 CE Sandbox"]
-            DockerContainer["Isolated Container<br/>CPU: 5s | Mem: 256MB"]
-        end
-    end
-
-    Browser1 --> CDN
-    Browser2 --> CDN
-    Browser3 --> CDN
-    BrowserN --> CDN
-    CDN --> FrontendLayer
-    FrontendLayer --> GatewayLayer
-    GatewayLayer --> FrontendLayer
-    GatewayLayer --> ServiceLayer
-    ServiceLayer --> DataLayer
-```
-
----
-
-### 🔄 The Real-Time Heartbeat
-
-This is where the magic happens. Watch how code flows between players in milliseconds.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor PlayerA as 🎮 Player A
-    participant BattleWS as ⚔️ Battle Service<br/>(WebSocket :5003)
-    participant Redis as ⚡ Redis<br/>Pub/Sub
-    participant Judge0 as 🐳 Judge0 CE<br/>Sandbox
-    participant MongoDB as 💾 MongoDB
-    actor PlayerB as 🎮 Player B
-    actor Spectator as 👁️ Spectator
-
-    Note over PlayerA,PlayerB: 🔍 Match Found! Battle Room "room_xyz" Created
-
-    PlayerA->>BattleWS: Join Room "room_xyz"
-    PlayerB->>BattleWS: Join Room "room_xyz"
-    Spectator->>BattleWS: Watch Room "room_xyz" (Read-Only)
-
-    Note over PlayerA,PlayerB: ⏱️ Battle Starts! Timer: 30:00
-
-    loop Live Code Sync
-        PlayerA->>BattleWS: `code_change` event
-        BattleWS->>Redis: Publish "room_xyz:code_update"
-        Redis->>BattleWS: Broadcast to subscribers
-        BattleWS->>PlayerB: `opponent_code` event
-        BattleWS->>Spectator: `spectator_code` event
-    end
-
-    PlayerA->>BattleWS: `submit_solution` event
-    BattleWS->>Judge0: POST /submissions (code, language, testcases)
-    Judge0->>Judge0: 🐳 Docker Container Executes
-    Judge0-->>BattleWS: Result: {passed: 8/10, time: 0.23s}
-
-    par Notify Players
-        BattleWS->>PlayerA: `submission_result` event
-        BattleWS->>PlayerB: `opponent_submitted` event
-        BattleWS->>Spectator: `spectator_update` event
-    and Store Result
-        BattleWS->>MongoDB: Save Battle Round Result
-    end
-
-    Note over PlayerA,PlayerB: ⚡ Battle Ends! Winner Determined
-
-    BattleWS->>Redis: ZADD leaderboard ELO_score
-    BattleWS->>MongoDB: Save Final Battle Record
-    BattleWS->>PlayerA: `battle_ended` (Win/Loss, ELO Change)
-    BattleWS->>PlayerB: `battle_ended` (Win/Loss, ELO Change)
-```
-
----
-
-### 🗄️ Data Layer — Where Information Lives
-
-```mermaid
-graph TB
-    subgraph DataPersistence["💾 Data Persistence Layer"]
-        direction TB
-
-        subgraph MongoDB["🍃 MongoDB Cluster - Permanent Storage"]
-            AuthDocs["🔐 Auth DB<br/>━━━━━━━━━<br/>Users<br/>Refresh Tokens<br/>Sessions"]
-            UserDocs["👤 Users DB<br/>━━━━━━━━━<br/>Profiles<br/>Stats<br/>Battle History"]
-            BattleDocs["⚔️ Battles DB<br/>━━━━━━━━━<br/>Active Battles<br/>Results<br/>Chat Messages"]
-            ProblemDocs["📚 Problems DB<br/>━━━━━━━━━<br/>Problems<br/>Test Cases<br/>Official Solutions"]
-            TournDocs["🏟️ Tournaments DB<br/>━━━━━━━━━<br/>Events<br/>Brackets<br/>Results"]
-        end
-
-        subgraph Redis["⚡ Redis Cluster - Real-time Data"]
-            CacheMem["💨 Cache Layer<br/>━━━━━━━━━<br/>User Sessions<br/>Problem Cache<br/>API Responses"]
-            PubSubMem["📡 Pub/Sub<br/>━━━━━━━━━<br/>Battle Rooms<br/>Chat Channels<br/>Notifications"]
-            LeaderMem["🏆 Leaderboard<br/>━━━━━━━━━<br/>ELO Scores<br/>Weekly Ranks<br/>Daily Ranks"]
-            QueueMem["📨 Job Queue (BullMQ)<br/>━━━━━━━━━<br/>AI Analysis Jobs<br/>Email Tasks<br/>Batch Processing"]
-            RateMem["🛡️ Rate Limiting<br/>━━━━━━━━━<br/>IP Throttling<br/>User Limits<br/>API Keys"]
-        end
-
-        subgraph Judge0["🐳 Judge0 CE - Code Execution Sandbox"]
-            DockerBox["Docker Container<br/>━━━━━━━━━━━<br/>CPU Limit: 5s<br/>Memory Limit: 256MB<br/>Disk Limit: 10MB<br/>No Network Access<br/>No Fork/Exec<br/>seccomp Filters"]
-        end
-    end
-
-    MongoDB -.->|Async Backup| Redis
-```
-
----
-
-### 🔒 Security Fortress — 4 Layers of Defense
-
-```mermaid
-graph LR
-    subgraph Layer1["🛡️ Layer 1: Network Perimeter"]
-        HTTPS["🔒 HTTPS/TLS<br/>Encryption"]
-        CloudFlare["☁️ CloudFlare<br/>DDoS Shield"]
-        RateLimit["⏱️ Rate Limiting<br/>100 req/min"]
-        CORS["🚫 CORS<br/>Whitelist Only"]
-    end
-
-    subgraph Layer2["🛡️ Layer 2: Application Shield"]
-        JWT["🔑 JWT Validation<br/>Every Request"]
-        Helmet["⛑️ Helmet.js<br/>Secure Headers"]
-        InputSan["🧹 Input Sanitization<br/>XSS Protection"]
-        CSP["📜 Content Security<br/>Policy"]
-    end
-
-    subgraph Layer3["🛡️ Layer 3: Code Execution Vault"]
-        Isolation["🐳 Docker<br/>Container Isolation"]
-        Cgroups["📊 cgroups v2<br/>Resource Limits"]
-        Seccomp["🔐 seccomp<br/>Syscall Filters"]
-        NoNetwork["🚫 No Network<br/>Access"]
-    end
-
-    subgraph Layer4["🛡️ Layer 4: Authentication Fort"]
-        Bcrypt["🧂 bcrypt<br/>12 Rounds"]
-        OAuth["🔗 OAuth2<br/>GitHub/Google"]
-        Session["📋 Session<br/>Management"]
-        Refresh["🔄 Token<br/>Refresh"]
-    end
-
-    Layer1 --> Layer2 --> Layer3 --> Layer4
-```
-
----
-
-## 🏗️ Frontend Component Architecture — Feature-Based Design
-
-This is how we organize 16 independent features that teams can work on simultaneously without conflicts.
-
-```
-src/
-├── main.jsx                           # 🚀 Entry Point
-│
-├── App.jsx                            # 🧬 Root Component
-│   ├── <ErrorBoundary />              #    Catches render errors gracefully
-│   ├── <ReduxProvider />              #    Global state management
-│   ├── <QueryProvider />              #    Server state & caching
-│   ├── <SocketProvider />             #    Real-time WebSocket context
-│   ├── <ThemeProvider />              #    Dark/Light/System theme
-│   ├── <NotificationProvider />       #    Toast & alert system
-│   └── <AppRouter />                  #    Route definitions
-│
-├── app/
-│   ├── router/
-│   │   ├── AppRouter.jsx              # 🧭 Main route configuration
-│   │   ├── PrivateRoute.jsx           #    Auth guard wrapper
-│   │   ├── PublicRoute.jsx            #    Guest-only guard
-│   │   └── RoleBasedRoute.jsx         #    Admin/Moderator routes
-│   │
-│   ├── providers/                     # 🎭 Global Context Providers
-│   │   ├── ReduxProvider.jsx
-│   │   ├── QueryProvider.jsx
-│   │   ├── SocketProvider.jsx
-│   │   ├── ThemeProvider.jsx
-│   │   └── NotificationProvider.jsx
-│   │
-│   ├── store/                         # 🧠 Redux Toolkit Store
-│   │   ├── index.js                   #    Store configuration
-│   │   └── rootReducer.js             #    Combined feature reducers
-│   │
-│   └── config/
-│       ├── env.js                     #    Environment variables
-│       ├── endpoints.js               #    All API endpoints
-│       ├── constants.js               #    App-wide constants
-│       └── featureFlags.js            #    Feature toggle system
-│
-├── features/                          # 📦 Feature Modules (16 Total)
-│   │
-│   ├── auth/                          # 🔐 Authentication
-│   │   ├── api/auth.api.js
-│   │   ├── components/LoginForm.jsx
-│   │   ├── components/OAuthButtons.jsx
-│   │   ├── hooks/useAuth.js
-│   │   ├── pages/LoginPage.jsx
-│   │   └── store/authSlice.js
-│   │
-│   ├── battle/                        # ⚔️ Battle Arena
-│   │   ├── api/battle.api.js
-│   │   ├── api/matchmaking.api.js
-│   │   ├── components/
-│   │   │   ├── arena/
-│   │   │   │   ├── CodeEditor.jsx     #    Monaco Editor wrapper
-│   │   │   │   ├── ProblemPanel.jsx   #    Problem description
-│   │   │   │   ├── Timer.jsx          #    Battle countdown
-│   │   │   │   ├── Chat.jsx           #    In-battle chat
-│   │   │   │   └── OpponentPreview.jsx#    Live opponent code view
-│   │   │   ├── lobby/
-│   │   │   │   ├── QuickMatch.jsx
-│   │   │   │   ├── ChallengePlayer.jsx
-│   │   │   │   └── PracticeMode.jsx
-│   │   │   └── results/
-│   │   │       ├── BattleStats.jsx
-│   │   │       ├── ELOChange.jsx
-│   │   │       └── RematchButton.jsx
-│   │   ├── hooks/
-│   │   │   ├── useBattle.js
-│   │   │   ├── useMatchmaking.js
-│   │   │   └── useTimer.js
-│   │   ├── pages/
-│   │   │   ├── ArenaPage.jsx
-│   │   │   ├── WaitingPage.jsx
-│   │   │   └── ResultsPage.jsx
-│   │   ├── store/battleSlice.js
-│   │   └── websocket/
-│   │       ├── battleSocket.js
-│   │       └── matchSocket.js
-│   │
-│   ├── problems/                      # 📚 Problem Library
-│   ├── code-execution/                # 🚀 Code Playground
-│   ├── ai-coach/                      # 🤖 AI Socratic Coach
-│   ├── hybrid-analysis/               # 🔬 Post-Battle Analysis
-│   ├── spectators/                    # 👁️ Live Spectator Mode
-│   ├── leaderboard/                   # 🏆 Global Rankings
-│   ├── profile/                       # 👤 User Profiles
-│   ├── dashboard/                     # 📊 User Dashboard
-│   ├── notifications/                 # 🔔 Alert System
-│   ├── tournaments/                   # 🏟️ Tournament System
-│   ├── anti-cheat/                    # 🛡️ Fair Play System
-│   ├── cognitive-fingerprint/         # 🧠 Coding Pattern Tracker
-│   └── analytics/                     # 📈 Stats & Charts
-│
-├── shared/                            # 🔧 Shared Utilities
-│   ├── components/                    #    Button, Input, Modal, Card
-│   ├── hooks/                         #    useDebounce, useLocalStorage
-│   ├── services/                      #    Axios instance, Socket client
-│   ├── utils/                         #    cn(), formatters, validators
-│   └── constants/                     #    Route paths, theme tokens
-│
-├── layouts/                           # 📐 Page Layouts
-│   ├── MainLayout.jsx                 #    Public pages (Home, About)
-│   ├── AuthLayout.jsx                 #    Auth pages (Login, Register)
-│   ├── DashboardLayout.jsx            #    Dashboard sidebar layout
-│   └── ArenaLayout.jsx                #    Full-screen battle layout
-│
-└── pages/                             # 🌍 Global Pages
-    ├── HomePage.jsx
-    ├── NotFoundPage.jsx
-    └── ServerErrorPage.jsx
-```
-
----
-
-## 🔄 Authentication Flow — Frontend to Backend
-
-### 1️⃣ Authentication & Session Lifecycle
-
-**Auth pipeline summary**
-
-- Client auth pages (`LoginPage`, `RegisterPage`) submit credentials to `useAuth()`.
-- `useAuth()` dispatches Redux async thunks: `loginUser` or `registerUser`.
-- Thunks call `authApi.login()` / `authApi.register()`.
-- `authApi` uses the shared axios instance (`client/src/shared/services/axios.js`).
-- Axios sends requests to `/api/auth/*`; the API Gateway proxies these to the auth service.
-- Auth service validates payload, queries MongoDB, hashes or compares passwords, and issues a JWT.
-- Client stores `accessToken` and `user` in `localStorage` and updates Redux auth state.
-- Protected backend requests use `Authorization: Bearer <token>` and JWT middleware verifies the token.
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor Browser as 🖥️ Browser
-    participant React as React + Redux
-    participant Axios as Axios HTTP client
-    participant Gateway as 🚪 API Gateway
-    participant Auth as 🔐 Auth Service
-    participant MongoDB as 💾 MongoDB
-
-    Browser->>React: User submits login/register form
-    React->>React: useAuth() dispatches loginUser/registerUser
-    React->>Axios: POST /api/auth/login or /api/auth/register
-    Axios->>Axios: Add Authorization Bearer token if present
-    Axios->>Gateway: Send request
-    Gateway->>Auth: Proxy to /login or /register
-    Auth->>Auth: Validate payload
-    Auth->>MongoDB: Query user or create user document
-    MongoDB-->>Auth: Return user data
-    Auth->>Auth: Compare password or bcrypt hash password
-    Auth->>Auth: Generate JWT token (expires 7d)
-    Auth-->>Gateway: { token, user }
-    Gateway-->>Axios: Forward response
-    Axios-->>React: Update Redux + localStorage
-    React->>Browser: Navigate to onboarding/dashboard
-```
-
-**Notes**
-
-- `client/src/features/auth/api/authApi.js` uses `BASE_URL = '/auth'`.
-- The gateway maps `/api/auth/*` to `backend/services/auth-service`.
-- `backend/services/auth-service/index.js` implements `POST /register`, `POST /login`, and `GET /me`.
-- `backend/shared/middleware.js` verifies JWT for protected requests.
-- Client-side axios includes token refresh handling, but the auth service currently does not expose `/refresh-token` in this repo.
-
-### 2️⃣ Matchmaking & Battle Creation
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor PlayerA as 🎮 Player A (ELO: 1250)
-    participant MatchWS as 🎯 Matchmaking<br/>WebSocket :5008
-    participant Redis as ⚡ Redis<br/>Sorted Sets
-    participant BattleSvc as ⚔️ Battle<br/>Service :5003
-    actor PlayerB as 🎮 Player B (ELO: 1220)
-
-    PlayerA->>MatchWS: join_queue (ELO: 1250)
-    MatchWS->>Redis: ZADD matchmaking:queue 1250 "playerA"
-    Note over Redis: Queue: [playerB(1220), playerA(1250)]
-
-    PlayerB->>MatchWS: join_queue (ELO: 1220)
-    MatchWS->>Redis: ZADD matchmaking:queue 1220 "playerB"
-
-    loop Every 2 seconds
-        MatchWS->>Redis: ZRANGEBYSCORE queue (1200-1300) LIMIT 2
-        Redis-->>MatchWS: [playerB, playerA]
-        Note over MatchWS: ELO Difference: 30 ✓<br/>Within ±100 threshold
-    end
-
-    MatchWS->>MatchWS: MATCH FOUND!
-    MatchWS-->>PlayerA: match_found { opponent: "playerB", battleId: "battle_xyz" }
-    MatchWS-->>PlayerB: match_found { opponent: "playerA", battleId: "battle_xyz" }
-
-    MatchWS->>BattleSvc: Create Battle Room
-    BattleSvc->>Redis: Create Room "battle:xyz"
-    BattleSvc->>Redis: Pub/Sub Channel "battle:xyz:events"
-
-    PlayerA->>BattleSvc: Connect to Battle WebSocket
-    PlayerB->>BattleSvc: Connect to Battle WebSocket
-    Note over PlayerA,PlayerB: ⚔️ Battle Begins!
-```
-
-### 3️⃣ Code Submission & Execution
-
-```mermaid
-sequenceDiagram
-    autonumber
-    actor PlayerA as 🎮 Player A
-    participant BattleWS as ⚔️ Battle WebSocket
-    participant ExecSvc as 🚀 Execution Service
-    participant Judge0 as 🐳 Judge0 CE
-    participant Docker as 🐳 Docker Container
-    actor PlayerB as 🎮 Player B
-    participant MongoDB as 💾 MongoDB
-
-    PlayerA->>BattleWS: submit_solution { code, language, problemId }
-    BattleWS->>BattleWS: Validate Submission
-
-    par Broadcast to Room
-        BattleWS-->>PlayerB: opponent_submitted
-    and Execute Code
-        BattleWS->>ExecSvc: POST /api/execution/run
-        ExecSvc->>Judge0: POST /submissions
-        Judge0->>Docker: Create Container
-        Docker->>Docker: Compile & Run
-        Note over Docker: CPU: 0.23s<br/>Memory: 45MB<br/>Time Limit: 5s
-        Docker-->>Judge0: Output & Stats
-        Judge0-->>ExecSvc: { passed: 8/10, time: 0.23s, memory: 45MB }
-        ExecSvc-->>BattleWS: Execution Result
-    end
-
-    BattleWS->>MongoDB: Save Round Result
-
-    par Notify Both Players
-        BattleWS-->>PlayerA: your_result { passed: 8/10 }
-        BattleWS-->>PlayerB: opponent_result { passed: 8/10 }
-    end
-```
-
----
-
-## 📊 Technology Decision Matrix — Why We Chose What We Chose
-
-| 🎯 Decision                      | 🔄 Options Considered                                | 🏆 Chosen                       | 💡 Rationale                                                                      |
-| :------------------------------- | :--------------------------------------------------- | :------------------------------ | :-------------------------------------------------------------------------------- |
-| **Frontend Framework**     | React • Vue • Angular • Svelte                    | **React 18**              | Largest ecosystem, Concurrent Mode, best for complex SPAs with real-time features |
-| **State Management**       | Redux • Zustand • Jotai • Context API             | **Redux Toolkit**         | Predictable state, Redux DevTools, middleware for WebSocket integration           |
-| **Styling Solution**       | CSS Modules • SCSS • Styled Components • Tailwind | **Tailwind CSS**          | Utility-first, zero runtime, easy dark mode, fastest prototyping                  |
-| **Code Editor**            | Monaco • CodeMirror 6 • Ace Editor • Custom       | **Monaco Editor**         | VS Code engine, IntelliSense, 60+ language support, diff editor built-in          |
-| **Real-time Protocol**     | Socket.io • Native WebSocket • SSE • WebRTC       | **Socket.io**             | Auto-reconnect, room support, fallback to long-polling, battle-tested             |
-| **Code Execution**         | Custom Sandbox • Judge0 • Piston • Glot.io        | **Judge0 CE**             | Open-source, 60+ languages, Docker isolation, production-proven, free             |
-| **Primary Database**       | MongoDB • PostgreSQL • MySQL • CockroachDB        | **MongoDB**               | Flexible schema for rapid iteration, great for document-based battle data         |
-| **Cache & Real-time Data** | Redis • Memcached • Hazelcast • None              | **Redis**                 | Sorted Sets for leaderboards (O(log N)), Pub/Sub for real-time, BullMQ for jobs   |
-| **Message Queue**          | RabbitMQ • Apache Kafka • BullMQ • AWS SQS        | **BullMQ (Redis)**        | Simple, Redis-backed, perfect for AI analysis jobs and batch processing           |
-| **Authentication**         | Auth0 • Clerk • Firebase Auth • Custom JWT        | **Custom JWT + OAuth**    | Full control, no vendor lock-in, bcrypt hashing, refresh token rotation           |
-| **Container Runtime**      | Docker • Podman • containerd • LXC                | **Docker**                | Industry standard, largest ecosystem, Docker Compose for local dev                |
-| **Orchestration**          | K8s • Docker Swarm • Nomad • ECS                  | **Docker Compose → K8s** | Compose for MVP/small scale, K8s for production at scale                          |
-
----
-
-## 📈 Scalability Architecture — From 100 to 100,000+ Users
-
-```mermaid
-graph TB
-    subgraph Scale100["🏠 100 Users - Single Server MVP"]
-        direction LR
-        S1_App["App Server<br/>All Services"]
-        S1_Mongo["MongoDB<br/>Standalone"]
-        S1_Redis["Redis<br/>Standalone"]
-    end
-
-    subgraph Scale1000["🏢 1,000 Users - Replica Set"]
-        direction LR
-        S2_App1["App Server 1"]
-        S2_App2["App Server 2"]
-        S2_MongoP["MongoDB<br/>Primary"]
-        S2_MongoR["MongoDB<br/>Replica"]
-        S2_Redis1["Redis<br/>Sentinel"]
-    end
-
-    subgraph Scale10000["🏭 10,000 Users - Sharded Cluster"]
-        direction LR
-        S3_LB["Load Balancer"]
-        S3_App1["App 1"]
-        S3_App2["App 2"]
-        S3_App3["App 3"]
-        S3_MongoS["MongoDB<br/>Sharded"]
-        S3_RedisC["Redis<br/>Cluster"]
-    end
-
-    subgraph Scale100000["🌐 100,000+ Users - Global Distribution"]
-        direction LR
-        S4_CDN["CDN"]
-        S4_LB["Multi-Region LB"]
-        S4_K8S["Kubernetes<br/>20+ Pods"]
-        S4_MongoD["MongoDB Atlas<br/>Dedicated"]
-        S4_RedisE["Redis Enterprise"]
-    end
-
-    Scale100 --> Scale1000 --> Scale10000 --> Scale100000
-```
-
-### Capacity Planning at a Glance
-
-| 📊 Metric                       | 🏠 100 Users     | 🏢 1,000 Users        | 🏭 10,000 Users    | 🌐 100,000+ Users     |
-| :------------------------------ | :--------------- | :-------------------- | :----------------- | :-------------------- |
-| **API Instances**         | 1 (all services) | 2-3 per service       | 5-10 per service   | 20+ per service (K8s) |
-| **MongoDB**               | Standalone       | Replica Set (3 nodes) | Sharded (3 shards) | Atlas Dedicated       |
-| **Redis**                 | Standalone       | Sentinel (3 nodes)    | Cluster (6 nodes)  | Enterprise Cluster    |
-| **Battle Capacity**       | 10 concurrent    | 100 concurrent        | 1,000 concurrent   | 10,000+ concurrent    |
-| **WebSocket Connections** | 100              | 1,000                 | 10,000             | 100,000+              |
-| **Judge0 Instances**      | 1                | 3                     | 10                 | 30+ (K8s auto-scale)  |
-| **Monthly Cost**          | $0-20            | $50-100               | $200-500           | Custom/Enterprise     |
-
----
-
-## 🎯 Key Architecture Decisions — The "Why" Behind Every Choice
-
-### 1. Why Microservices Instead of a Monolith?
-
-<table>
-<tr>
-<td width="50%">
-#   c o l l a b A r e n a  
- 
