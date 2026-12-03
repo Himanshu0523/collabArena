@@ -1,44 +1,16 @@
-// features/dashboard/components/RecentBattles.jsx
-import Card from '@/shared/components/Card/Card';
-import EmptyState from '@/shared/components/EmptyState/EmptyState';
-
-const mockBattles = [
-  { id: 1, opponent: 'CodeMaster', result: 'win', score: '100-85', date: '2h ago' },
-  { id: 2, opponent: 'DevGuru', result: 'loss', score: '70-100', date: '5h ago' },
-  { id: 3, opponent: 'JSPro', result: 'win', score: '100-90', date: '1d ago' }
-];
+import Card from "@/shared/components/Card/Card";
+import EmptyState from "@/shared/components/EmptyState/EmptyState";
+import { Link } from "react-router-dom";
+import { ArrowRight, Swords } from "lucide-react";
 
 export default function RecentBattles() {
-  if (!mockBattles.length) {
-    return (
-      <Card>
-        <h3 className="text-lg font-semibold text-white mb-4">Recent Battles</h3>
-        <EmptyState icon="⚔️" title="No battles yet" description="Start your first battle!" />
-      </Card>
-    );
-  }
-
   return (
-    <Card>
-      <h3 className="text-lg font-semibold text-white mb-4">Recent Battles</h3>
-      <div className="space-y-3">
-        {mockBattles.map((battle) => (
-          <div key={battle.id} className="flex items-center justify-between p-3 bg-gray-800 rounded-lg">
-            <div>
-              <p className="text-white text-sm font-medium">{battle.opponent}</p>
-              <p className="text-gray-500 text-xs">{battle.date}</p>
-            </div>
-            <div className="text-right">
-              <p className={`text-sm font-medium ${
-                battle.result === 'win' ? 'text-green-400' : 'text-red-400'
-              }`}>
-                {battle.result.toUpperCase()}
-              </p>
-              <p className="text-gray-500 text-xs">{battle.score}</p>
-            </div>
-          </div>
-        ))}
+    <Card className="surface-card border-white/[0.07] bg-transparent p-6">
+      <div className="mb-4 flex items-center justify-between">
+        <h3 className="text-base font-bold text-white">Recent battles</h3>
+        <Link to="/arena" className="inline-flex items-center gap-1 text-xs font-semibold text-violet-300 hover:text-violet-200">Open arena <ArrowRight size={13} /></Link>
       </div>
+      <EmptyState icon={<Swords size={22} />} title="No battle history available" description="Your completed battles will appear here once battle history is connected." />
     </Card>
   );
 }

@@ -1,120 +1,104 @@
+import { useState } from "react";
 import { Link, NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { Code, ArrowRight, LogOut } from "lucide-react";
-import { useState, useEffect } from "react";
+import {
+  ArrowRight, Braces, Code2, LayoutDashboard, Menu, Swords, Trophy, X,
+} from "lucide-react";
 
 const navLinks = [
-  { to: "/dashboard", label: "Dashboard", icon: "📊" },
-  { to: "/arena", label: "Arena", icon: "⚔️" },
-  { to: "/problems", label: "Problems", icon: "📝" },
-  { to: "/leaderboard", label: "Leaderboard", icon: "🏆" },
+  { to: "/dashboard", label: "Overview", icon: LayoutDashboard },
+  { to: "/arena", label: "Arena", icon: Swords },
+  { to: "/problems", label: "Problems", icon: Braces },
+  { to: "/leaderboard", label: "Leaderboard", icon: Trophy },
 ];
+
+const linkClass = ({ isActive }) =>
+  `inline-flex items-center gap-2 rounded-xl px-3 py-2 text-sm font-medium transition-colors ${
+    isActive
+      ? "bg-violet-400/10 text-violet-200"
+      : "text-slate-400 hover:bg-white/[0.04] hover:text-white"
+  }`;
 
 export default function Navbar() {
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const displayName = user?.displayName || user?.username || user?.name || "Developer";
+  const initial = displayName.charAt(0).toUpperCase();
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-gray-900/90 backdrop-blur-xl border-b border-gray-800 shadow-xl shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-              <Code size={20} className="text-white" />
-            </div>
-            <span className="text-lg font-bold text-white tracking-tight">
-              CodeCollab Arena
-            </span>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 border-b border-white/[0.07] bg-[#090d17]/85 backdrop-blur-2xl">
+      <nav className="app-container flex h-[72px] items-center justify-between gap-4" aria-label="Main navigation">
+        <Link to="/" className="group flex shrink-0 items-center gap-3" onClick={() => setMenuOpen(false)}>
+          <span className="flex h-10 w-10 items-center justify-center rounded-[14px] border border-violet-300/20 bg-gradient-to-br from-violet-500/25 to-cyan-400/10 text-violet-200 shadow-lg shadow-violet-950/40 transition-transform group-hover:scale-105">
+            <Code2 size={21} strokeWidth={2.2} />
+          </span>
+          <span className="leading-tight">
+            <span className="block text-[15px] font-bold tracking-wide text-white">CodeCollab <span className="text-violet-300">Arena</span></span>
+            <span className="mt-0.5 block text-[9px] font-semibold uppercase tracking-[.2em] text-slate-500">Compete. Improve. Repeat.</span>
+          </span>
+        </Link>
 
-          {isAuthenticated && (
-            <div className="hidden md:flex items-center gap-6">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `text-sm transition-colors duration-150 ${
-                      isActive
-                        ? "text-white font-medium"
-                        : "text-gray-400 hover:text-white"
-                    }`
-                  }
-                >
-                  <span className="flex items-center gap-1.5">
-                    <span>{link.icon}</span>
-                    {link.label}
-                  </span>
-                </NavLink>
-              ))}
-            </div>
+        {isAuthenticated && (
+          <div className="hidden items-center gap-1 md:flex">
+            {navLinks.map(({ to, label, icon: Icon }) => (
+              <NavLink key={to} to={to} className={linkClass}>
+                <Icon size={15} strokeWidth={1.9} />
+                {label}
+              </NavLink>
+            ))}
+          </div>
+        )}
+
+        <div className="hidden items-center gap-3 md:flex">
+          {isAuthenticated ? (
+            <>
+              <Link to="/dashboard" className="flex items-center gap-2.5 rounded-xl border border-white/[0.08] bg-white/[0.035] py-1.5 pl-1.5 pr-3 transition-colors hover:border-violet-300/30 hover:bg-white/[0.06]">
+                <span className="flex h-8 w-8 items-center justify-center rounded-lg bg-gradient-to-br from-violet-500 to-indigo-600 text-sm font-bold text-white">{initial}</span>
+                <span className="max-w-32 truncate text-sm font-medium text-slate-200">{displayName}</span>
+              </Link>
+              <Link to="/logout" className="rounded-xl border border-white/10 px-3.5 py-2 text-sm font-medium text-slate-400 transition-colors hover:border-rose-400/30 hover:bg-rose-400/10 hover:text-rose-200">
+                Sign out
+              </Link>
+            </>
+          ) : (
+            <>
+              <Link to="/login" className="px-3 py-2 text-sm font-medium text-slate-400 transition-colors hover:text-white">Sign in</Link>
+              <Link to="/register" className="inline-flex items-center gap-2 rounded-xl bg-white px-4 py-2.5 text-sm font-bold text-slate-950 transition-all hover:-translate-y-0.5 hover:bg-violet-100">
+                Create account <ArrowRight size={15} />
+              </Link>
+            </>
           )}
+        </div>
 
-          <div className="flex items-center gap-3">
-            {isAuthenticated ? (
+        <button
+          type="button"
+          className="inline-flex h-10 w-10 items-center justify-center rounded-xl border border-white/10 text-slate-300 hover:bg-white/[0.06] md:hidden"
+          aria-label={menuOpen ? "Close navigation menu" : "Open navigation menu"}
+          aria-expanded={menuOpen}
+          onClick={() => setMenuOpen((open) => !open)}
+        >
+          {menuOpen ? <X size={19} /> : <Menu size={19} />}
+        </button>
+      </nav>
+
+      {menuOpen && (
+        <div className="border-t border-white/[0.07] bg-[#0b1020] px-4 py-4 shadow-2xl md:hidden">
+          <div className="mx-auto flex max-w-6xl flex-col gap-1">
+            {isAuthenticated ? navLinks.map(({ to, label, icon: Icon }) => (
+              <NavLink key={to} to={to} className={linkClass} onClick={() => setMenuOpen(false)}>
+                <Icon size={16} /> {label}
+              </NavLink>
+            )) : (
               <>
-                <button
-                  type="button"
-                  aria-label="Notifications"
-                  className="relative p-2 text-gray-400 hover:text-white transition-colors duration-150 rounded-lg hover:bg-gray-800/50"
-                >
-                  <span className="text-lg">🔔</span>
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-900" />
-                </button>
-
-                <Link to="/profile" className="flex items-center gap-3 group">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold text-white text-sm shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-                    {user?.username?.charAt(0)?.toUpperCase() || "U"}
-                  </div>
-                  <div className="hidden lg:block">
-                    <p className="text-sm font-medium text-white">
-                      {user?.username || "User"}
-                    </p>
-                    <p className="text-xs text-gray-400">
-                      {user?.role || "Developer"}
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/logout"
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
-                >
-                  <LogOut size={16} />
-                  <span className="hidden sm:inline">Sign out</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="hidden sm:block text-sm text-gray-400 hover:text-white transition-colors duration-150"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-medium rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02]"
-                >
-                  Get started <ArrowRight size={14} />
-                </Link>
+                <Link to="/#features" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm text-slate-300 hover:bg-white/5">Explore features</Link>
+                <Link to="/login" onClick={() => setMenuOpen(false)} className="rounded-xl px-3 py-3 text-sm text-slate-300 hover:bg-white/5">Sign in</Link>
+                <Link to="/register" onClick={() => setMenuOpen(false)} className="rounded-xl bg-violet-500 px-3 py-3 text-sm font-semibold text-white">Create account</Link>
               </>
             )}
+            {isAuthenticated && <Link to="/logout" onClick={() => setMenuOpen(false)} className="mt-2 rounded-xl border border-rose-400/20 px-3 py-3 text-sm text-rose-200">Sign out</Link>}
           </div>
         </div>
-      </div>
-    </nav>
+      )}
+    </header>
   );
 }
