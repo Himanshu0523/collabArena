@@ -1,7 +1,7 @@
 import { Link } from "react-router-dom";
 import { useSelector } from "react-redux";
 import {
-  ArrowRight, BarChart3, Braces, Check, Code2, Globe2, Play, ShieldCheck, Swords, Trophy, Users, Zap,
+  ArrowRight, Braces, Check, Code2, Globe2, Play, ShieldCheck, Swords, Trophy, Users, Zap,
 } from "lucide-react";
 
 const features = [
