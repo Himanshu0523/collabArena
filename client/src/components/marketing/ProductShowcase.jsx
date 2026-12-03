@@ -1,5 +1,5 @@
 import { motion } from 'framer-motion';
-import { ArrowUpRight, Braces, Code2, GitBranch, Radio, ShieldCheck, Sparkles, Trophy, Users, Zap } from 'lucide-react';
+import { ArrowUpRight, Braces, GitBranch, Radio, ShieldCheck, Sparkles, Trophy, Users, Zap } from 'lucide-react';
 import { Link } from 'react-router-dom';
 
 const modules = [
