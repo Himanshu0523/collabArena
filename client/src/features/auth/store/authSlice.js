@@ -38,6 +38,16 @@ const persistSession = (data) => {
   return user;
 };
 
+const buildRegisterPayload = (userData) => {
+  if (!userData || typeof userData !== "object") {
+    return userData;
+  }
+
+  return Object.fromEntries(
+    Object.entries(userData).filter(([key]) => key !== "confirmPassword")
+  );
+};
+
 // LOGIN
 export const loginUser = createAsyncThunk(
   "auth/login",
@@ -57,7 +67,7 @@ export const registerUser = createAsyncThunk(
   "auth/register",
   async (userData, { rejectWithValue }) => {
     try {
-      const { confirmPassword, ...registerPayload } = userData;
+      const registerPayload = buildRegisterPayload(userData);
       const data = await authApi.register(registerPayload);
       persistSession(data);
       return data;
@@ -136,41 +146,19 @@ const authSlice = createSlice({
 
     setUser: (state, action) => {
       state.user = action.payload;
-      state.isAuthenticated = Boolean(action.payload);
-      if (typeof localStorage !== "undefined") {
-        if (action.payload) {
-          localStorage.setItem("user", JSON.stringify(action.payload));
-        } else {
-          localStorage.removeItem("user");
-        }
-      }
     },
 
     setToken: (state, action) => {
       state.token = action.payload;
       state.isAuthenticated = Boolean(action.payload);
-      updateAuthToken(action.payload);
     },
 
     setCredentials: (state, action) => {
       const payload = action.payload || {};
-      const user = payload.user || null;
-      const token = payload.token || null;
-
-      state.user = user;
-      state.token = token;
-      state.isAuthenticated = Boolean(token);
+      state.user = payload.user || null;
+      state.token = payload.token || null;
+      state.isAuthenticated = Boolean(payload.token);
       state.error = null;
-
-      if (token) {
-        updateAuthToken(token);
-      }
-      if (payload.refreshToken && typeof localStorage !== "undefined") {
-        localStorage.setItem("refreshToken", payload.refreshToken);
-      }
-      if (user && typeof localStorage !== "undefined") {
-        localStorage.setItem("user", JSON.stringify(user));
-      }
     },
 
     logout: (state) => {
@@ -223,6 +211,13 @@ const authSlice = createSlice({
         state.isLoading = true;
       })
       .addCase(logoutUser.fulfilled, (state) => {
+        state.user = null;
+        state.token = null;
+        state.error = null;
+        state.isAuthenticated = false;
+        state.isLoading = false;
+      })
+      .addCase(logoutUser.rejected, (state) => {
         state.user = null;
         state.token = null;
         state.error = null;

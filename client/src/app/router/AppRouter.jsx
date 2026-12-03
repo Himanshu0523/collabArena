@@ -12,6 +12,7 @@ import Spinner from '@/shared/components/Spinner/Spinner';
 const HomePage = lazy(() => import('@/pages/HomePage'));
 const LoginPage = lazy(() => import('@/features/auth/pages/LoginPage'));
 const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage'));
+const ForgotPasswordPage = lazy(() => import("@/features/auth/pages/ForgotPasswordPage"));
 const DashboardPage = lazy(() => import('@/features/dashboard/pages/DashboardPage'));
 const ArenaLobbyPage = lazy(() => import('@/features/battle/pages/ArenaLobbyPage'));
 const WaitingRoomPage = lazy(() => import('@/features/battle/pages/WaitingRoomPage'));
@@ -39,6 +40,7 @@ export default function AppRouter() {
           <Route element={<AuthLayout />}>
             <Route path="/login" element={<LoginPage />} />
             <Route path="/register" element={<RegisterPage />} />
+            <Route path="/forgot-password" element={<ForgotPasswordPage />} />
           </Route>
         </Route>
 
