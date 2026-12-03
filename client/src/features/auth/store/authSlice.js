@@ -12,6 +12,7 @@ const getErrorMessage = (error, fallback) => {
     error?.data?.message ||
     error?.response?.data?.message ||
     error?.response?.data?.error;
+
   return Array.isArray(message) ? message[0] : message || fallback;
 };
 
@@ -19,25 +20,25 @@ const persistSession = (data) => {
   if (!data?.token) {
     throw new Error("Authentication response did not contain an access token.");
   }
-  updateAuthToken(data.token);
-  if (data.refreshToken) localStorage.setItem("refreshToken", data.refreshToken);
-  if (data.user) localStorage.setItem("user", JSON.stringify(data.user));
-};
 
-<<<<<<< HEAD
-const buildRegisterPayload = (userData) => {
-  if (!userData || typeof userData !== "object") {
-    return userData;
+  updateAuthToken(data.token);
+
+  if (data.refreshToken) {
+    localStorage.setItem("refreshToken", data.refreshToken);
   }
 
-  return Object.fromEntries(
-    Object.entries(userData).filter(([key]) => key !== "confirmPassword")
-  );
+  if (data.user) {
+    localStorage.setItem("user", JSON.stringify(data.user));
+  }
 };
 
-// LOGIN
-=======
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
+const buildRegisterPayload = (userData) => {
+  if (!userData || typeof userData !== "object") return userData;
+
+  const { confirmPassword, ...payload } = userData;
+  return payload;
+};
+
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
@@ -55,13 +56,7 @@ export const registerUser = createAsyncThunk(
   "auth/register",
   async (userData, { rejectWithValue }) => {
     try {
-<<<<<<< HEAD
-      const registerPayload = buildRegisterPayload(userData);
-      const data = await authApi.register(registerPayload);
-=======
-      const { confirmPassword, ...payload } = userData;
-      const data = await authApi.register(payload);
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
+      const data = await authApi.register(buildRegisterPayload(userData));
       persistSession(data);
       return data;
     } catch (error) {
@@ -74,6 +69,7 @@ export const logoutUser = createAsyncThunk("auth/logout", async () => {
   try {
     await authApi.logout();
   } catch (error) {
+    // Local logout must still complete if the API is unavailable.
     console.warn("[AUTH] Backend logout failed:", error);
   } finally {
     clearAuthData();
@@ -87,7 +83,9 @@ export const getCurrentUser = createAsyncThunk(
       return await authApi.getCurrentUser();
     } catch (error) {
       const status = error?.status ?? error?.response?.status ?? null;
+
       if (status === 401) clearAuthData();
+
       return rejectWithValue({
         message: getErrorMessage(error, "Failed to load user."),
         status,
@@ -123,33 +121,18 @@ const authSlice = createSlice({
       state.error = action.payload;
       state.isLoading = false;
     },
-    // Reducers stay pure. Persist browser state in thunks or calling effects.
     setUser: (state, action) => {
-<<<<<<< HEAD
-      state.user = action.payload;
-=======
       state.user = action.payload || null;
-      state.isAuthenticated = Boolean(state.token && state.user);
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
     },
     setToken: (state, action) => {
-<<<<<<< HEAD
-      state.token = action.payload;
-      state.isAuthenticated = Boolean(action.payload);
-=======
       state.token = action.payload || null;
-      state.isAuthenticated = Boolean(state.token && state.user);
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
+      state.isAuthenticated = Boolean(state.token);
     },
     setCredentials: (state, action) => {
       const payload = action.payload || {};
       state.user = payload.user || null;
       state.token = payload.token || null;
-<<<<<<< HEAD
-      state.isAuthenticated = Boolean(payload.token);
-=======
-      state.isAuthenticated = Boolean(state.token && state.user);
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
+      state.isAuthenticated = Boolean(state.token);
       state.error = null;
     },
     logout: (state) => {
@@ -202,7 +185,6 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.isLoading = false;
       })
-<<<<<<< HEAD
       .addCase(logoutUser.rejected, (state) => {
         state.user = null;
         state.token = null;
@@ -210,27 +192,28 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.isLoading = false;
       })
-
-      // CURRENT USER
-=======
->>>>>>> 366320ae764067285b7f76d574f88369d7b593c1
       .addCase(getCurrentUser.pending, (state) => {
         state.isLoading = true;
         state.error = null;
       })
       .addCase(getCurrentUser.fulfilled, (state, action) => {
         state.isLoading = false;
-        state.user = action.payload?.user || action.payload?.data?.user || action.payload;
+        state.user =
+          action.payload?.user ||
+          action.payload?.data?.user ||
+          action.payload;
         state.isAuthenticated = Boolean(state.token);
         state.error = null;
       })
       .addCase(getCurrentUser.rejected, (state, action) => {
         state.isLoading = false;
+
         if (action.payload?.status === 401) {
           state.user = null;
           state.token = null;
           state.isAuthenticated = false;
         }
+
         state.error =
           action.payload?.message || action.payload || "Failed to authenticate.";
       });
