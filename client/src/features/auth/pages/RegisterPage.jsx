@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
+import { useForm, useWatch } from "react-hook-form";
 
 import Input from "@/shared/components/Input/Input";
 import Button from "@/shared/components/Button/Button";
@@ -23,17 +23,16 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const navigate = useNavigate();
   const { register: registerUser, isLoading, error: authError, clearAuthError } = useAuth();
 
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors },
   } = useForm();
 
-  const password = watch("password", "");
+  const password = useWatch({ control, name: "password", defaultValue: "" });
 
   const passwordStrength = {
     hasMinLength: password.length >= 8,
