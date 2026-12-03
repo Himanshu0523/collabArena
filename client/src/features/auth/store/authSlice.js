@@ -35,7 +35,8 @@ const persistSession = (data) => {
 const buildRegisterPayload = (userData) => {
   if (!userData || typeof userData !== "object") return userData;
 
-  const { confirmPassword, ...payload } = userData;
+  const payload = { ...userData };
+  delete payload.confirmPassword;
   return payload;
 };
 
