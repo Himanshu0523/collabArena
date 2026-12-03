@@ -1,30 +1,62 @@
-import {
-  createSlice,
-  createAsyncThunk,
-} from "@reduxjs/toolkit";
+// client/src/features/auth/store/authSlice.js
 
+import { createSlice, createAsyncThunk } from "@reduxjs/toolkit";
 import { authApi } from "../api/authApi";
+import { clearAuthData, updateAuthToken } from "@/shared/services/axios";
+
+// Safe API error extraction compatible with Axios interceptor + raw Axios errors
+const getApiErrorMessage = (error, fallback) => {
+  const payload = error?.data || error?.response?.data;
+
+  const extractedMessage =
+    (Array.isArray(payload?.message) ? payload.message[0] : payload?.message) ||
+    payload?.error ||
+    (Array.isArray(payload?.errors) ? payload.errors[0]?.message : null) ||
+    error?.response?.statusText ||
+    error?.message;
+
+  return extractedMessage || fallback;
+};
+
+// Safe JSON parser for persisted user data
+const getStoredUser = () => {
+  try {
+    const rawUser = localStorage.getItem("user");
+    return rawUser ? JSON.parse(rawUser) : null;
+  } catch (error) {
+    console.warn("[Auth] Corrupted user data in localStorage, clearing:", error);
+    localStorage.removeItem("user");
+    return null;
+  }
+};
+
+// Persist tokens and user consistently across storage keys
+const persistAuthSession = (data) => {
+  const token = data?.token || data?.accessToken;
+  const userPayload = data?.user || data;
+
+  if (token) {
+    updateAuthToken(token);
+  }
+
+  if (data?.refreshToken) {
+    localStorage.setItem("refreshToken", data.refreshToken);
+  }
+
+  if (userPayload) {
+    localStorage.setItem("user", JSON.stringify(userPayload));
+  }
+};
 
 export const loginUser = createAsyncThunk(
   "auth/login",
   async (credentials, { rejectWithValue }) => {
     try {
       const data = await authApi.login(credentials);
-
-      localStorage.setItem("accessToken", data.token);
-
-      if (data.refreshToken) {
-        localStorage.setItem("refreshToken", data.refreshToken);
-      }
-
-      const userPayload = data.user || data;
-      localStorage.setItem("user", JSON.stringify(userPayload));
-
+      persistAuthSession(data);
       return data;
     } catch (error) {
-      return rejectWithValue(
-        error.response?.data?.message || "Login failed"
-      );
+      return rejectWithValue(getApiErrorMessage(error, "Login failed"));
     }
   }
 );
@@ -35,33 +67,12 @@ export const registerUser = createAsyncThunk(
     try {
       const { confirmPassword, ...registerPayload } = userData;
       const data = await authApi.register(registerPayload);
-
-      localStorage.setItem("accessToken", data.token);
-      if (data.refreshToken) {
-        localStorage.setItem("refreshToken", data.refreshToken);
-      }
-      
-      const userPayload = data.user || data;
-      localStorage.setItem("user", JSON.stringify(userPayload));
-
+      persistAuthSession(data);
       return data;
     } catch (error) {
-      // Diagnostic tracking
-      console.error("Raw Error Object:", error);
-      console.error("Deep Register Error Payload:", error.response?.data);
-
-      // Safe Extraction: fallback from deepest data structures up to network status text
-      const errorData = error.response?.data;
-      
-      const serverErrorMessage =
-        (Array.isArray(errorData?.message) ? errorData.message[0] : errorData?.message) ||
-        errorData?.error ||
-        (errorData?.errors && errorData.errors[0]?.message) ||
-        error.response?.statusText ||
-        error.message ||
-        "Registration failed";
-
-      return rejectWithValue(serverErrorMessage);
+      return rejectWithValue(
+        getApiErrorMessage(error, "Registration failed")
+      );
     }
   }
 );
@@ -72,11 +83,9 @@ export const logoutUser = createAsyncThunk(
     try {
       await authApi.logout();
     } catch (error) {
-      console.warn("Logout API failed:", error);
+      console.warn("[Auth] Logout API failed:", error);
     } finally {
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("user");
+      clearAuthData();
     }
   }
 );
@@ -85,19 +94,29 @@ export const getCurrentUser = createAsyncThunk(
   "auth/getCurrentUser",
   async (_, { rejectWithValue }) => {
     try {
-      return await authApi.getCurrentUser();
+      const data = await authApi.getCurrentUser();
+      const userPayload = data?.user || data;
+      if (userPayload) {
+        localStorage.setItem("user", JSON.stringify(userPayload));
+      }
+      return data;
     } catch (error) {
       return rejectWithValue(
-        error.response?.data?.message || "Failed to get user"
+        getApiErrorMessage(error, "Failed to get user")
       );
     }
   }
 );
 
+const initialToken =
+  localStorage.getItem("accessToken") ||
+  localStorage.getItem("token") ||
+  null;
+
 const initialState = {
-  user: JSON.parse(localStorage.getItem("user")) || null,
-  token: localStorage.getItem("accessToken") || null,
-  isAuthenticated: !!localStorage.getItem("accessToken"),
+  user: getStoredUser(),
+  token: initialToken,
+  isAuthenticated: Boolean(initialToken),
   isLoading: false,
   error: null,
 };
@@ -123,26 +142,32 @@ const authSlice = createSlice({
     },
     setToken: (state, action) => {
       state.token = action.payload;
-      localStorage.setItem("accessToken", action.payload);
+      if (action.payload) {
+        updateAuthToken(action.payload);
+      } else {
+        clearAuthData();
+        state.isAuthenticated = false;
+      }
     },
     setCredentials: (state, action) => {
+      const token = action.payload.token || action.payload.accessToken;
       const userPayload = action.payload.user || action.payload;
-      state.user = userPayload;
-      state.token = action.payload.token;
-      state.isAuthenticated = true;
 
-      localStorage.setItem("accessToken", action.payload.token);
-      localStorage.setItem("user", JSON.stringify(userPayload));
+      state.user = userPayload;
+      state.token = token;
+      state.isAuthenticated = Boolean(token);
+      state.error = null;
+
+      persistAuthSession(action.payload);
     },
     logout: (state) => {
       state.user = null;
       state.token = null;
       state.error = null;
       state.isAuthenticated = false;
+      state.isLoading = false;
 
-      localStorage.removeItem("accessToken");
-      localStorage.removeItem("refreshToken");
-      localStorage.removeItem("user");
+      clearAuthData();
     },
   },
   extraReducers: (builder) => {
@@ -155,7 +180,7 @@ const authSlice = createSlice({
       .addCase(loginUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.user = action.payload.user || action.payload;
-        state.token = action.payload.token;
+        state.token = action.payload.token || action.payload.accessToken;
         state.isAuthenticated = true;
         state.error = null;
       })
@@ -172,7 +197,7 @@ const authSlice = createSlice({
       .addCase(registerUser.fulfilled, (state, action) => {
         state.isLoading = false;
         state.user = action.payload.user || action.payload;
-        state.token = action.payload.token;
+        state.token = action.payload.token || action.payload.accessToken;
         state.isAuthenticated = true;
         state.error = null;
       })
@@ -182,12 +207,23 @@ const authSlice = createSlice({
       })
 
       // Logout Lifecycle
+      .addCase(logoutUser.pending, (state) => {
+        state.isLoading = true;
+      })
       .addCase(logoutUser.fulfilled, (state) => {
         state.user = null;
         state.token = null;
         state.error = null;
         state.isAuthenticated = false;
         state.isLoading = false;
+      })
+      .addCase(logoutUser.rejected, (state) => {
+        state.user = null;
+        state.token = null;
+        state.error = null;
+        state.isAuthenticated = false;
+        state.isLoading = false;
+        clearAuthData();
       })
 
       // Profile Sync Lifecycle
@@ -207,9 +243,7 @@ const authSlice = createSlice({
         state.isAuthenticated = false;
         state.error = action.payload || "Authentication failed";
 
-        localStorage.removeItem("accessToken");
-        localStorage.removeItem("refreshToken");
-        localStorage.removeItem("user");
+        clearAuthData();
       });
   },
 });
