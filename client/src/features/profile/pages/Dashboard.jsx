@@ -26,8 +26,13 @@ const Dashboard = () => {
 
   useEffect(() => {
     const controller = new AbortController();
-    void fetchUserStats(controller.signal);
-    return () => controller.abort();
+    const timer = window.setTimeout(() => {
+      void fetchUserStats(controller.signal);
+    }, 0);
+    return () => {
+      window.clearTimeout(timer);
+      controller.abort();
+    };
   }, [fetchUserStats]);
 
   // New user empty state
