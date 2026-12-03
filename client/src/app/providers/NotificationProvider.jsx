@@ -1,8 +1,5 @@
-import { createContext, useContext, useState, useCallback } from 'react';
-
-const NotificationContext = createContext();
-
-export const useNotification = () => useContext(NotificationContext);
+import { useState, useCallback } from 'react';
+import { NotificationContext } from './NotificationContext';
 
 export default function NotificationProvider({ children }) {
   const [notifications, setNotifications] = useState([]);
