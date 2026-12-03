@@ -7,6 +7,7 @@ import {
 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ProductShowcase from '@/components/marketing/ProductShowcase';
 
 // ─── Static Data ────────
 
@@ -60,7 +61,7 @@ const LEADERBOARD = [
 const TESTIMONIALS = [
   {
     initials: 'SC', name: 'Sarah Chen',    role: 'Software Engineer, Google',   color: '#4F46E5',
-    content: 'Got my Google offer after 3 months on CodeBattle. Real competition beats passive studying every time.',
+    content: 'Got my Google offer after 3 months on CodeCollab Arena. Real competition beats passive studying every time.',
     rating: 5,
   },
   {
@@ -669,7 +670,7 @@ const HomePage = () => {
               className="text-lg text-gray-400 mb-9 max-w-2xl mx-auto leading-relaxed"
             >
               Compete in real-time 1v1 battles, climb the global leaderboard, and level up
-              through doing — not watching. Join 10,000+ developers who practice daily on CodeBattle.
+              through doing — not watching. Join 10,000+ developers who practice daily on CodeCollab Arena.
             </motion.p>
 
             {/* CTA Buttons */}
@@ -730,6 +731,8 @@ const HomePage = () => {
           </motion.div>
         </div>
       </section>
+
+      <ProductShowcase />
 
       {/* ── Features ───────────────────────────────────────────────────────── */}
       <section id="features" className="py-20 px-4 bg-gray-800/20 relative z-10">
