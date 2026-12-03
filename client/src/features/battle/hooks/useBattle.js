@@ -4,6 +4,7 @@ import { useNavigate } from 'react-router-dom';
 import { battleSocket } from '../websocket/battleSocket';
 import { 
   setBattle, 
+  setLoading,
   updatePlayerCode, 
   setPlayerProgress,
   setBattleStatus,
@@ -16,7 +17,6 @@ export const useBattle = (battleId) => {
   const dispatch = useDispatch();
   const navigate = useNavigate();
   const battle = useSelector((state) => state.battle);
-  const { user } = useSelector((state) => state.auth);
 
   // Initialize battle
   useEffect(() => {
