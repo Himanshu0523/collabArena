@@ -23,7 +23,7 @@ export default function Footer() {
               {[MessageCircle, GitBranch, Globe].map((Icon, i) => (
                 <a
                   key={i}
-                  href="#"
+                  href="https://github.com/Himanshu0523/collabArena" target="_blank" rel="noreferrer"
                   className="w-8 h-8 bg-gray-700/50 border border-gray-700 rounded-lg flex items-center justify-center
                              text-gray-400 hover:text-white hover:bg-gray-700 transition-all duration-150"
                 >
