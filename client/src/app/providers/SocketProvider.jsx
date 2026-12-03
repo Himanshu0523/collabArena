@@ -1,10 +1,7 @@
-import { createContext, useContext, useEffect } from 'react';
+import { useEffect } from 'react';
+import { SocketContext } from './SocketContext';
 import { io } from 'socket.io-client';
 import { useSelector } from 'react-redux';
-
-const SocketContext = createContext(null);
-
-export const useSocket = () => useContext(SocketContext);
 
 export default function SocketProvider({ children }) {
   const { token } = useSelector((state) => state.auth);
