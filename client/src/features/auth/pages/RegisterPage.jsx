@@ -1,6 +1,6 @@
 import { useState } from "react";
 import { Link } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { useForm, useWatch } from "react-hook-form";
 import { ArrowLeft, ArrowRight, Check, Code2, Eye, EyeOff, LockKeyhole, Mail, UserRound, X } from "lucide-react";
 import Input from "@/shared/components/Input/Input";
 import Button from "@/shared/components/Button/Button";
@@ -11,10 +11,10 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
   const { register: registerUser, isLoading, error, clearAuthError } = useAuth();
-  const { register, handleSubmit, watch, formState: { errors } } = useForm({
+  const { register, handleSubmit, control, formState: { errors } } = useForm({
     defaultValues: { username: "", email: "", password: "", confirmPassword: "", acceptTerms: false },
   });
-  const password = watch("password", "");
+  const password = useWatch({ control, name: "password", defaultValue: "" });
   const checks = [
     { label: "At least 8 characters", valid: password.length >= 8 },
     { label: "One uppercase letter", valid: /[A-Z]/.test(password) },
