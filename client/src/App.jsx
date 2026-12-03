@@ -12,7 +12,7 @@ import ThemeProvider from "@/app/providers/ThemeProvider";
 import NotificationProvider from "@/app/providers/NotificationProvider";
 
 import ErrorBoundary from "@/shared/components/ErrorBoundary/ErrorBoundary";
-import { ToastProvider } from "@/shared/components/Toast/Toast";
+import { ToastProvider } from "@/shared/components/Toast/ToastContext";
 import { PageLoader } from "@/shared/components/Spinner/Spinner";
 
 import { getCurrentUser } from "@/features/auth/store/authSlice";
