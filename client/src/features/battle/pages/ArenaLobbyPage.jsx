@@ -14,12 +14,12 @@ export default function ArenaLobbyPage() {
   const { user } = useAuth();
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-6">
+    <div className="min-h-screen bg-transparent px-4 py-8 text-white sm:p-6 lg:py-10">
       {/* Header */}
-      <div className="max-w-7xl mx-auto">
-        <div className="flex items-center justify-between mb-8">
+      <div className="mx-auto max-w-7xl">
+        <div className="mb-8 flex flex-col gap-5 rounded-3xl border border-white/10 bg-gradient-to-br from-indigo-500/10 via-slate-900/70 to-cyan-500/[0.06] p-6 shadow-2xl shadow-black/20 sm:flex-row sm:items-center sm:justify-between sm:p-8">
           <div>
-            <h1 className="text-4xl font-bold bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
+            <h1 className="text-3xl font-bold tracking-tight bg-gradient-to-r from-blue-400 to-purple-500 bg-clip-text text-transparent">
               Battle Arena
             </h1>
             <p className="text-gray-400 mt-2">Challenge coders worldwide</p>
@@ -34,8 +34,8 @@ export default function ArenaLobbyPage() {
         </div>
 
         {/* Stats Bar */}
-        <div className="grid grid-cols-4 gap-4 mb-8">
-          <div className="bg-gray-900 p-4 rounded-lg border border-gray-800">
+        <div className="mb-8 grid grid-cols-2 gap-3 sm:grid-cols-4 sm:gap-4">
+          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-4 shadow-lg shadow-black/10 transition hover:-translate-y-0.5 hover:border-indigo-400/30">
             <p className="text-gray-400 text-sm">Your ELO</p>
             <p className="text-2xl font-bold text-blue-400">{user?.elo || 1200}</p>
           </div>
@@ -58,7 +58,7 @@ export default function ArenaLobbyPage() {
         </div>
 
         {/* Tab Navigation */}
-        <div className="flex gap-2 mb-6">
+        <div className="mb-6 flex flex-wrap gap-2">
           {['quick', 'challenge', 'practice'].map((tab) => (
             <button
               key={tab}
@@ -95,7 +95,7 @@ export default function ArenaLobbyPage() {
         {/* Recent Battles */}
         <div className="mt-8">
           <h2 className="text-xl font-semibold mb-4">Recent Battles</h2>
-          <div className="bg-gray-900 rounded-lg border border-gray-800 p-6">
+          <div className="rounded-2xl border border-white/10 bg-slate-900/70 p-6">
             <p className="text-gray-400 text-center">No recent battles</p>
           </div>
         </div>
