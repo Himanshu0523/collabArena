@@ -1,5 +1,5 @@
 import { Link, useLocation } from "react-router-dom";
-import { ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Building2, Cookie, FileText, Github, Mail, ShieldCheck } from "lucide-react";
+import { ArrowLeft, ArrowRight, BookOpen, BriefcaseBusiness, Building2, Cookie, FileText, Code, Mail, ShieldCheck } from "lucide-react";
 
 const pages = {
   "/about": {
@@ -95,7 +95,7 @@ export default function CompanyLegalPage() {
         </div>
         <div className="mt-10 flex flex-col gap-4 rounded-2xl border border-white/[0.07] bg-white/[0.025] p-6 sm:flex-row sm:items-center sm:justify-between">
           <div><p className="font-semibold text-white">Need help or want to contribute?</p><p className="mt-1 text-sm text-slate-400">Visit the project repository to report an issue or share feedback.</p></div>
-          <a href="https://github.com/Himanshu0523/collabArena" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">GitHub repository <Github size={15}/><ArrowRight size={14}/></a>
+          <a href="https://github.com/Himanshu0523/collabArena" target="_blank" rel="noreferrer" className="inline-flex shrink-0 items-center justify-center gap-2 rounded-xl border border-white/10 bg-white/[0.06] px-4 py-2.5 text-sm font-semibold text-white transition-colors hover:bg-white/10">GitHub repository <Code size={15}/><ArrowRight size={14}/></a>
         </div>
       </div>
     </main>
