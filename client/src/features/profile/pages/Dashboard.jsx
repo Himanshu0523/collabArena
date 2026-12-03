@@ -12,20 +12,22 @@ const Dashboard = () => {
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchUserStats = useCallback(async () => {
+  const fetchUserStats = useCallback(async (signal) => {
     try {
       // This will return empty/null for new users
       const data = await profileApi.getUserStats();
-      setStats(data);
+      if (!signal?.aborted) setStats(data);
     } catch (error) {
-      console.error('Failed to fetch stats:', error);
+      if (!signal?.aborted) console.error('Failed to fetch stats:', error);
     } finally {
-      setIsLoading(false);
+      if (!signal?.aborted) setIsLoading(false);
     }
   }, []);
 
   useEffect(() => {
-    fetchUserStats();
+    const controller = new AbortController();
+    void fetchUserStats(controller.signal);
+    return () => controller.abort();
   }, [fetchUserStats]);
 
   // New user empty state
