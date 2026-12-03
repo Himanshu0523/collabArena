@@ -1,7 +1,7 @@
 // features/battle/hooks/useQueueStatus.js
 import { useState, useEffect } from 'react';
 
-export const useQueueStatus = (queueTime) => {
+export const useQueueStatus = () => {
   const [dots, setDots] = useState('');
 
   useEffect(() => {
