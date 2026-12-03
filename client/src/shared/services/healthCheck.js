@@ -24,7 +24,7 @@ export const checkAllServices = async () => {
         try {
             await api.get(endpoint);
             results[name] = 'Online';
-        } catch (error) {
+        } catch {
             results[name] = 'Offline';
         }
     }
