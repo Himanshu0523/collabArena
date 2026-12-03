@@ -35,3 +35,24 @@
     background: var(--color-gray-500);
   }
 }
+
+/* CodeCollab Arena — premium surface system */
+:root { color-scheme: dark; }
+html { scroll-behavior: smooth; }
+body {
+  background:
+    radial-gradient(ellipse at 12% 8%, rgba(79,70,229,.10), transparent 34rem),
+    radial-gradient(ellipse at 88% 28%, rgba(6,182,212,.07), transparent 30rem),
+    #080d19;
+}
+::selection { background: rgba(99,102,241,.38); color: #fff; }
+:focus-visible { outline: 2px solid #67e8f9; outline-offset: 3px; }
+.premium-grid {
+  background-image: linear-gradient(rgba(148,163,184,.055) 1px, transparent 1px),
+    linear-gradient(90deg, rgba(148,163,184,.055) 1px, transparent 1px);
+  background-size: 44px 44px;
+  mask-image: linear-gradient(to bottom, black, transparent 85%);
+}
+@media (prefers-reduced-motion: reduce) {
+  *, *::before, *::after { scroll-behavior: auto !important; animation-duration: .01ms !important; animation-iteration-count: 1 !important; transition-duration: .01ms !important; }
+}
