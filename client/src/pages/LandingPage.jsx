@@ -5,14 +5,14 @@ import {
   Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 
 const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
   const [topPlayers, setTopPlayers] = useState([]);
   const [liveBattles, setLiveBattles] = useState(0);
 
-  const fetchLiveStats = async () => {
+  const fetchLiveStats = useCallback(async () => {
     try {
       const [playersRes, battlesRes] = await Promise.all([
         fetch('/api/leaderboard/top?limit=3'),
@@ -28,11 +28,11 @@ const LandingPage = () => {
       setTopPlayers([]);
       setLiveBattles(null);
     }
-  };
+  }, []);
 
   useEffect(() => {
-    fetchLiveStats();
-  }, []);
+    void fetchLiveStats();
+  }, [fetchLiveStats]);
 
   const features = [
     {
