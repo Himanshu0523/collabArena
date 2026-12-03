@@ -1,0 +1,97 @@
+# STEP 51: Generate New Component
+npm run g:c
+npm run create:component
+
+# STEP 52: Generate New Page
+npm run g:p
+npm run create:page
+
+# STEP 53: Generate Custom Hook
+npm run g:h
+npm run create:hook
+
+# STEP 54: Generate API Service
+npm run g:s
+npm run create:service
+
+# STEP 55: Generate Redux Slice
+npm run g:slice
+npm run create:slice
+
+# STEP 56: Run Tests
+npm test
+npm run test:ui
+
+# STEP 57: Lint Code
+npm run lint
+
+# STEP 58: Auto-fix Linting Issues
+npm run lint:fix
+
+# STEP 59: Format Code
+npm run format
+
+# STEP 60: Build for Production
+npm run build
+
+# STEP 61: Preview Production Build
+npm run preview
+
+
+
+in future improvedment
+Frontend (React)
+
+      ↓
+
+Cloudflare CDN
+
+      ↓
+
+API Gateway
+
+      ↓
+
+Kubernetes
+
+      ↓
+
+Service Mesh (Istio)
+
+      ↓
+
+Microservices
+
+      ↓
+
+Kafka Event Bus
+
+      ↓
+
+CQRS
+
+      ↓
+
+Event Sourcing
+
+      ↓
+
+MongoDB + Redis
+
+      ↓
+
+ClickHouse Analytics
+
+      ↓
+
+AI Recommendation Engine
+
+      ↓
+
+Observability
+(OpenTelemetry + Jaeger + Prometheus + Grafana)
+
+      ↓
+
+GitOps
+(ArgoCD)

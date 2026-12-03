@@ -1,0 +1,39 @@
+version: '3.8'
+
+services:
+  # MongoDB
+  mongodb:
+    image: mongo:7
+    container_name: codecollab-mongodb
+    ports:
+      - "27017:27017"
+    volumes:
+      - mongodb_data:/data/db
+    environment:
+      MONGO_INITDB_DATABASE: codecollab
+
+  # Redis
+  redis:
+    image: redis:7-alpine
+    container_name: codecollab-redis
+    ports:
+      - "6379:6379"
+    volumes:
+      - redis_data:/data
+    command: redis-server --appendonly yes
+
+  # Judge0 CE
+  judge0:
+    image: judge0/judge0:latest
+    container_name: codecollab-judge0
+    ports:
+      - "2358:2358"
+    environment:
+      - AUTH_TOKEN=your-auth-token
+    volumes:
+      - judge0_data:/judge0
+
+volumes:
+  mongodb_data:
+  redis_data:
+  judge0_data:

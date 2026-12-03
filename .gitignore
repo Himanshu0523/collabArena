@@ -1,0 +1,23 @@
+# Node modules and caches
+node_modules/
+.npm/
+.cache/
+.nyc_output/
+coverage/
+dist/
+build/
+
+# Framework caches
+.vite/
+.next/
+.parcel-cache/
+.turbo/
+
+# Logs
+*.log
+logs/
+
+# Environment
+.env
+.env.*
+!.env.example

@@ -1,0 +1,47 @@
+{
+  "name": "backend",
+  "version": "1.0.0",
+  "description": "",
+  "main": "index.js",
+  "scripts": {
+    "dev": "concurrently \"npm run dev-auth\" \"npm run dev-user\" \"npm run dev-battle\" \"npm run dev-execution\" \"npm run dev-leaderboard\" \"npm run dev-ai\" \"npm run dev-problem\" \"npm run dev-matchmaking\" \"npm run dev-tournament\" \"npm run dev-notification\" \"npm run dev-gateway\"",
+    "dev-auth": "nodemon services/auth-service/index.js",
+    "dev-user": "nodemon services/user-service/index.js",
+    "dev-battle": "nodemon services/battle-service/index.js",
+    "dev-execution": "nodemon services/execution-service/index.js",
+    "dev-leaderboard": "nodemon services/leaderboard-service/index.js",
+    "dev-ai": "nodemon services/ai-coach-service/index.js",
+    "dev-problem": "nodemon services/problem-service/index.js",
+    "dev-matchmaking": "nodemon services/matchmaking-service/index.js",
+    "dev-tournament": "nodemon services/tournament-service/index.js",
+    "dev-notification": "nodemon services/notification-service/index.js",
+    "dev-gateway": "nodemon services/api-gateway/index.js"
+  },
+  "keywords": [],
+  "author": "",
+  "license": "ISC",
+  "type": "commonjs",
+  "dependencies": {
+    "axios": "^1.18.0",
+    "bcryptjs": "^3.0.3",
+    "concurrently": "^10.0.3",
+    "cors": "^2.8.6",
+    "dotenv": "^17.4.2",
+    "express": "^5.2.1",
+    "express-validator": "^7.3.2",
+    "helmet": "^8.2.0",
+    "http-proxy-middleware": "^4.1.1",
+    "ioredis": "^5.11.1",
+    "jsonwebtoken": "^9.0.3",
+    "mongoose": "^9.7.1",
+    "morgan": "^1.11.0",
+    "openai": "^6.44.0",
+    "redis": "^6.0.0",
+    "socket.io": "^4.8.3",
+    "socket.io-client": "^4.8.3",
+    "winston": "^3.19.0"
+  },
+  "devDependencies": {
+    "nodemon": "^3.1.14"
+  }
+}

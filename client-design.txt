@@ -1,0 +1,159 @@
+src/
+│
+├── app/
+│   │
+│   ├── router/
+│   │   ├── AppRouter.jsx
+│   │   ├── PrivateRoute.jsx
+│   │   ├── PublicRoute.jsx
+│   │   └── AdminRoute.jsx
+│   │
+│   ├── providers/
+│   │   ├── ReduxProvider.jsx
+│   │   ├── QueryProvider.jsx
+│   │   ├── ThemeProvider.jsx
+│   │   └── SocketProvider.jsx
+│   │
+│   ├── store/
+│   │   ├── index.js
+│   │   └── rootReducer.js
+│   │
+│   └── config/
+│       ├── env.js
+│       ├── constants.js
+│       └── endpoints.js
+│
+│
+├── features/
+│
+│   ├── auth/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── store/
+│   │   └── utils/
+│   │
+│   ├── battle/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── websocket/
+│   │   ├── hooks/
+│   │   ├── pages/
+│   │   ├── store/
+│   │   └── utils/
+│   │
+│   ├── matchmaking/
+│   │   ├── api/
+│   │   ├── websocket/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── hooks/
+│   │
+│   ├── problems/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── hooks/
+│   │
+│   ├── profile/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── hooks/
+│   │
+│   ├── leaderboard/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── hooks/
+│   │
+│   ├── tournaments/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── pages/
+│   │   └── hooks/
+│   │
+│   ├── notifications/
+│   │   ├── api/
+│   │   ├── components/
+│   │   ├── hooks/
+│   │   └── store/
+│   │
+│   └── ai-coach/
+│       ├── api/
+│       ├── components/
+│       ├── hooks/
+│       └── pages/
+│
+│
+├── shared/
+│   │
+│   ├── components/
+│   │   ├── Button/
+│   │   ├── Input/
+│   │   ├── Modal/
+│   │   ├── Card/
+│   │   ├── Spinner/
+│   │   ├── Table/
+│   │   ├── Avatar/
+│   │   └── Skeleton/
+│   │
+│   ├── hooks/
+│   │   ├── useDebounce.js
+│   │   ├── useLocalStorage.js
+│   │   └── useMediaQuery.js
+│   │
+│   ├── services/
+│   │   ├── axios.js
+│   │   ├── socket.js
+│   │   └── queryClient.js
+│   │
+│   ├── utils/
+│   │   ├── formatters.js
+│   │   ├── validators.js
+│   │   ├── helpers.js
+│   │   └── cn.js
+│   │
+│   ├── constants/
+│   │
+│   ├── permissions/
+│   │
+│   ├── analytics/
+│   │
+│   ├── monitoring/
+│   │
+│   └── feature-flags/
+│
+│
+├── layouts/
+│   ├── MainLayout.jsx
+│   ├── AuthLayout.jsx
+│   ├── DashboardLayout.jsx
+│   └── ArenaLayout.jsx
+│
+│
+├── pages/
+│   ├── HomePage.jsx
+│   ├── NotFoundPage.jsx
+│   └── ServerErrorPage.jsx
+│
+│
+├── routes/
+│   └── routes.js
+│
+│
+├── assets/
+│   ├── images/
+│   ├── icons/
+│   └── animations/
+│
+│
+├── styles/
+│   ├── globals.css
+│   └── tailwind.css
+│
+│
+├── App.jsx
+│
+└── main.jsx
