@@ -1,7 +1,7 @@
 import { useQueueStatus } from '../../hooks/useQueueStatus';
 
 export default function MatchmakingQueue({ matchmaking }) {
-  const { dots, formatQueueTime, getQueueMessage } = useQueueStatus(
+  const { formatQueueTime, getQueueMessage } = useQueueStatus(
     matchmaking?.queueTime
   );
 
