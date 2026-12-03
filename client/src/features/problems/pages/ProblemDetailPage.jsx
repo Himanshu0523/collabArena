@@ -1,4 +1,3 @@
-import { useParams } from 'react-router-dom';
 import ProblemPanel from '@/features/battle/components/arena/ProblemPanel';
 import CodeEditor from '@/features/battle/components/arena/CodeEditor';
 import { useState } from 'react';
@@ -15,9 +14,8 @@ const mockProblem = {
 };
 
 export default function ProblemDetailPage() {
-  const { id } = useParams();
   const [code, setCode] = useState('// Write your solution here\n');
-  const [language, setLanguage] = useState('javascript');
+  const language = 'javascript';
 
   return (
     <div className="h-screen flex bg-gray-950">
