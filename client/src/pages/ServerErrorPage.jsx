@@ -1,6 +1,6 @@
 import { Link } from 'react-router-dom';
 import { RefreshCw, Home, AlertTriangle, CheckCircle, XCircle } from 'lucide-react';
-import { useState } from 'react';
+import { useState, useEffect } from 'react';
 import { checkAllServices, checkBackendHealth } from '../shared/services/healthCheck';
 
 const ServerErrorPage = () => {
@@ -12,6 +12,11 @@ const ServerErrorPage = () => {
     setServiceStatus(statuses);
     return statuses;
   };
+
+  useEffect(() => {
+    const timer = window.setTimeout(() => { void checkServices(); }, 0);
+    return () => window.clearTimeout(timer);
+  }, []);
 
   const handleRetry = async () => {
     setIsRetrying(true);
