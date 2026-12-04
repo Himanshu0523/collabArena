@@ -1,105 +1,17 @@
-import { Link } from "react-router-dom";
-import { Code, MessageCircle, GitBranch, Globe } from "lucide-react";
+import { Link } from 'react-router-dom';
+import { Code2, Github, ArrowUpRight, Activity } from 'lucide-react';
 
 export default function Footer() {
-  const year = new Date().getFullYear();
-
   return (
-    <footer className="relative overflow-hidden border-t border-white/[0.08] bg-[#080d19]/90 px-4 py-14">
+    <footer className="cc-footer relative overflow-hidden border-t border-emerald-300/15 px-4 pb-8 pt-12 sm:px-6 lg:px-8">
       <div className="mx-auto max-w-7xl">
-        <div className="mb-10 grid grid-cols-1 gap-10 sm:grid-cols-2 lg:grid-cols-4">
-          {/* Brand */}
-          <div>
-            <div className="flex items-center gap-2 mb-4">
-              <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-1.5 rounded-lg">
-                <Code size={18} className="text-white" />
-              </div>
-              <span className="font-bold text-white">CodeCollab Arena</span>
-            </div>
-            <p className="text-gray-400 text-sm leading-relaxed mb-4">
-              Challenge developers worldwide in real-time coding battles powered by AI coaching.
-            </p>
-            <div className="flex gap-2">
-              {[MessageCircle, GitBranch, Globe].map((Icon, i) => (
-                <a
-                  key={i}
-                  href="#"
-                  className="w-8 h-8 bg-gray-700/50 border border-gray-700 rounded-lg flex items-center justify-center
-                             text-gray-400 hover:text-white hover:bg-gray-700 transition-all duration-150"
-                >
-                  <Icon size={15} />
-                </a>
-              ))}
-            </div>
-          </div>
-
-          {/* Product */}
-          <div>
-            <h3 className="text-white font-semibold text-sm mb-4">Product</h3>
-            <ul className="space-y-2.5">
-              {['Arena', 'Problems', 'Leaderboard', 'AI Coach'].map(item => (
-                <li key={item}>
-                  <Link 
-                    to={`/${item.toLowerCase().replace(' ', '-')}`}
-                    className="text-gray-400 hover:text-white text-sm transition-colors duration-150"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Company */}
-          <div>
-            <h3 className="text-white font-semibold text-sm mb-4">Company</h3>
-            <ul className="space-y-2.5">
-              {['About', 'Blog', 'Careers', 'Contact'].map(item => (
-                <li key={item}>
-                  <Link 
-                    to={`/${item.toLowerCase()}`}
-                    className="text-gray-400 hover:text-white text-sm transition-colors duration-150"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
-
-          {/* Legal */}
-          <div>
-            <h3 className="text-white font-semibold text-sm mb-4">Legal</h3>
-            <ul className="space-y-2.5">
-              {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map(item => (
-                <li key={item}>
-                  <Link 
-                    to={`/${item.toLowerCase().replace(/\s+/g, '-')}`}
-                    className="text-gray-400 hover:text-white text-sm transition-colors duration-150"
-                  >
-                    {item}
-                  </Link>
-                </li>
-              ))}
-            </ul>
-          </div>
+        <div className="grid gap-9 sm:grid-cols-2 lg:grid-cols-[1.5fr_1fr_1fr_1fr]">
+          <div><Link to="/" className="inline-flex items-center gap-2.5"><span className="grid h-9 w-9 place-items-center rounded-lg border border-emerald-300/30 bg-emerald-300/10 text-emerald-200"><Code2 size={20}/></span><span className="font-bold text-white">Code<span className="text-emerald-300">Collab</span> Arena</span></Link><p className="mt-4 max-w-xs text-xs leading-6 text-slate-500">A competitive coding space for developers who learn by building, solving, and improving together.</p></div>
+          <div><h3 className="mb-4 font-mono text-[9px] tracking-[.18em] text-emerald-300">PRODUCT</h3><div className="grid gap-2.5 text-xs text-slate-400"><Link to="/arena" className="hover:text-white">Arena</Link><Link to="/problems" className="hover:text-white">Problems</Link><Link to="/leaderboard" className="hover:text-white">Leaderboard</Link><Link to="/ai-coach" className="hover:text-white">AI Coach</Link></div></div>
+          <div><h3 className="mb-4 font-mono text-[9px] tracking-[.18em] text-emerald-300">NAVIGATION</h3><div className="grid gap-2.5 text-xs text-slate-400"><Link to="/dashboard" className="hover:text-white">Dashboard</Link><Link to="/playground" className="hover:text-white">Sandbox</Link><Link to="/login" className="hover:text-white">Login</Link><Link to="/register" className="hover:text-white">Create account</Link></div></div>
+          <div><h3 className="mb-4 font-mono text-[9px] tracking-[.18em] text-emerald-300">SYSTEM</h3><div className="flex items-center gap-2 text-xs text-slate-400"><Activity size={13} className="text-emerald-300"/> Platform navigation</div><a href="https://github.com/Himanshu0523/collabArena" target="_blank" rel="noreferrer" className="mt-3 inline-flex items-center gap-2 text-xs text-slate-400 hover:text-emerald-200"><Github size={14}/> GitHub repository <ArrowUpRight size={12}/></a></div>
         </div>
-
-        {/* Bottom Bar */}
-        <div className="flex flex-col items-center justify-between gap-4 border-t border-white/[0.08] pt-8 sm:flex-row">
-          <p className="text-gray-500 text-sm">© {year} CodeCollab Arena. All rights reserved.</p>
-          <div className="flex gap-6">
-            {['Privacy Policy', 'Terms of Service', 'Cookie Policy'].map(item => (
-              <Link 
-                key={item}
-                to={`/${item.toLowerCase().replace(/\s+/g, '-')}`}
-                className="text-gray-500 hover:text-gray-300 text-sm transition-colors duration-150"
-              >
-                {item}
-              </Link>
-            ))}
-          </div>
-        </div>
+        <div className="mt-10 flex flex-col justify-between gap-3 border-t border-white/[.07] pt-5 text-[10px] text-slate-600 sm:flex-row"><span>© {new Date().getFullYear()} CodeCollab Arena. Built for focused practice.</span><span className="font-mono tracking-wider">BUILD · COMPETE · IMPROVE</span></div>
       </div>
     </footer>
   );
