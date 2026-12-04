@@ -1,7 +1,7 @@
 import { Link } from 'react-router-dom';
 import {
   Code, Zap, Trophy, Users, Globe, Shield,
-  ArrowRight, Play, Star, TrendingUp, Clock,
+  ArrowRight, Play, TrendingUp, Clock,
   ChevronRight, Flame, CheckCircle, XCircle, 
   BarChart2, Terminal, Award, ChevronUp
 } from 'lucide-react';
@@ -84,13 +84,6 @@ const ACTIVITY_FEED = [
   { type: 'badge',  icon: Award,     color: 'text-purple-400 bg-purple-500/10', text: 'Earned badge: "Speed Demon" — solved in under 3 min', time: '2 days ago' },
 ];
 
-const STATS = [
-  { icon: Users,     value: '10,000+', label: 'Active Coders' },
-  { icon: Trophy,    value: '50,000+', label: 'Battles Fought' },
-  { icon: Code,      value: '1,200+',  label: 'Problems' },
-  { icon: Globe,     value: '150+',    label: 'Countries' },
-];
-
 const STEPS = [
   { step: '01', title: 'Create your profile', description: 'Sign up, pick your languages, and set your skill level. Takes 60 seconds.', color: 'from-blue-500 to-cyan-500' },
   { step: '02', title: 'Choose a mode',       description: 'Quick battle, ranked match, daily challenge, or join a live tournament.', color: 'from-purple-500 to-pink-500' },
@@ -110,95 +103,6 @@ function FloatingBackground() {
 }
 
 // ─── Live Battle Component ───────────────────────────────────────────────────
-
-function LiveBattle() {
-  const DURATION = LIVE_BATTLE_DURATION; 
-  const [elapsed, setElapsed] = useState(10 * 60);
-  const [p1Progress, setP1Progress] = useState(72);
-  const [p2Progress, setP2Progress] = useState(58);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setElapsed((previous) => Math.min(previous + 2, DURATION));
-
-      setP1Progress(prev => Math.min(100, prev + 0.25));
-      setP2Progress(prev => Math.min(100, prev + 0.35));
-    }, 2000);
-    return () => clearInterval(interval);
-  }, [DURATION]);
-
-  const remaining = DURATION - elapsed;
-  const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
-  const secs = (remaining % 60).toString().padStart(2, '0');
-  const isUrgent = remaining < 120;
-
-  return (
-    <div className="bg-gray-800/60 border border-gray-700/60 rounded-2xl p-5 mt-8 backdrop-blur-sm relative z-10">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-          </span>
-          <span className="text-xs font-medium text-gray-300">Live Battle</span>
-          <span className="text-xs text-gray-500 bg-gray-700/50 px-2 py-0.5 rounded-full">Two Sum — Medium</span>
-        </div>
-        <div className={`flex items-center gap-1.5 text-sm font-mono font-semibold ${isUrgent ? 'text-red-400' : 'text-gray-300'}`}>
-          <Clock size={14} />
-          {mins}:{secs}
-        </div>
-      </div>
-
-      {/* Players */}
-      <div className="grid grid-cols-[1fr_auto_1fr] gap-3 items-center mb-4">
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white text-sm font-semibold">AK</div>
-          <div className="text-center">
-            <p className="text-sm text-white font-medium">Aditya K.</p>
-            <p className="text-xs text-gray-400">Python 🇮🇳 • ELO 1840</p>
-          </div>
-        </div>
-
-        <div className="text-xs text-gray-500 font-semibold bg-gray-700/60 border border-gray-600/40 px-2 py-1 rounded-lg">VS</div>
-
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white text-sm font-semibold">SM</div>
-          <div className="text-center">
-            <p className="text-sm text-white font-medium">Sara M.</p>
-            <p className="text-xs text-gray-400">JavaScript 🇩🇪 • ELO 1820</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Progress Bars */}
-      <div className="space-y-2.5">
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400 w-16 shrink-0">Aditya K.</span>
-          <div className="flex-1 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-indigo-500 rounded-full transition-all duration-[2000ms] ease-out"
-              style={{ width: `${Math.round(p1Progress)}%` }}
-            />
-          </div>
-          <span className="text-xs text-white font-medium w-8 text-right">{Math.round(p1Progress)}%</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400 w-16 shrink-0">Sara M.</span>
-          <div className="flex-1 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-sky-500 rounded-full transition-all duration-[2000ms] ease-out"
-              style={{ width: `${Math.round(p2Progress)}%` }}
-            />
-          </div>
-          <span className="text-xs text-white font-medium w-8 text-right">{Math.round(p2Progress)}%</span>
-        </div>
-      </div>
-
-      <p className="text-xs text-gray-500 mt-3 text-center">1,847 watching live</p>
-    </div>
-  );
-}
 
 // ─── Today's Challenge Component ─────────────────────────────────────────────
 
@@ -567,9 +471,8 @@ function PuppetFollower({ containerRef }) {
 
 // ─── Main HomePage ────────────────────────────────────────────────────────────
 
-const LIVE_BATTLE_DURATION = 15 * 60;
-
 const HomePage = () => {
+  const heroRef = useRef(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
