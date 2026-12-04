@@ -88,6 +88,8 @@ body {
   filter: blur(30px);
 }
 .cc-hero-title { text-wrap: balance; }
+.cc-hero-title { letter-spacing: -0.03em; line-height: 1.12; }
+.cc-metric { font-variant-numeric: tabular-nums; font-feature-settings: "tnum" 1; }
 .cc-hero-gradient {
   background: linear-gradient(100deg, #c4b5fd 5%, #a78bfa 36%, #e879f9 68%, #8b9cff 100%);
   -webkit-background-clip: text;
