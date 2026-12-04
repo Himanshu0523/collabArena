@@ -476,106 +476,150 @@ const HomePage = () => {
       {/* ── BACKGROUND ANIMATIONS ── */}
       <FloatingBackground />
 
-      {/* ── Hero ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-28 pb-16 px-4 overflow-hidden z-10">
-        {/* Background glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-indigo-600 rounded-full opacity-10 blur-3xl" />
-          <div className="absolute top-1/2 -left-32 w-80 h-80 bg-purple-600 rounded-full opacity-10 blur-3xl" />
-          <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-pink-600 rounded-full opacity-8 blur-3xl" />
+      {/* ── Premium synthwave hero ─────────────────────────────────────────── */}
+      <section className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">
+        <div className="cc-hero-grid" aria-hidden="true" />
+        <div className="cc-hero-glow" aria-hidden="true" />
+        <div className="cc-hero-architecture cc-hero-architecture-left" aria-hidden="true">
+          <span className="cc-coordinate">X 04.821 / Y 09.144</span>
+          <span className="cc-wireframe cc-wireframe-cube" />
+          <span className="cc-bracket cc-bracket-left">&#123;</span>
+          <span className="cc-coordinate cc-coordinate-bottom">SYS.NODE // 001</span>
+        </div>
+        <div className="cc-hero-architecture cc-hero-architecture-right" aria-hidden="true">
+          <span className="cc-coordinate">ARENA.RUNTIME / ACTIVE</span>
+          <span className="cc-wireframe cc-wireframe-orbit" />
+          <span className="cc-bracket cc-bracket-right">&#125;</span>
+          <span className="cc-coordinate cc-coordinate-bottom">LATENCY 12ms</span>
         </div>
 
-        <div className="max-w-7xl mx-auto relative">
-          <div className="max-w-3xl mx-auto text-center">
-            {/* Badge Reveal */}
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="mx-auto max-w-4xl text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full mb-7"
+              transition={{ duration: 0.55 }}
+              className="cc-hero-eyebrow mb-8 inline-flex items-center gap-2 rounded-full px-4 py-2"
             >
-              <Zap size={13} className="text-indigo-400" />
-              <span className="text-xs text-indigo-300 font-medium">New: AI Code Coach — free for all users</span>
+              <span className="cc-status-dot" />
+              <span>THE COMPETITIVE CODING ARENA</span>
+              <span className="cc-eyebrow-divider" />
+              <span className="text-violet-200/80">BUILT FOR THE NEXT MOVE</span>
             </motion.div>
 
-            {/* Heading Staggered Reveal */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-[1.1] tracking-tight"
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="cc-hero-title mx-auto mb-6 max-w-5xl text-5xl font-extrabold tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
             >
-              Battle your way to{' '}
-              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                coding mastery
-              </span>
+              Think faster.
+              <br className="hidden sm:block" />
+              <span className="cc-hero-gradient">Code sharper.</span>
+              <br className="hidden sm:block" />
+              Compete beyond.
             </motion.h1>
 
-            <motion.p 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg text-gray-400 mb-9 max-w-2xl mx-auto leading-relaxed"
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-300/70 sm:text-lg"
             >
-              Compete in real-time 1v1 battles, climb the global leaderboard, and level up
-              through doing — not watching. Join 10,000+ developers who practice daily on CodeCollab Arena.
+              A real-time arena for developers who want to sharpen their problem-solving,
+              challenge their limits, and prove their skills one battle at a time.
             </motion.p>
 
-            {/* CTA Buttons */}
-            <motion.div 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14"
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mb-14 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
               <Link
                 to="/register"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5
-                           bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
-                           text-white font-semibold rounded-xl transition-all duration-200
-                           shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02]"
+                className="cc-hero-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white sm:w-auto"
               >
-                Start battling — it's free
-                <Play size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                Enter the arena
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                to="/demo"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5
-                           border border-gray-700 hover:border-gray-600 text-gray-300 font-semibold
-                           rounded-xl transition-all duration-200 hover:bg-gray-800/60"
+              <a
+                href="#features"
+                className="cc-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-slate-200 sm:w-auto"
               >
-                Watch 2-min demo
-                <ChevronRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+                Explore the platform
+                <ChevronRight size={17} />
+              </a>
             </motion.div>
-
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
-              {STATS.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.4 + (i * 0.05) }}
-                  className="bg-gray-800/50 border border-gray-700/50 rounded-xl py-4 px-3 text-center
-                             hover:border-gray-600/60 transition-all duration-200"
-                >
-                  <stat.icon className="text-indigo-400 mx-auto mb-2" size={20} />
-                  <div className="text-xl font-bold text-white mb-0.5">{stat.value}</div>
-                  <div className="text-xs text-gray-400">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
           </div>
 
-          {/* Live Battle Smooth Reveal */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6, type: "spring", stiffness: 100 }}
-            className="max-w-2xl mx-auto"
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.38 }}
+            className="cc-hero-console mx-auto max-w-5xl"
           >
-            <LiveBattle />
+            <div className="cc-console-topbar flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+              <div className="flex items-center gap-2">
+                <span className="cc-window-dot cc-window-dot-red" />
+                <span className="cc-window-dot cc-window-dot-amber" />
+                <span className="cc-window-dot cc-window-dot-green" />
+                <span className="ml-3 hidden font-mono text-[10px] tracking-[0.18em] text-slate-400 sm:inline">CODECOLLAB / MATCH_SESSION</span>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-violet-200/80">
+                <span className="cc-status-dot" /> SYSTEM READY
+              </div>
+            </div>
+            <div className="grid gap-0 md:grid-cols-[1.1fr_.9fr]">
+              <div className="cc-console-code p-5 sm:p-7">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="font-mono text-xs text-slate-400">solution.cpp</span>
+                  <span className="rounded-md border border-violet-400/20 bg-violet-400/10 px-2 py-1 font-mono text-[10px] text-violet-200">C++20</span>
+                </div>
+                <div className="space-y-2 overflow-hidden font-mono text-xs leading-relaxed sm:text-sm">
+                  <p><span className="text-violet-300">01</span><span className="ml-5 text-fuchsia-300">#include</span> <span className="text-emerald-200">&lt;bits/stdc++.h&gt;</span></p>
+                  <p><span className="text-violet-300">02</span><span className="ml-5 text-slate-500">// every millisecond counts</span></p>
+                  <p><span className="text-violet-300">03</span><span className="ml-5 text-sky-300">int</span> <span className="text-amber-200">main</span><span className="text-slate-300">() &#123;</span></p>
+                  <p><span className="text-violet-300">04</span><span className="ml-10 text-sky-300">ios</span><span className="text-slate-300">::</span><span className="text-amber-200">sync_with_stdio</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">false</span><span className="text-slate-300">);</span></p>
+                  <p><span className="text-violet-300">05</span><span className="ml-10 text-sky-300">cin</span><span className="text-slate-300">.</span><span className="text-amber-200">tie</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">nullptr</span><span className="text-slate-300">);</span></p>
+                  <p><span className="text-violet-300">06</span><span className="ml-10 text-emerald-200">solve</span><span className="text-slate-300">();</span></p>
+                  <p><span className="text-violet-300">07</span><span className="ml-5 text-slate-300">&#125;</span></p>
+                </div>
+                <div className="mt-7 flex items-center gap-3 border-t border-white/[0.07] pt-4">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]" />
+                  <span className="font-mono text-[10px] tracking-wider text-emerald-200/80">EDITOR CONNECTED</span>
+                  <span className="ml-auto font-mono text-[10px] text-slate-500">UTF-8 · LF</span>
+                </div>
+              </div>
+              <div className="cc-console-match p-5 sm:p-7">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400">LIVE MATCH PREVIEW</span>
+                  <span className="rounded-full border border-rose-400/20 bg-rose-400/10 px-2.5 py-1 font-mono text-[9px] tracking-wider text-rose-200"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-rose-400" /> LIVE</span>
+                </div>
+                <div className="mb-7 flex items-center justify-between">
+                  <div className="text-center">
+                    <div className="cc-player-avatar">YOU</div>
+                    <p className="mt-2 text-xs font-semibold text-white">Your side</p>
+                    <p className="font-mono text-[10px] text-slate-500">READY</p>
+                  </div>
+                  <div className="cc-versus">VS</div>
+                  <div className="text-center">
+                    <div className="cc-player-avatar cc-player-avatar-alt">OPP</div>
+                    <p className="mt-2 text-xs font-semibold text-white">Opponent</p>
+                    <p className="font-mono text-[10px] text-slate-500">READY</p>
+                  </div>
+                </div>
+                <div className="cc-match-track mb-3"><span /></div>
+                <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+                  <span>PROBLEM: ARRAY / 02</span><span>RANKED QUEUE</span>
+                </div>
+                <div className="mt-7 grid grid-cols-3 gap-2">
+                  <div className="cc-mini-stat"><strong>01</strong><span>HEAD TO HEAD</span></div>
+                  <div className="cc-mini-stat"><strong>LIVE</strong><span>SYNC ENGINE</span></div>
+                  <div className="cc-mini-stat"><strong>∞</strong><span>SKILL CEILING</span></div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
