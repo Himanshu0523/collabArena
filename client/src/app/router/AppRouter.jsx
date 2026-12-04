@@ -23,6 +23,9 @@ const ProblemsListPage = lazy(() => import('@/features/problems/pages/ProblemsLi
 const ProblemDetailPage = lazy(() => import('@/features/problems/pages/ProblemDetailPage'));
 const CodePlaygroundPage = lazy(() => import('@/features/code-execution/pages/CodePlaygroundPage'));
 const LeaderboardPage = lazy(() => import('@/features/leaderboard/pages/LeaderboardPage'));
+const TournamentsPage = lazy(() => import('@/features/tournaments/pages/TournamentsPage'));
+const AICoachPage = lazy(() => import('@/features/ai-coach/pages/AICoachPage'));
+const SettingsPage = lazy(() => import('@/features/settings/pages/SettingsPage'));
 const NotFoundPage = lazy(() => import('@/pages/NotFoundPage'));
 
 const Loading = () => (
@@ -58,6 +61,9 @@ export default function AppRouter() {
             <Route path="/problems/:id" element={<ProblemDetailPage />} />
             <Route path="/playground" element={<CodePlaygroundPage />} />
             <Route path="/leaderboard" element={<LeaderboardPage />} />
+            <Route path="/tournaments" element={<TournamentsPage />} />
+            <Route path="/ai-coach" element={<AICoachPage />} />
+            <Route path="/settings" element={<SettingsPage />} />
           </Route>
 
           <Route element={<ArenaLayout />}>
