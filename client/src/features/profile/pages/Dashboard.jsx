@@ -3,8 +3,7 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { 
   Code, Trophy, TrendingUp, Clock, Target, Swords, 
-  ChevronRight, Play, Users, Zap, Star, BookOpen, 
-  Plus, ArrowUp, ArrowRight
+  ChevronRight, BookOpen, ArrowUp
 } from 'lucide-react';
 import { profileApi } from '../api/profileApi';
 
@@ -12,10 +11,6 @@ const Dashboard = () => {
   const { user } = useSelector(state => state.auth);
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
-
-  useEffect(() => {
-    fetchUserStats();
-  }, []);
 
   const fetchUserStats = async () => {
     try {
@@ -28,6 +23,10 @@ const Dashboard = () => {
       setIsLoading(false);
     }
   };
+
+  useEffect(() => {
+    fetchUserStats();
+  }, []);
 
   // New user empty state
   const isNewUser = !stats || (stats.totalBattles === 0 && stats.problemsSolved === 0);
