@@ -3,7 +3,7 @@ import { useState } from 'react';
 import {
   ArrowUpRight, ArrowRight, Swords, Trophy, BrainCircuit, ChartNoAxesCombined,
   Code2, Users, ShieldCheck, Zap, Terminal, Radio, Sparkles, ChevronRight,
-  Activity, Clock3, Check, Github, Menu, X, Braces, Globe2
+  Activity
 } from 'lucide-react';
 
 const features = [
