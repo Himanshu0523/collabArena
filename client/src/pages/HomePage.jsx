@@ -5,7 +5,7 @@ import {
   ChevronRight, Flame, CheckCircle, XCircle, 
   BarChart2, Terminal, Award, ChevronUp
 } from 'lucide-react';
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductShowcase from '@/components/marketing/ProductShowcase';
 
@@ -453,6 +453,118 @@ function Testimonials() {
   );
 }
 
+
+// ─── Accessible, container-bound cyber puppet cursor ─────────────────────────
+function PuppetFollower({ containerRef }) {
+  const puppetRef = useRef(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const puppet = puppetRef.current;
+    if (!container || !puppet) return undefined;
+
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointer.matches || reducedMotion.matches) return undefined;
+
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let frameId = 0;
+    let active = false;
+    let inView = true;
+    let pageVisible = !document.hidden;
+    let initialized = false;
+
+    const stop = () => {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const render = () => {
+      if (!active || !inView || !pageVisible) {
+        stop();
+        return;
+      }
+
+      current.x += (target.x - current.x) * 0.115;
+      current.y += (target.y - current.y) * 0.115;
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+      puppet.style.transform = `translate3d(${current.x - 18}px, ${current.y - 18}px, 0) rotate(${angle}deg)`;
+      puppet.style.opacity = '1';
+
+      if (Math.abs(dx) + Math.abs(dy) > 0.15) {
+        frameId = requestAnimationFrame(render);
+      } else {
+        frameId = 0;
+      }
+    };
+
+    const onPointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      const bounds = container.getBoundingClientRect();
+      target.x = Math.max(20, Math.min(bounds.width - 20, event.clientX - bounds.left));
+      target.y = Math.max(20, Math.min(bounds.height - 20, event.clientY - bounds.top));
+
+      if (!initialized) {
+        current.x = target.x;
+        current.y = target.y;
+        initialized = true;
+      }
+      active = true;
+      if (!frameId && inView && pageVisible) frameId = requestAnimationFrame(render);
+    };
+
+    const onPointerLeave = () => {
+      active = false;
+      stop();
+      puppet.style.opacity = '0';
+    };
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (!pageVisible) stop();
+      else if (active && inView && !frameId) frameId = requestAnimationFrame(render);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (!inView) stop();
+      else if (active && pageVisible && !frameId) frameId = requestAnimationFrame(render);
+    }, { threshold: 0.05 });
+
+    observer.observe(container);
+    container.addEventListener('pointermove', onPointerMove, { passive: true });
+    container.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      stop();
+      observer.disconnect();
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [containerRef]);
+
+  return (
+    <div
+      ref={puppetRef}
+      aria-hidden="true"
+      className="cc-puppet pointer-events-none absolute left-0 top-0 z-20 h-9 w-9 opacity-0"
+    >
+      <span className="cc-puppet-tail cc-puppet-tail-one" />
+      <span className="cc-puppet-tail cc-puppet-tail-two" />
+      <span className="cc-puppet-orbit" />
+      <span className="cc-puppet-core">
+        <span className="cc-puppet-eye" />
+      </span>
+    </div>
+  );
+}
+
 // ─── Main HomePage ────────────────────────────────────────────────────────────
 
 const LIVE_BATTLE_DURATION = 15 * 60;
@@ -477,7 +589,7 @@ const HomePage = () => {
       <FloatingBackground />
 
       {/* ── Premium synthwave hero ─────────────────────────────────────────── */}
-      <section className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">
+      <section ref={heroRef} className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">\n        <PuppetFollower containerRef={heroRef} />
         <div className="cc-hero-grid" aria-hidden="true" />
         <div className="cc-hero-glow" aria-hidden="true" />
         <div className="cc-hero-architecture cc-hero-architecture-left" aria-hidden="true">
