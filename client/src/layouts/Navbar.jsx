@@ -1,7 +1,7 @@
 import { Link, NavLink } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { useState } from 'react';
-import { Code2, ArrowUpRight, Menu, X, LogOut, Swords, Trophy, BrainCircuit, Terminal } from 'lucide-react';
+import { Code2, ArrowUpRight, Menu, X, LogOut } from 'lucide-react';
 
 const publicLinks = [
   { to: '/arena', label: 'Arena' },
