@@ -3,7 +3,7 @@ import { useSelector } from 'react-redux';
 import { useNavigate, Link } from 'react-router-dom';
 import {
   Activity, ArrowDownRight, ArrowRight, ArrowUpRight, BrainCircuit,
-  Command, Flame, Gauge, Keyboard, Swords, Target, Trophy, Zap
+  Command, Gauge, Keyboard, Swords, Trophy, Zap
 } from 'lucide-react';
 import { profileApi } from '@/features/profile/api/profileApi';
 import { battleAPI } from '@/features/battle/api/battle.api';
