@@ -55,7 +55,7 @@ export const useAuth = () => {
         return { success: false, error: message };
       }
     },
-    [dispatch, navigate, toast, location.state]
+    [dispatch, navigate, toast, location.state, getPostLoginPath]
   );
 
   const register = useCallback(
