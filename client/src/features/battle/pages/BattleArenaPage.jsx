@@ -15,7 +15,7 @@ export default function BattleArenaPage() {
   const { battleId } = useParams();
   const navigate = useNavigate();
   const { battle, handleCodeChange, submitSolution, leaveBattle } = useBattle(battleId);
-  const { timeLeft, formattedTime, isTimeUp } = useBattleTimer(battle.timeRemaining);
+  const { formattedTime, isTimeUp } = useBattleTimer(battle.timeRemaining);
 
   // Handle battle end
   useEffect(() => {
@@ -108,7 +108,6 @@ export default function BattleArenaPage() {
         <div className="w-1/4 border-l border-gray-800">
           <BattleChat 
             messages={battle.messages}
-            battleId={battleId}
           />
         </div>
       </div>

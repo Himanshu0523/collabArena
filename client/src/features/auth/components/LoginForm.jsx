@@ -6,7 +6,7 @@ import Input from "@/shared/components/Input/Input";
 import Button from "@/shared/components/Button/Button";
 import OAuthButtons from "../components/OAuthButtons";
 import { useAuth } from "../hooks/useAuth";
-import { Eye, EyeOff, Mail, Lock, Code } from "lucide-react";
+import { Eye, EyeOff } from "lucide-react";
 
 export default function LoginForm() {
   const [showPassword, setShowPassword] = useState(false);

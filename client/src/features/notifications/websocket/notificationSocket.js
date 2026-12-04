@@ -1,5 +1,4 @@
 import { io } from 'socket.io-client';
-import { store } from '@/app/store';
 
 class NotificationSocket {
   constructor() {

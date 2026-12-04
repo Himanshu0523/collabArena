@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { 
-  Code, Swords, Trophy, Users, Zap, Globe, Shield, 
-  Terminal, Star, ArrowRight, Play, TrendingUp, Clock,
+  Code, Swords, Trophy, Users, Shield, 
+  Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -13,30 +13,41 @@ const LandingPage = () => {
   const [liveBattles, setLiveBattles] = useState(0);
 
   useEffect(() => {
-    fetchLiveStats();
-  }, []);
+    let isActive = true;
 
-  const fetchLiveStats = async () => {
-    try {
-      const [playersRes, battlesRes] = await Promise.all([
-        fetch('/api/leaderboard/top?limit=3'),
-        fetch('/api/battles/live-count')
-      ]);
-      const players = await playersRes.json();
-      const battles = await battlesRes.json();
-      
-      setTopPlayers(players.slice(0, 3));
-      setLiveBattles(battles.count || 0);
-    } catch (error) {
-      console.log('Using fallback stats');
-      setTopPlayers([
-        { username: 'CodeMaster', rating: 2450, wins: 342 },
-        { username: 'AlgoQueen', rating: 2380, wins: 298 },
-        { username: 'DebugKing', rating: 2310, wins: 276 }
-      ]);
-      setLiveBattles(47);
-    }
-  };
+    const loadLiveStats = async () => {
+      try {
+        const [playersRes, battlesRes] = await Promise.all([
+          fetch('/api/leaderboard/top?limit=3'),
+          fetch('/api/battles/live-count')
+        ]);
+
+        if (!playersRes.ok || !battlesRes.ok) {
+          throw new Error('Live stats request failed');
+        }
+
+        const [players, battles] = await Promise.all([
+          playersRes.json(),
+          battlesRes.json()
+        ]);
+
+        if (isActive) {
+          setTopPlayers(Array.isArray(players) ? players.slice(0, 3) : []);
+          setLiveBattles(Number(battles.count) || 0);
+        }
+      } catch {
+        if (isActive) {
+          setTopPlayers([]);
+          setLiveBattles(0);
+        }
+      }
+    };
+
+    loadLiveStats();
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const features = [
     {

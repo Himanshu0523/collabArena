@@ -3,7 +3,7 @@ import { battleSocket } from '../../websocket/battleSocket';
 import QuickEmotes from './QuickEmotes';
 import { cn } from '@/shared/utils/cn';
 
-export default function BattleChat({ messages, battleId }) {
+export default function BattleChat({ messages }) {
   const [input, setInput] = useState('');
   const chatRef = useRef(null);
 

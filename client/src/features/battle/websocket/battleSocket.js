@@ -5,9 +5,7 @@ import { store } from '@/app/store';
 import { 
   updateOpponentCode, 
   setBattleStatus, 
-  updateTimer,
   addChatMessage,
-  setSubmissionResult,
   setBattle
 } from '../store/battleSlice';
 
@@ -49,11 +47,11 @@ class BattleSocket {
       }));
     });
 
-    this.socket.on('opponent_submitted', (data) => {
+    this.socket.on('opponent_submitted', () => {
       store.dispatch(setBattleStatus('opponent_submitted'));
     });
 
-    this.socket.on('battle_ended', (data) => {
+    this.socket.on('battle_ended', () => {
       store.dispatch(setBattleStatus('ended'));
     });
 

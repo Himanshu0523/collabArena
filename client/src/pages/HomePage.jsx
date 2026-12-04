@@ -1,12 +1,13 @@
 import { Link } from 'react-router-dom';
 import {
   Code, Zap, Trophy, Users, Globe, Shield,
-  ArrowRight, Play, Star, TrendingUp, Clock,
+  ArrowRight, Play, TrendingUp, Clock,
   ChevronRight, Flame, CheckCircle, XCircle, 
   BarChart2, Terminal, Award, ChevronUp
 } from 'lucide-react';
 import { useState, useEffect, useRef } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
+import ProductShowcase from '@/components/marketing/ProductShowcase';
 
 // ─── Static Data ────────
 
@@ -15,37 +16,37 @@ const FEATURES = [
     icon: Zap,
     title: 'Real-time Battles',
     description: 'Compete head-to-head with developers worldwide. See their code progress live as you race to the solution.',
-    color: 'from-yellow-500 to-orange-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Trophy,
     title: 'Weekly Tournaments',
     description: 'Bracket-style tournaments every Sunday. Win ELO rating, badges, and bragging rights on the global leaderboard.',
-    color: 'from-purple-500 to-pink-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Shield,
     title: 'Skill-based Matching',
     description: 'Our ELO system matches you with opponents at your exact level — never a stomp, always a challenge.',
-    color: 'from-green-500 to-emerald-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: BarChart2,
     title: 'Deep Analytics',
     description: 'Track speed, accuracy, and patterns across topics. Know exactly which data structures to fix next.',
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Terminal,
     title: '15+ Languages',
     description: 'Python, JavaScript, Java, C++, Go, Rust and more. Switch languages mid-battle if you dare.',
-    color: 'from-red-500 to-pink-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Zap,
     title: 'AI Code Coach',
     description: 'After every battle, AI reviews your solution — time complexity, style, edge cases — in plain English.',
-    color: 'from-indigo-500 to-purple-500',
+    color: 'from-violet-300 to-cyan-300',
   },
 ];
 
@@ -60,7 +61,7 @@ const LEADERBOARD = [
 const TESTIMONIALS = [
   {
     initials: 'SC', name: 'Sarah Chen',    role: 'Software Engineer, Google',   color: '#4F46E5',
-    content: 'Got my Google offer after 3 months on CodeBattle. Real competition beats passive studying every time.',
+    content: 'Got my Google offer after 3 months on CodeCollab Arena. Real competition beats passive studying every time.',
     rating: 5,
   },
   {
@@ -83,273 +84,25 @@ const ACTIVITY_FEED = [
   { type: 'badge',  icon: Award,     color: 'text-purple-400 bg-purple-500/10', text: 'Earned badge: "Speed Demon" — solved in under 3 min', time: '2 days ago' },
 ];
 
-const STATS = [
-  { icon: Users,     value: '10,000+', label: 'Active Coders' },
-  { icon: Trophy,    value: '50,000+', label: 'Battles Fought' },
-  { icon: Code,      value: '1,200+',  label: 'Problems' },
-  { icon: Globe,     value: '150+',    label: 'Countries' },
-];
-
 const STEPS = [
   { step: '01', title: 'Create your profile', description: 'Sign up, pick your languages, and set your skill level. Takes 60 seconds.', color: 'from-blue-500 to-cyan-500' },
   { step: '02', title: 'Choose a mode',       description: 'Quick battle, ranked match, daily challenge, or join a live tournament.', color: 'from-purple-500 to-pink-500' },
   { step: '03', title: 'Battle & improve',    description: 'Race to solve, earn ELO, get AI review, and watch your skills compound.', color: 'from-orange-500 to-red-500' },
 ];
 
-// ─── UPGRADED: High-End Fluid Floating Background ─────────────────────────────
+// ─── Lightweight decorative background ───────────────────────────────────────
 function FloatingBackground() {
-  const [tokens, setTokens] = useState([]);
-  const [matrixStreams, setMatrixStreams] = useState([]);
-
-  useEffect(() => {
-    // 1. Core Floating Logical Tokens
-    const codeSymbols = [
-      '{ ... }', '</>', '=>', '[ i ]', '&&', '++', '!=', 'const', 'await', 
-      'fn()', 'import', 'ptr*', '0x7FFF', '::', 'nil', '->'
-    ];
-
-    const themeColors = [
-      'text-indigo-500/15 drop-shadow-[0_0_20px_rgba(79,70,229,0.25)]',
-      'text-purple-500/15 drop-shadow-[0_0_20px_rgba(147,51,234,0.25)]',
-      'text-pink-500/10 drop-shadow-[0_0_20px_rgba(236,72,153,0.15)]',
-      'text-cyan-500/20 drop-shadow-[0_0_20px_rgba(6,182,212,0.3)]',
-      'text-blue-500/15 drop-shadow-[0_0_20px_rgba(59,130,246,0.2)]',
-      'text-emerald-500/15 drop-shadow-[0_0_20px_rgba(16,185,129,0.25)]'
-    ];
-
-    const cols = 5; // Higher frequency grid layout
-    const rows = 3; 
-    const newTokens = [];
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const cellLeft = (c / cols) * 100; 
-        const cellTop = (r / rows) * 100;
-
-        const innerOffsetX = 4 + Math.random() * 12; 
-        const innerOffsetY = 4 + Math.random() * 16;
-        
-        const symbol = codeSymbols[Math.floor(Math.random() * codeSymbols.length)];
-        
-        // Multi-layered depth layers (Foreground crisp vs background macroblur)
-        const depthRandom = Math.random();
-        let fontSize = Math.floor(Math.random() * 10) + 16; 
-        let blurClass = 'blur-[1.5px]';
-        let baseOpacity = 0.15;
-        
-        if (depthRandom > 0.7) { // Midground layer
-          fontSize = Math.floor(Math.random() * 10) + 26;
-          blurClass = 'blur-[0.5px]';
-          baseOpacity = 0.35;
-        } else if (depthRandom > 0.9) { // Foreground sharp layer
-          fontSize = Math.floor(Math.random() * 12) + 38;
-          blurClass = 'blur-none';
-          baseOpacity = 0.55;
-        }
-
-        const maxDrift = 50; 
-
-        newTokens.push({
-          symbol,
-          fontSize,
-          blurClass,
-          left: `calc(${cellLeft}% + ${innerOffsetX}%)`,
-          top: `calc(${cellTop}% + ${innerOffsetY}%)`,
-          delay: Math.random() * -15, 
-          duration: Math.floor(Math.random() * 20) + 30, // Unhurried slow liquid tracking
-          color: themeColors[(r * cols + c) % themeColors.length],
-          xTrajectory: [0, Math.random() * maxDrift - maxDrift / 2, Math.random() * maxDrift - maxDrift / 2, 0],
-          yTrajectory: [0, Math.random() * maxDrift - maxDrift / 2, Math.random() * maxDrift - maxDrift / 2, 0],
-          opacityTrajectory: [baseOpacity, baseOpacity * 1.8, baseOpacity * 0.7, baseOpacity],
-          flickerDelay: Math.random() * 5
-        });
-      }
-    }
-    setTokens(newTokens);
-
-    // 2. Matrix Executable Vertical Background Streams
-    const matrixFragments = [
-    '0x4000: MOV AX, 0x0100',
-    'segment .text',
-    'call query_tree(root)',
-    'mov ecx, offset buffer',
-    'lea rsi, [rdi + 16]',
-    'cmp rax, rsi',
-    'je handle_cycle',
-    '0xFFFF: RETN',
-    '8086_IRQ_handler:'
-];
-
-    const streams = Array.from({ length: 6 }).map((_, i) => ({
-      text: matrixFragments[Math.floor(Math.random() * matrixFragments.length)],
-      left: `${10 + (i * 16) + (Math.random() * 5)}%`,
-      top: `${15 + (Math.random() * 60)}%`,
-      duration: 8 + Math.random() * 6,
-      delay: Math.random() * -5,
-      color: Math.random() > 0.5 ? 'text-indigo-500/5' : 'text-cyan-500/5'
-    }));
-    setMatrixStreams(streams);
-
-  }, []);
-
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none font-mono">
-      
-      {/* Dynamic Digital Rain Streams */}
-      {matrixStreams.map((stream, idx) => (
-        <motion.div
-          key={`stream-${idx}`}
-          className={`absolute text-[11px] whitespace-nowrap tracking-mono font-medium ${stream.color}`}
-          style={{ left: stream.left, top: stream.top }}
-          animate={{
-            y: [-40, 120],
-            opacity: [0, 0.7, 0.7, 0]
-          }}
-          transition={{
-            duration: stream.duration,
-            repeat: Infinity,
-            delay: stream.delay,
-            ease: "linear"
-          }}
-        >
-          {stream.text}
-        </motion.div>
-      ))}
-
-      {/* Primary Floating Multilayer Tokens */}
-      {tokens.map((token, idx) => (
-        <motion.div
-          key={`token-${idx}`}
-          className={`absolute font-bold tracking-wider ${token.color} ${token.blurClass}`}
-          style={{
-            fontSize: token.fontSize,
-            top: token.top,
-            left: token.left,
-          }}
-          animate={{
-            x: token.xTrajectory,
-            y: token.yTrajectory,
-            opacity: token.opacityTrajectory,
-            rotate: [0, -25, 25, 0],
-          }}
-          transition={{
-            duration: token.duration,
-            repeat: Infinity,
-            delay: token.delay,
-            ease: "easeInOut",
-          }}
-        >
-          {/* Internal Character Compilation Micro-Flicker Effect */}
-          <motion.span
-            animate={{ opacity: [1, 0.8, 1, 0.4, 1, 1] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: token.flickerDelay,
-              times: [0, 0.05, 0.06, 0.07, 0.09, 1]
-            }}
-          >
-            {token.symbol}
-          </motion.span>
-        </motion.div>
-      ))}
-    </div>
-  ); 
-}
-
-// ─── Live Battle Component ───────────────────────────────────────────────────
-
-function LiveBattle() {
-  const DURATION = 15 * 60; 
-  const startRef = useRef(Date.now() - 10 * 60 * 1000); 
-  const [elapsed, setElapsed] = useState(10 * 60);
-  const [p1Progress, setP1Progress] = useState(72);
-  const [p2Progress, setP2Progress] = useState(58);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      const now = Date.now();
-      const e = Math.floor((now - startRef.current) / 1000);
-      setElapsed(Math.min(e, DURATION));
-
-      setP1Progress(prev => Math.min(100, prev + (Math.random() > 0.7 ? Math.random() * 1.5 : 0)));
-      setP2Progress(prev => Math.min(100, prev + (Math.random() > 0.65 ? Math.random() * 2 : 0)));
-    }, 2000);
-    return () => clearInterval(interval);
-  }, []);
-
-  const remaining = DURATION - elapsed;
-  const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
-  const secs = (remaining % 60).toString().padStart(2, '0');
-  const isUrgent = remaining < 120;
-
-  return (
-    <div className="bg-gray-800/60 border border-gray-700/60 rounded-2xl p-5 mt-8 backdrop-blur-sm relative z-10">
-      {/* Header */}
-      <div className="flex items-center justify-between mb-4">
-        <div className="flex items-center gap-2">
-          <span className="relative flex h-2 w-2">
-            <span className="animate-ping absolute inline-flex h-full w-full rounded-full bg-red-400 opacity-75"></span>
-            <span className="relative inline-flex rounded-full h-2 w-2 bg-red-500"></span>
-          </span>
-          <span className="text-xs font-medium text-gray-300">Live Battle</span>
-          <span className="text-xs text-gray-500 bg-gray-700/50 px-2 py-0.5 rounded-full">Two Sum — Medium</span>
-        </div>
-        <div className={`flex items-center gap-1.5 text-sm font-mono font-semibold ${isUrgent ? 'text-red-400' : 'text-gray-300'}`}>
-          <Clock size={14} />
-          {mins}:{secs}
-        </div>
-      </div>
-
-      {/* Players */}
-      <div className="grid grid-cols-[1fr_auto_1fr] gap-3 items-center mb-4">
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-10 h-10 rounded-full bg-indigo-600 flex items-center justify-center text-white text-sm font-semibold">AK</div>
-          <div className="text-center">
-            <p className="text-sm text-white font-medium">Aditya K.</p>
-            <p className="text-xs text-gray-400">Python 🇮🇳 • ELO 1840</p>
-          </div>
-        </div>
-
-        <div className="text-xs text-gray-500 font-semibold bg-gray-700/60 border border-gray-600/40 px-2 py-1 rounded-lg">VS</div>
-
-        <div className="flex flex-col items-center gap-1.5">
-          <div className="w-10 h-10 rounded-full bg-sky-500 flex items-center justify-center text-white text-sm font-semibold">SM</div>
-          <div className="text-center">
-            <p className="text-sm text-white font-medium">Sara M.</p>
-            <p className="text-xs text-gray-400">JavaScript 🇩🇪 • ELO 1820</p>
-          </div>
-        </div>
-      </div>
-
-      {/* Progress Bars */}
-      <div className="space-y-2.5">
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400 w-16 shrink-0">Aditya K.</span>
-          <div className="flex-1 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-indigo-500 rounded-full transition-all duration-[2000ms] ease-out"
-              style={{ width: `${Math.round(p1Progress)}%` }}
-            />
-          </div>
-          <span className="text-xs text-white font-medium w-8 text-right">{Math.round(p1Progress)}%</span>
-        </div>
-        <div className="flex items-center gap-3">
-          <span className="text-xs text-gray-400 w-16 shrink-0">Sara M.</span>
-          <div className="flex-1 h-1.5 bg-gray-700 rounded-full overflow-hidden">
-            <div
-              className="h-full bg-sky-500 rounded-full transition-all duration-[2000ms] ease-out"
-              style={{ width: `${Math.round(p2Progress)}%` }}
-            />
-          </div>
-          <span className="text-xs text-white font-medium w-8 text-right">{Math.round(p2Progress)}%</span>
-        </div>
-      </div>
-
-      <p className="text-xs text-gray-500 mt-3 text-center">1,847 watching live</p>
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div className="premium-grid absolute inset-0 opacity-60" />
+      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-indigo-500/10 blur-[120px]" />
+      <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-violet-500/10 blur-[110px]" />
     </div>
   );
 }
+
+// ─── Live Battle Component ───────────────────────────────────────────────────
 
 // ─── Today's Challenge Component ─────────────────────────────────────────────
 
@@ -415,7 +168,8 @@ function TodaysChallenge() {
             <button
               key={lang}
               onClick={() => setLanguage(lang)}
-              className={`text-xs px-3 py-1.5 rounded-lg transition-all duration-150 font-medium ${
+              aria-pressed={language === lang}
+              className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-150 font-medium active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
                 language === lang
                   ? 'bg-indigo-600 text-white'
                   : 'text-gray-400 bg-gray-700/50 hover:bg-gray-700'
@@ -441,13 +195,13 @@ function TodaysChallenge() {
       <div className="flex gap-2">
         <Link
           to="/battle"
-          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2.5 rounded-xl transition-colors duration-200"
+          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.97] hover:shadow-[0_0_22px_rgba(99,102,241,0.2)] text-white text-sm font-medium py-2.5 rounded-xl transition-all duration-200"
         >
           <Play size={15} /> Solve Challenge
         </Link>
         <Link
           to="/problems"
-          className="flex items-center justify-center gap-1.5 border border-gray-700 hover:border-gray-600 text-gray-300 text-sm px-4 py-2.5 rounded-xl transition-colors duration-200"
+          className="flex items-center justify-center gap-1.5 border border-gray-700 hover:border-violet-300/40 active:scale-[0.97] text-gray-300 text-sm px-4 py-2.5 rounded-xl transition-all duration-200"
         >
           Browse All
         </Link>
@@ -576,12 +330,11 @@ function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-gray-800/60 border border-gray-700/50 rounded-2xl p-6 hover:border-gray-600/60 transition-all duration-300"
+              className="testimonial-card bg-gray-800/60 border border-gray-700/50 rounded-2xl p-6 hover:-translate-y-0.5 hover:border-violet-300/30 transition-all duration-200"
             >
-              <div className="flex gap-0.5 mb-4">
-                {Array.from({ length: t.rating }).map((_, j) => (
-                  <Star key={j} size={14} className="text-yellow-400 fill-yellow-400" />
-                ))}
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-violet-300/[0.06] px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-violet-200/90">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
+                {['Career preparation', 'Consistent practice', 'Code quality'][i]}
               </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-5">"{t.content}"</p>
               <div className="flex items-center gap-3">
@@ -604,15 +357,126 @@ function Testimonials() {
   );
 }
 
+
+// ─── Accessible, container-bound cyber puppet cursor ─────────────────────────
+function PuppetFollower({ containerRef }) {
+  const puppetRef = useRef(null);
+
+  useEffect(() => {
+    const container = containerRef.current;
+    const puppet = puppetRef.current;
+    if (!container || !puppet) return undefined;
+
+    const finePointer = window.matchMedia('(pointer: fine)');
+    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
+    if (!finePointer.matches || reducedMotion.matches) return undefined;
+
+    const target = { x: 0, y: 0 };
+    const current = { x: 0, y: 0 };
+    let frameId = 0;
+    let active = false;
+    let inView = true;
+    let pageVisible = !document.hidden;
+    let initialized = false;
+
+    const stop = () => {
+      if (frameId) cancelAnimationFrame(frameId);
+      frameId = 0;
+    };
+
+    const render = () => {
+      if (!active || !inView || !pageVisible) {
+        stop();
+        return;
+      }
+
+      current.x += (target.x - current.x) * 0.115;
+      current.y += (target.y - current.y) * 0.115;
+      const dx = target.x - current.x;
+      const dy = target.y - current.y;
+      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
+
+      puppet.style.transform = `translate3d(${current.x - 18}px, ${current.y - 18}px, 0) rotate(${angle}deg)`;
+      puppet.style.opacity = '1';
+
+      if (Math.abs(dx) + Math.abs(dy) > 0.15) {
+        frameId = requestAnimationFrame(render);
+      } else {
+        frameId = 0;
+      }
+    };
+
+    const onPointerMove = (event) => {
+      if (event.pointerType === 'touch') return;
+      const bounds = container.getBoundingClientRect();
+      target.x = Math.max(20, Math.min(bounds.width - 20, event.clientX - bounds.left));
+      target.y = Math.max(20, Math.min(bounds.height - 20, event.clientY - bounds.top));
+
+      if (!initialized) {
+        current.x = target.x;
+        current.y = target.y;
+        initialized = true;
+      }
+      active = true;
+      if (!frameId && inView && pageVisible) frameId = requestAnimationFrame(render);
+    };
+
+    const onPointerLeave = () => {
+      active = false;
+      stop();
+      puppet.style.opacity = '0';
+    };
+
+    const onVisibilityChange = () => {
+      pageVisible = !document.hidden;
+      if (!pageVisible) stop();
+      else if (active && inView && !frameId) frameId = requestAnimationFrame(render);
+    };
+
+    const observer = new IntersectionObserver(([entry]) => {
+      inView = entry.isIntersecting;
+      if (!inView) stop();
+      else if (active && pageVisible && !frameId) frameId = requestAnimationFrame(render);
+    }, { threshold: 0.05 });
+
+    observer.observe(container);
+    container.addEventListener('pointermove', onPointerMove, { passive: true });
+    container.addEventListener('pointerleave', onPointerLeave);
+    document.addEventListener('visibilitychange', onVisibilityChange);
+
+    return () => {
+      stop();
+      observer.disconnect();
+      container.removeEventListener('pointermove', onPointerMove);
+      container.removeEventListener('pointerleave', onPointerLeave);
+      document.removeEventListener('visibilitychange', onVisibilityChange);
+    };
+  }, [containerRef]);
+
+  return (
+    <div
+      ref={puppetRef}
+      aria-hidden="true"
+      className="cc-puppet pointer-events-none absolute left-0 top-0 z-20 h-9 w-9 opacity-0"
+    >
+      <span className="cc-puppet-tail cc-puppet-tail-one" />
+      <span className="cc-puppet-tail cc-puppet-tail-two" />
+      <span className="cc-puppet-orbit" />
+      <span className="cc-puppet-core">
+        <span className="cc-puppet-eye" />
+      </span>
+    </div>
+  );
+}
+
 // ─── Main HomePage ────────────────────────────────────────────────────────────
 
 const HomePage = () => {
-  const [scrolled, setScrolled] = useState(false);
+  const heroRef = useRef(null);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
       setShowScrollTop(window.scrollY > 500);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
@@ -627,109 +491,155 @@ const HomePage = () => {
       {/* ── BACKGROUND ANIMATIONS ── */}
       <FloatingBackground />
 
-      {/* ── Hero ───────────────────────────────────────────────────────────── */}
-      <section className="relative pt-28 pb-16 px-4 overflow-hidden z-10">
-        {/* Background glows */}
-        <div className="absolute inset-0 pointer-events-none">
-          <div className="absolute -top-32 -right-32 w-96 h-96 bg-indigo-600 rounded-full opacity-10 blur-3xl" />
-          <div className="absolute top-1/2 -left-32 w-80 h-80 bg-purple-600 rounded-full opacity-10 blur-3xl" />
-          <div className="absolute bottom-0 left-1/2 w-72 h-72 bg-pink-600 rounded-full opacity-8 blur-3xl" />
+      {/* ── Premium synthwave hero ─────────────────────────────────────────── */}
+      <section ref={heroRef} className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">\n        <PuppetFollower containerRef={heroRef} />
+        <div className="cc-hero-grid" aria-hidden="true" />
+        <div className="cc-hero-glow" aria-hidden="true" />
+        <div className="cc-hero-architecture cc-hero-architecture-left" aria-hidden="true">
+          <span className="cc-coordinate">X 04.821 / Y 09.144</span>
+          <span className="cc-wireframe cc-wireframe-cube" />
+          <span className="cc-bracket cc-bracket-left">&#123;</span>
+          <span className="cc-coordinate cc-coordinate-bottom">SYS.NODE // 001</span>
+        </div>
+        <div className="cc-hero-architecture cc-hero-architecture-right" aria-hidden="true">
+          <span className="cc-coordinate">ARENA.RUNTIME / ACTIVE</span>
+          <span className="cc-wireframe cc-wireframe-orbit" />
+          <span className="cc-bracket cc-bracket-right">&#125;</span>
+          <span className="cc-coordinate cc-coordinate-bottom">LATENCY 12ms</span>
         </div>
 
-        <div className="max-w-7xl mx-auto relative">
-          <div className="max-w-3xl mx-auto text-center">
-            {/* Badge Reveal */}
-            <motion.div 
-              initial={{ opacity: 0, y: -20 }}
+        <div className="relative z-10 mx-auto max-w-6xl">
+          <div className="mx-auto max-w-4xl text-center">
+            <motion.div
+              initial={{ opacity: 0, y: 14 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.5 }}
-              className="inline-flex items-center gap-2 px-4 py-1.5 bg-indigo-500/10 border border-indigo-500/20 rounded-full mb-7"
+              transition={{ duration: 0.55 }}
+              className="cc-hero-eyebrow mb-8 inline-flex items-center gap-2 rounded-full px-4 py-2"
             >
-              <Zap size={13} className="text-indigo-400" />
-              <span className="text-xs text-indigo-300 font-medium">New: AI Code Coach — free for all users</span>
+              <span className="cc-status-dot" />
+              <span>THE COMPETITIVE CODING ARENA</span>
+              <span className="cc-eyebrow-divider" />
+              <span className="text-violet-200/80">BUILT FOR THE NEXT MOVE</span>
             </motion.div>
 
-            {/* Heading Staggered Reveal */}
-            <motion.h1 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.h1
+              initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.1 }}
-              className="text-5xl md:text-6xl lg:text-7xl font-bold text-white mb-5 leading-[1.1] tracking-tight"
+              transition={{ duration: 0.65, delay: 0.08 }}
+              className="cc-hero-title mx-auto mb-6 max-w-5xl text-5xl font-extrabold tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
             >
-              Battle your way to{' '}
-              <span className="bg-gradient-to-r from-indigo-400 via-purple-400 to-pink-400 bg-clip-text text-transparent">
-                coding mastery
-              </span>
+              Think faster.
+              <br className="hidden sm:block" />
+              <span className="cc-hero-gradient">Code sharper.</span>
+              <br className="hidden sm:block" />
+              Compete beyond.
             </motion.h1>
 
-            <motion.p 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.p
+              initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.2 }}
-              className="text-lg text-gray-400 mb-9 max-w-2xl mx-auto leading-relaxed"
+              transition={{ duration: 0.6, delay: 0.18 }}
+              className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-300/70 sm:text-lg"
             >
-              Compete in real-time 1v1 battles, climb the global leaderboard, and level up
-              through doing — not watching. Join 10,000+ developers who practice daily on CodeBattle.
+              A real-time arena for developers who want to sharpen their problem-solving,
+              challenge their limits, and prove their skills one battle at a time.
             </motion.p>
 
-            {/* CTA Buttons */}
-            <motion.div 
-              initial={{ opacity: 0, y: 25 }}
+            <motion.div
+              initial={{ opacity: 0, y: 16 }}
               animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.3 }}
-              className="flex flex-col sm:flex-row items-center justify-center gap-3 mb-14"
+              transition={{ duration: 0.6, delay: 0.28 }}
+              className="mb-14 flex flex-col items-center justify-center gap-3 sm:flex-row"
             >
               <Link
                 to="/register"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5
-                           bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
-                           text-white font-semibold rounded-xl transition-all duration-200
-                           shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02]"
+                className="cc-hero-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white transition-transform active:scale-[0.97] sm:w-auto"
               >
-                Start battling — it's free
-                <Play size={16} className="group-hover:translate-x-0.5 transition-transform" />
+                Enter the arena
+                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
               </Link>
-              <Link
-                to="/demo"
-                className="group w-full sm:w-auto inline-flex items-center justify-center gap-2 px-8 py-3.5
-                           border border-gray-700 hover:border-gray-600 text-gray-300 font-semibold
-                           rounded-xl transition-all duration-200 hover:bg-gray-800/60"
+              <a
+                href="#features"
+                className="cc-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-slate-200 sm:w-auto"
               >
-                Watch 2-min demo
-                <ChevronRight size={16} className="group-hover:translate-x-0.5 transition-transform" />
-              </Link>
+                Explore the platform
+                <ChevronRight size={17} />
+              </a>
             </motion.div>
-
-            {/* Stats Cards */}
-            <div className="grid grid-cols-2 md:grid-cols-4 gap-3 max-w-2xl mx-auto">
-              {STATS.map((stat, i) => (
-                <motion.div
-                  key={i}
-                  initial={{ opacity: 0, scale: 0.9 }}
-                  animate={{ opacity: 1, scale: 1 }}
-                  transition={{ duration: 0.4, delay: 0.4 + (i * 0.05) }}
-                  className="bg-gray-800/50 border border-gray-700/50 rounded-xl py-4 px-3 text-center
-                             hover:border-gray-600/60 transition-all duration-200"
-                >
-                  <stat.icon className="text-indigo-400 mx-auto mb-2" size={20} />
-                  <div className="text-xl font-bold text-white mb-0.5">{stat.value}</div>
-                  <div className="text-xs text-gray-400">{stat.label}</div>
-                </motion.div>
-              ))}
-            </div>
           </div>
 
-          {/* Live Battle Smooth Reveal */}
-          <motion.div 
-            initial={{ opacity: 0, y: 40 }}
-            animate={{ opacity: 1, y: 0 }}
-            transition={{ duration: 0.7, delay: 0.6, type: "spring", stiffness: 100 }}
-            className="max-w-2xl mx-auto"
+          <motion.div
+            initial={{ opacity: 0, y: 28, scale: 0.985 }}
+            animate={{ opacity: 1, y: 0, scale: 1 }}
+            transition={{ duration: 0.75, delay: 0.38 }}
+            className="cc-hero-console mx-auto max-w-5xl"
           >
-            <LiveBattle />
+            <div className="cc-console-topbar flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
+              <div className="flex items-center gap-2">
+                <span className="cc-window-dot cc-window-dot-red" />
+                <span className="cc-window-dot cc-window-dot-amber" />
+                <span className="cc-window-dot cc-window-dot-green" />
+                <span className="ml-3 hidden font-mono text-[10px] tracking-[0.18em] text-slate-400 sm:inline">CODECOLLAB / MATCH_SESSION</span>
+              </div>
+              <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-violet-200/80">
+                <span className="cc-status-dot" /> SYSTEM READY
+              </div>
+            </div>
+            <div className="grid gap-0 md:grid-cols-[1.1fr_.9fr]">
+              <div className="cc-console-code p-5 sm:p-7">
+                <div className="mb-5 flex items-center justify-between">
+                  <span className="font-mono text-xs text-slate-400">solution.cpp</span>
+                  <span className="rounded-md border border-violet-400/20 bg-violet-400/10 px-2 py-1 font-mono text-[10px] text-violet-200">C++20</span>
+                </div>
+                <div className="space-y-2 overflow-hidden font-mono text-xs leading-relaxed sm:text-sm">
+                  <p><span className="text-violet-300">01</span><span className="ml-5 text-fuchsia-300">#include</span> <span className="text-emerald-200">&lt;bits/stdc++.h&gt;</span></p>
+                  <p><span className="text-violet-300">02</span><span className="ml-5 text-slate-500">// every millisecond counts</span></p>
+                  <p><span className="text-violet-300">03</span><span className="ml-5 text-sky-300">int</span> <span className="text-amber-200">main</span><span className="text-slate-300">() &#123;</span></p>
+                  <p><span className="text-violet-300">04</span><span className="ml-10 text-sky-300">ios</span><span className="text-slate-300">::</span><span className="text-amber-200">sync_with_stdio</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">false</span><span className="text-slate-300">);</span></p>
+                  <p><span className="text-violet-300">05</span><span className="ml-10 text-sky-300">cin</span><span className="text-slate-300">.</span><span className="text-amber-200">tie</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">nullptr</span><span className="text-slate-300">);</span></p>
+                  <p><span className="text-violet-300">06</span><span className="ml-10 text-emerald-200">solve</span><span className="text-slate-300">();</span></p>
+                  <p><span className="text-violet-300">07</span><span className="ml-5 text-slate-300">&#125;</span></p>
+                </div>
+                <div className="mt-7 flex items-center gap-3 border-t border-white/[0.07] pt-4">
+                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]" />
+                  <span className="font-mono text-[10px] tracking-wider text-emerald-200/80">EDITOR CONNECTED</span>
+                  <span className="ml-auto font-mono text-[10px] text-slate-500">UTF-8 · LF</span>
+                </div>
+              </div>
+              <div className="cc-console-match p-5 sm:p-7">
+                <div className="mb-6 flex items-center justify-between">
+                  <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400">LIVE MATCH PREVIEW</span>
+                  <span className="rounded-full border border-rose-400/20 bg-rose-400/10 px-2.5 py-1 font-mono text-[9px] tracking-wider text-rose-200"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-rose-400" /> LIVE</span>
+                </div>
+                <div className="mb-7 flex items-center justify-between">
+                  <div className="text-center">
+                    <div className="cc-player-avatar">YOU</div>
+                    <p className="mt-2 text-xs font-semibold text-white">Your side</p>
+                    <p className="font-mono text-[10px] text-slate-500">READY</p>
+                  </div>
+                  <div className="cc-versus">VS</div>
+                  <div className="text-center">
+                    <div className="cc-player-avatar cc-player-avatar-alt">OPP</div>
+                    <p className="mt-2 text-xs font-semibold text-white">Opponent</p>
+                    <p className="font-mono text-[10px] text-slate-500">READY</p>
+                  </div>
+                </div>
+                <div className="cc-match-track mb-3"><span /></div>
+                <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
+                  <span>PROBLEM: ARRAY / 02</span><span>RANKED QUEUE</span>
+                </div>
+                <div className="mt-7 grid grid-cols-3 gap-2">
+                  <div className="cc-mini-stat"><strong>01</strong><span>HEAD TO HEAD</span></div>
+                  <div className="cc-mini-stat"><strong>LIVE</strong><span>SYNC ENGINE</span></div>
+                  <div className="cc-mini-stat"><strong>∞</strong><span>SKILL CEILING</span></div>
+                </div>
+              </div>
+            </div>
           </motion.div>
         </div>
       </section>
+
+      <ProductShowcase />
 
       {/* ── Features ───────────────────────────────────────────────────────── */}
       <section id="features" className="py-20 px-4 bg-gray-800/20 relative z-10">
@@ -749,21 +659,23 @@ const HomePage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {FEATURES.map((feature, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
+                key={feature.title}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                whileHover={{ y: -6, scale: 1.02, rotateX: 1.5, rotateY: -1.5 }}
-                className="group bg-gray-800/50 border border-gray-700/50 rounded-2xl p-7
-                           hover:border-indigo-500/50 hover:bg-gray-800/80 transition-all duration-300
-                           hover:shadow-xl hover:shadow-indigo-500/5 cursor-pointer perspective-[1000px]"
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                whileHover={{ y: -2 }}
+                onPointerMove={(event) => {
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+                  event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+                }}
+                className="feature-spotlight group relative overflow-hidden rounded-2xl border border-white/[0.09]
+                           bg-slate-900/65 p-7 transition-[border-color,background,box-shadow] duration-200
+                           hover:border-violet-300/35 hover:bg-slate-900/90 hover:shadow-[0_12px_40px_rgba(139,92,246,0.09)]"
               >
-                <div
-                  className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-xl flex items-center
-                              justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-md`}
-                >
-                  <feature.icon className="text-white" size={22} />
+                <div className="relative z-10 mb-5 grid h-12 w-12 place-items-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] shadow-[inset_0_1px_rgba(255,255,255,0.05)]">
+                  <feature.icon className="text-violet-200" size={21} />
                 </div>
                 <h3 className="text-base font-semibold text-white mb-2">{feature.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
@@ -846,10 +758,9 @@ const HomePage = () => {
                 className="relative text-center z-10"
               >
                 <div
-                  className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-2xl flex items-center
-                              justify-center mx-auto mb-6 shadow-lg`}
+                  className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"
                 >
-                  <span className="text-2xl font-bold text-white">{item.step}</span>
+                  <span className="font-mono text-lg font-semibold tracking-widest text-violet-200">{item.step}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">{item.description}</p>
@@ -886,7 +797,7 @@ const HomePage = () => {
                   to="/register"
                   className="group inline-flex items-center gap-2 px-8 py-3.5
                              bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
-                             text-white font-semibold rounded-xl transition-all duration-200
+                             text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.97]
                              shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02]"
                 >
                   Get started free

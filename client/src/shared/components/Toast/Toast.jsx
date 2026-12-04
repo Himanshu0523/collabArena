@@ -1,15 +1,7 @@
-import { useState, useEffect, createContext, useContext } from 'react';
+import { useState, useEffect } from 'react';
 import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react';
 
-const ToastContext = createContext();
-
-export const useToast = () => {
-  const context = useContext(ToastContext);
-  if (!context) {
-    throw new Error('useToast must be used within ToastProvider');
-  }
-  return context;
-};
+import { ToastContext } from './ToastContext';
 
 const icons = {
   success: CheckCircle,
@@ -55,7 +47,7 @@ const ToastItem = ({ id, message, type, duration, onRemove }) => {
   );
 };
 
-export const ToastProvider = ({ children }) => {
+const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
 
   const addToast = (message, type = 'info', duration = 5000) => {
@@ -89,3 +81,4 @@ export const ToastProvider = ({ children }) => {
     </ToastContext.Provider>
   );
 };
+export { ToastProvider };

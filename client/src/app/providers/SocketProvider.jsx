@@ -1,10 +1,8 @@
-import { createContext, useContext, useEffect } from 'react';
+import { useEffect } from 'react';
 import { io } from 'socket.io-client';
 import { useSelector } from 'react-redux';
 
-const SocketContext = createContext(null);
-
-export const useSocket = () => useContext(SocketContext);
+import { SocketContext } from './SocketContext';
 
 export default function SocketProvider({ children }) {
   const { token } = useSelector((state) => state.auth);
@@ -12,7 +10,7 @@ export default function SocketProvider({ children }) {
   useEffect(() => {
     if (!token) return;
 
-    const socket = io(import.meta.env.VITE_WS_URL, {
+    const socket = io(import.meta.env.VITE_WS_URL || window.location.origin, {
       auth: { token }
     });
 

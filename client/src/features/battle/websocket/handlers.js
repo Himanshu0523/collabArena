@@ -9,7 +9,7 @@ import {
   setOpponentProgress
 } from '../store/battleSlice';
 
-export const createBattleHandlers = (socket) => {
+export const createBattleHandlers = () => {
   return {
     onOpponentCodeUpdate: (data) => {
       store.dispatch(updateOpponentCode({

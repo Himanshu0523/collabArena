@@ -1,29 +1,16 @@
-// features/battle/hooks/useQueueStatus.js
-import { useState, useEffect } from 'react';
+import { useCallback } from 'react';
 
-export const useQueueStatus = (queueTime) => {
-  const [dots, setDots] = useState('');
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setDots((prev) => prev.length >= 3 ? '' : prev + '.');
-    }, 500);
-    return () => clearInterval(interval);
-  }, []);
-
-  const formatQueueTime = (seconds) => {
+export const useQueueStatus = () => {
+  const formatQueueTime = useCallback((seconds = 0) => {
     const mins = Math.floor(seconds / 60);
     const secs = seconds % 60;
-    if (mins > 0) {
-      return `${mins}m ${secs}s`;
-    }
-    return `${secs}s`;
-  };
+    return mins > 0 ? `${mins}m ${secs}s` : `${secs}s`;
+  }, []);
 
-  const getQueueMessage = (status, time) => {
+  const getQueueMessage = useCallback((status) => {
     switch (status) {
       case 'searching':
-        return `Searching for opponent${dots}`;
+        return 'Searching for opponent...';
       case 'found':
         return 'Opponent found! Preparing battle...';
       case 'timeout':
@@ -31,11 +18,7 @@ export const useQueueStatus = (queueTime) => {
       default:
         return 'Ready to join queue';
     }
-  };
+  }, []);
 
-  return {
-    dots,
-    formatQueueTime,
-    getQueueMessage
-  };
+  return { formatQueueTime, getQueueMessage };
 };

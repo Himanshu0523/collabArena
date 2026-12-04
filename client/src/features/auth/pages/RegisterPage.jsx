@@ -1,6 +1,6 @@
 import { useState } from "react";
-import { Link, useNavigate } from "react-router-dom";
-import { useForm } from "react-hook-form";
+import { Link } from "react-router-dom";
+import { useForm, useWatch } from "react-hook-form";
 
 import Input from "@/shared/components/Input/Input";
 import Button from "@/shared/components/Button/Button";
@@ -23,17 +23,17 @@ export default function RegisterPage() {
   const [showPassword, setShowPassword] = useState(false);
   const [showConfirmPassword, setShowConfirmPassword] = useState(false);
 
-  const navigate = useNavigate();
   const { register: registerUser, isLoading, error: authError, clearAuthError } = useAuth();
 
   const {
     register,
     handleSubmit,
-    watch,
+    control,
     formState: { errors },
   } = useForm();
 
-  const password = watch("password", "");
+  const password = useWatch({ control, name: "password", defaultValue: "" });
+  const confirmPassword = useWatch({ control, name: "confirmPassword", defaultValue: "" });
 
   const passwordStrength = {
     hasMinLength: password.length >= 8,
@@ -225,7 +225,7 @@ export default function RegisterPage() {
                     error={errors.confirmPassword?.message}
                     {...register("confirmPassword", {
                       required: "Please confirm password",
-                      validate: (value) => value === watch("password") || "Passwords do not match",
+                      validate: (value) => value === password || "Passwords do not match",
                     })}
                   />
                   <button
@@ -235,7 +235,7 @@ export default function RegisterPage() {
                   >
                     {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-                  {watch("confirmPassword") && watch("confirmPassword") === watch("password") && (
+                  {confirmPassword && confirmPassword === password && (
                     <Check size={18} className="absolute right-10 top-1/2 -translate-y-1/2 text-green-400 z-10" />
                   )}
                 </div>

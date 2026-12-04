@@ -3,8 +3,7 @@ import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { 
   Code, Trophy, TrendingUp, Clock, Target, Swords, 
-  ChevronRight, Play, Users, Zap, Star, BookOpen, 
-  Plus, ArrowUp, ArrowRight
+  ChevronRight, BookOpen, ArrowUp
 } from 'lucide-react';
 import { profileApi } from '../api/profileApi';
 
@@ -14,20 +13,24 @@ const Dashboard = () => {
   const [isLoading, setIsLoading] = useState(true);
 
   useEffect(() => {
-    fetchUserStats();
-  }, []);
+    let isActive = true;
 
-  const fetchUserStats = async () => {
-    try {
-      // This will return empty/null for new users
-      const data = await profileApi.getUserStats();
-      setStats(data);
-    } catch (error) {
-      console.error('Failed to fetch stats:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  };
+    const loadUserStats = async () => {
+      try {
+        const data = await profileApi.getUserStats();
+        if (isActive) setStats(data);
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+      } finally {
+        if (isActive) setIsLoading(false);
+      }
+    };
+
+    loadUserStats();
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   // New user empty state
   const isNewUser = !stats || (stats.totalBattles === 0 && stats.problemsSolved === 0);

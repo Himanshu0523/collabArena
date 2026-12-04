@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { battleAPI } from '../api/battle.api';
 import { setSubmissionResult, setError } from '../store/battleSlice';
-import ResultsModal from '../components/results/ResultsModal';
 import StatsComparison from '../components/results/StatsComparison';
 import ELOChange from '../components/results/ELOChange';
 import RematchButton from '../components/results/RematchButton';
@@ -115,7 +114,7 @@ export default function BattleResultsPage() {
 
         {/* Actions */}
         <div className="flex gap-4 justify-center mt-8">
-          <RematchButton battleId={battleId} />
+          <RematchButton />
           <button
             onClick={() => navigate('/arena')}
             className="px-8 py-3 bg-gray-800 hover:bg-gray-700 rounded-lg transition-colors"
