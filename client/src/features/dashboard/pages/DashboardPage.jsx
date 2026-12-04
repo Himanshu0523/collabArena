@@ -161,6 +161,7 @@ export default function DashboardPage() {
   const { rankedMatch } = useMatchmaking();
   const [stats, setStats] = useState(null);
   const [battles, setBattles] = useState([]);
+  const [battleAggregate, setBattleAggregate] = useState(null);
   const [statsLoading, setStatsLoading] = useState(true);
   const [battlesLoading, setBattlesLoading] = useState(true);
   const [statsError, setStatsError] = useState('');
@@ -183,8 +184,12 @@ export default function DashboardPage() {
     let active = true;
     battleAPI.getBattleHistory(1)
       .then((response) => {
-        const list = Array.isArray(response) ? response : response?.battles || response?.data?.battles || response?.data || [];
-        if (active) setBattles(Array.isArray(list) ? list : []);
+        const payload = response?.data || response;
+        const list = Array.isArray(payload) ? payload : payload?.battles || [];
+        if (active) {
+          setBattles(Array.isArray(list) ? list : []);
+          setBattleAggregate(payload?.stats && typeof payload.stats === 'object' ? payload.stats : null);
+        }
       })
       .catch(() => { if (active) setBattlesError('Battle history is temporarily unavailable.'); })
       .finally(() => { if (active) setBattlesLoading(false); });
@@ -216,9 +221,9 @@ export default function DashboardPage() {
 
   // Prefer the profile aggregate, but never let stale zero aggregates hide
   // completed battles already returned by the authenticated history endpoint.
-  const totalBattles = Math.max(asNumber(stats?.totalBattles), derived.count);
-  const wins = Math.max(asNumber(stats?.wins ?? stats?.battlesWon), derived.wins);
-  const losses = Math.max(asNumber(stats?.losses), derived.losses);
+  const totalBattles = asNumber(battleAggregate?.totalBattles, Math.max(asNumber(stats?.totalBattles), derived.count));
+  const wins = asNumber(battleAggregate?.wins, Math.max(asNumber(stats?.wins ?? stats?.battlesWon), derived.wins));
+  const losses = asNumber(battleAggregate?.losses, Math.max(asNumber(stats?.losses), derived.losses));
   const winRate = totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0;
   const elo = asNumber(stats?.rating ?? stats?.elo ?? user?.elo, 1200);
   const latestBattle = normalizedBattles[0];
