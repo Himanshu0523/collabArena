@@ -1,4 +1,4 @@
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { 
@@ -12,21 +12,25 @@ const Dashboard = () => {
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchUserStats = useCallback(async () => {
-    try {
-      // This will return empty/null for new users
-      const data = await profileApi.getUserStats();
-      setStats(data);
-    } catch (error) {
-      console.error('Failed to fetch stats:', error);
-    } finally {
-      setIsLoading(false);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchUserStats();
-  }, [fetchUserStats]);
+    let isActive = true;
+
+    const loadUserStats = async () => {
+      try {
+        const data = await profileApi.getUserStats();
+        if (isActive) setStats(data);
+      } catch (error) {
+        console.error('Failed to fetch stats:', error);
+      } finally {
+        if (isActive) setIsLoading(false);
+      }
+    };
+
+    loadUserStats();
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   // New user empty state
   const isNewUser = !stats || (stats.totalBattles === 0 && stats.problemsSolved === 0);
