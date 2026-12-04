@@ -1,5 +1,5 @@
 // src/layouts/areaLayout.jsx
-import React, { useState, useEffect, Suspense, lazy } from 'react';
+import { useState, useEffect, Suspense } from 'react';
 import { useNavigate, Outlet, useLocation } from 'react-router-dom';
 import { 
   AppBar, 
@@ -7,7 +7,6 @@ import {
   Typography, 
   Button, 
   IconButton, 
-  Drawer, 
   List, 
   ListItem, 
   ListItemIcon, 
@@ -18,7 +17,6 @@ import {
   MenuItem,
   Badge,
   CircularProgress,
-  useTheme,
   useMediaQuery,
   Paper,
   Divider,
@@ -38,11 +36,9 @@ import {
   Settings as SettingsIcon,
   AccountCircle as AccountCircleIcon,
   ExitToApp as ExitToAppIcon,
-  GitHub as GitHubIcon,
   VideogameAsset as DuelIcon,
   Psychology as AIIcon,
   Leaderboard as LeaderboardIcon,
-  ArrowUpward as ArrowUpwardIcon,
   KeyboardArrowDown as KeyboardArrowDownIcon,
   Circle as CircleIcon
 } from '@mui/icons-material';
@@ -52,10 +48,9 @@ import { motion, AnimatePresence } from 'framer-motion';
 
 
 // WebSocket connection for real-time updates
-import { io } from 'socket.io-client';
-// import { useSocket } from '../hooks/useSocket';
-// import { useNotification } from '../hooks/useNotification';
-// import { useAuth } from '../contexts/AuthContext';
+import { useAuth } from '../features/auth/hooks/useAuth';
+import { useSocket } from '../app/providers/useSocket';
+import { useNotification } from '../app/providers/useNotification';
 
 // Styled Components
 const StyledAppBar = styled(AppBar)(({ theme }) => ({
@@ -68,7 +63,7 @@ const StyledAppBar = styled(AppBar)(({ theme }) => ({
   zIndex: theme.zIndex.drawer + 1,
 }));
 
-const SidebarContainer = styled(Box)(({ theme }) => ({
+const SidebarContainer = styled(Box)(({ theme: muiTheme }) => ({
   width: 280,
   height: '100vh',
   background: 'rgba(255,255,255,0.95)',
@@ -79,7 +74,7 @@ const SidebarContainer = styled(Box)(({ theme }) => ({
   position: 'fixed',
   top: 0,
   left: 0,
-  zIndex: theme.zIndex.drawer,
+  zIndex: muiTheme.zIndex.drawer,
   transition: 'transform 0.3s cubic-bezier(0.4, 0, 0.2, 1)',
 }));
 
@@ -125,7 +120,7 @@ const NavigationItem = styled(ListItem)(({ theme, active }) => ({
 }));
 
 // Area Layout Component
-const AreaLayout = ({ children }) => {
+const AreaLayout = () => {
   const theme = useTheme();
   const isMobile = useMediaQuery(theme.breakpoints.down('md'));
   const navigate = useNavigate();
@@ -141,7 +136,6 @@ const AreaLayout = ({ children }) => {
   const [activeDuel, setActiveDuel] = useState(null);
   const [onlineUsers, setOnlineUsers] = useState(0);
   const [loading, setLoading] = useState(false);
-  const [sidebarCollapsed, setSidebarCollapsed] = useState(false);
 
   // Navigation Items
   const navigationItems = [
@@ -213,7 +207,7 @@ const AreaLayout = ({ children }) => {
     });
 
     // AI Coaching suggestions
-    socket.on('ai:suggestion', (suggestion) => {
+    socket.on('ai:suggestion', () => {
       showNotification('AI Coach has a suggestion!', 'info');
     });
 
@@ -249,7 +243,7 @@ const AreaLayout = ({ children }) => {
       await logout();
       navigate('/login');
       showNotification('Logged out successfully', 'info');
-    } catch (error) {
+    } catch {
       showNotification('Logout failed. Please try again.', 'error');
     } finally {
       setLoading(false);
