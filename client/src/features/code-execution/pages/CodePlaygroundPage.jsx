@@ -1,7 +1,6 @@
 import { useState } from 'react';
 import CodeEditor from '@/features/battle/components/arena/CodeEditor';
 import Button from '@/shared/components/Button/Button';
-import Badge from '@/shared/components/Badge/Badge';
 
 export default function CodePlaygroundPage() {
   const [code, setCode] = useState('console.log("Hello, World!");');
