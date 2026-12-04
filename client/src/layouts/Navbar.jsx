@@ -71,7 +71,6 @@ export default function Navbar() {
                   className="relative shrink-0 p-2 text-gray-400 hover:text-white transition-colors duration-150 rounded-lg hover:bg-gray-800/50"
                 >
                   <span className="text-lg">🔔</span>
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-900" />
                 </button>
 
                 <Link to="/profile" className="flex shrink-0 items-center gap-2 sm:gap-3 group">
