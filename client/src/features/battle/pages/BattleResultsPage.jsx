@@ -3,7 +3,6 @@ import { useParams, useNavigate } from 'react-router-dom';
 import { useSelector, useDispatch } from 'react-redux';
 import { battleAPI } from '../api/battle.api';
 import { setSubmissionResult, setError } from '../store/battleSlice';
-import ResultsModal from '../components/results/ResultsModal';
 import StatsComparison from '../components/results/StatsComparison';
 import ELOChange from '../components/results/ELOChange';
 import RematchButton from '../components/results/RematchButton';
