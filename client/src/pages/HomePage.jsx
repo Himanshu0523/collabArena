@@ -1,843 +1,165 @@
 import { Link } from 'react-router-dom';
+import { useState } from 'react';
 import {
-  Code, Zap, Trophy, Users, Globe, Shield,
-  ArrowRight, Play, TrendingUp, Clock,
-  ChevronRight, Flame, CheckCircle, XCircle, 
-  BarChart2, Terminal, Award, ChevronUp
+  ArrowUpRight, ArrowRight, Swords, Trophy, BrainCircuit, ChartNoAxesCombined,
+  Code2, Users, ShieldCheck, Zap, Terminal, Radio, Sparkles, ChevronRight,
+  Activity, Clock3, Check, Github, Menu, X, Braces, Globe2
 } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
-import { motion, AnimatePresence } from 'framer-motion';
-import ProductShowcase from '@/components/marketing/ProductShowcase';
 
-// ─── Static Data ────────
-
-const FEATURES = [
-  {
-    icon: Zap,
-    title: 'Real-time Battles',
-    description: 'Compete head-to-head with developers worldwide. See their code progress live as you race to the solution.',
-    color: 'from-violet-300 to-cyan-300',
-  },
-  {
-    icon: Trophy,
-    title: 'Weekly Tournaments',
-    description: 'Bracket-style tournaments every Sunday. Win ELO rating, badges, and bragging rights on the global leaderboard.',
-    color: 'from-violet-300 to-cyan-300',
-  },
-  {
-    icon: Shield,
-    title: 'Skill-based Matching',
-    description: 'Our ELO system matches you with opponents at your exact level — never a stomp, always a challenge.',
-    color: 'from-violet-300 to-cyan-300',
-  },
-  {
-    icon: BarChart2,
-    title: 'Deep Analytics',
-    description: 'Track speed, accuracy, and patterns across topics. Know exactly which data structures to fix next.',
-    color: 'from-violet-300 to-cyan-300',
-  },
-  {
-    icon: Terminal,
-    title: '15+ Languages',
-    description: 'Python, JavaScript, Java, C++, Go, Rust and more. Switch languages mid-battle if you dare.',
-    color: 'from-violet-300 to-cyan-300',
-  },
-  {
-    icon: Zap,
-    title: 'AI Code Coach',
-    description: 'After every battle, AI reviews your solution — time complexity, style, edge cases — in plain English.',
-    color: 'from-violet-300 to-cyan-300',
-  },
+const features = [
+  { icon: Swords, title: '1v1 Matchmaking', copy: 'Find a worthy opponent and solve the same problem in a live head-to-head session.', tone: 'mint' },
+  { icon: Trophy, title: 'Weekly Tournaments', copy: 'Compete through structured brackets and build a visible competitive record.', tone: 'mint' },
+  { icon: BrainCircuit, title: 'AI Socratic Coach', copy: 'Get guided hints and reasoning prompts without having the solution handed to you.', tone: 'violet' },
+  { icon: ChartNoAxesCombined, title: 'Rich Insights', copy: 'Review submissions, problem-solving patterns, and performance after each session.', tone: 'mint' },
+  { icon: Code2, title: '30+ Languages', copy: 'Practice in the language that fits your workflow, from C++ and Python to Rust and Go.', tone: 'mint' },
+  { icon: Users, title: 'Guilds & Teams', copy: 'Build a crew, practice together, and bring a shared competitive identity to the arena.', tone: 'mint' },
 ];
 
-const LEADERBOARD = [
-  { rank: 1, initials: 'RK', name: 'Rahul Kumar',   country: '🇮🇳', lang: 'Python',     elo: 2840, wins: 142, streak: 12, color: '#4F46E5' },
-  { rank: 2, initials: 'JL', name: 'Ji-woo Lee',    country: '🇰🇷', lang: 'Go',         elo: 2790, wins: 131, streak: 8,  color: '#0EA5E9' },
-  { rank: 3, initials: 'AO', name: 'Amara Osei',    country: '🇬🇭', lang: 'C++',        elo: 2755, wins: 118, streak: 5,  color: '#16A34A' },
-  { rank: 4, initials: 'MP', name: 'Marco Pieri',   country: '🇮🇹', lang: 'JavaScript', elo: 2701, wins: 109, streak: 3,  color: '#D97706' },
-  { rank: 5, initials: 'SN', name: 'Sneha Nair',    country: '🇮🇳', lang: 'Java',       elo: 2650, wins:  97, streak: 7,  color: '#DB2777' },
+const steps = [
+  { n: '01', title: 'Create Profile', copy: 'Set up your developer identity and choose the languages you want to use.' },
+  { n: '02', title: 'Matchmake', copy: 'Enter the queue and find a compatible opponent for your next challenge.' },
+  { n: '03', title: 'Clash', copy: 'Solve, submit, review the outcome, and take the next step in your progress.' },
 ];
 
-const TESTIMONIALS = [
-  {
-    initials: 'SC', name: 'Sarah Chen',    role: 'Software Engineer, Google',   color: '#4F46E5',
-    content: 'Got my Google offer after 3 months on CodeCollab Arena. Real competition beats passive studying every time.',
-    rating: 5,
-  },
-  {
-    initials: 'MJ', name: 'Marcus Johnson', role: 'CS Student, MIT',             color: '#0EA5E9',
-    content: 'The 7-day streak system is addictive in the best way. Solved more problems this month than all of last year.',
-    rating: 5,
-  },
-  {
-    initials: 'AR', name: 'Alex Rodriguez', role: 'Tech Lead, Stripe',           color: '#16A34A',
-    content: 'I use it to stay sharp. The AI review after each battle is like having a senior engineer on call.',
-    rating: 5,
-  },
-];
-
-const ACTIVITY_FEED = [
-  { type: 'win',    icon: Trophy,    color: 'text-yellow-400 bg-yellow-500/10', text: 'You beat Sara M. on Binary Search in 6m 32s',          time: '2 min ago' },
-  { type: 'streak', icon: Flame,     color: 'text-orange-400 bg-orange-500/10', text: '🔥 7-day streak! You\'ve coded every day this week',   time: 'Today 9:00 AM' },
-  { type: 'rank',   icon: TrendingUp, color: 'text-blue-400 bg-blue-500/10',    text: 'Ranked up to Silver II — top 15% globally',           time: 'Yesterday' },
-  { type: 'loss',   icon: XCircle,   color: 'text-red-400 bg-red-500/10',       text: 'Tough loss vs Rahul K. on Dynamic Programming. Rematch?', time: 'Yesterday' },
-  { type: 'badge',  icon: Award,     color: 'text-purple-400 bg-purple-500/10', text: 'Earned badge: "Speed Demon" — solved in under 3 min', time: '2 days ago' },
-];
-
-const STEPS = [
-  { step: '01', title: 'Create your profile', description: 'Sign up, pick your languages, and set your skill level. Takes 60 seconds.', color: 'from-blue-500 to-cyan-500' },
-  { step: '02', title: 'Choose a mode',       description: 'Quick battle, ranked match, daily challenge, or join a live tournament.', color: 'from-purple-500 to-pink-500' },
-  { step: '03', title: 'Battle & improve',    description: 'Race to solve, earn ELO, get AI review, and watch your skills compound.', color: 'from-orange-500 to-red-500' },
-];
-
-// ─── Lightweight decorative background ───────────────────────────────────────
-function FloatingBackground() {
+function SectionHeading({ eyebrow, tag, title, copy }) {
   return (
-    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
-      <div className="premium-grid absolute inset-0 opacity-60" />
-      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-indigo-500/10 blur-[120px]" />
-      <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
-      <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-violet-500/10 blur-[110px]" />
+    <div className="mb-8 max-w-2xl">
+      <div className="mb-3 flex items-center gap-2 font-mono text-[10px] uppercase tracking-[.2em] text-emerald-300/80">
+        <span>{eyebrow}</span>
+        {tag && <span className="rounded border border-emerald-300/25 bg-emerald-300/[.08] px-2 py-1 text-emerald-200">{tag}</span>}
+      </div>
+      <h2 className="text-3xl font-semibold tracking-tight text-slate-100 sm:text-4xl">{title}</h2>
+      {copy && <p className="mt-3 max-w-xl text-sm leading-6 text-slate-400">{copy}</p>}
     </div>
   );
 }
 
-// ─── Live Battle Component ───────────────────────────────────────────────────
+function MiniBars() {
+  return <div className="flex h-16 items-end gap-1.5">{[24,38,30,49,42,58,36,64,48,57,72,54,82,63,91,70,60,84,68,96].map((h,i)=><span key={i} className="flex-1 rounded-t-sm bg-gradient-to-t from-emerald-500/30 to-emerald-300" style={{height:h+'%'}} />)}</div>;
+}
 
-// ─── Today's Challenge Component ─────────────────────────────────────────────
+function HeroConsole() {
+  return (
+    <div className="relative mx-auto w-full max-w-[590px] [perspective:1200px]">
+      <div className="absolute -inset-10 rounded-full bg-emerald-400/10 blur-[80px]" />
+      <div className="absolute -right-4 top-2 z-0 hidden rounded-xl border border-emerald-200/15 bg-[#102b2c]/90 px-4 py-2 font-mono text-[10px] text-emerald-100/80 shadow-xl sm:block">◉ Typing timeline</div>
+      <div className="relative z-10 rotate-[2deg] rounded-[24px] border border-emerald-200/30 bg-[#102526]/90 p-3 shadow-[0_30px_90px_rgba(0,0,0,.55),0_0_45px_rgba(16,185,129,.12)] backdrop-blur-xl">
+        <div className="flex items-center justify-between border-b border-white/10 px-3 pb-3">
+          <div><p className="font-mono text-[9px] tracking-[.2em] text-emerald-300/70">CODECOLLAB / MATCH PREVIEW</p><h3 className="mt-1 text-lg font-semibold text-white">1v1 Clash View</h3></div>
+          <span className="rounded-full border border-emerald-300/20 bg-emerald-300/10 px-2.5 py-1 text-[9px] text-emerald-200">PREVIEW</span>
+        </div>
+        <div className="grid gap-3 p-2 sm:grid-cols-[1fr_.82fr]">
+          <div className="rounded-xl border border-white/10 bg-[#09191d]/80 p-3">
+            <div className="mb-3 flex items-center justify-between"><span className="text-xs font-medium text-slate-200">Active leaderboard</span><span className="font-mono text-[9px] text-slate-500">ROUND 01</span></div>
+            {[76,62,88,54].map((w,i)=><div key={i} className="mb-3 flex items-center gap-2"><span className="w-3 font-mono text-[10px] text-slate-500">{i+1}</span><div className="h-2 flex-1 rounded-full bg-white/10"><div className="h-full rounded-full bg-gradient-to-r from-emerald-500 to-emerald-300" style={{width:w+'%'}} /></div></div>)}
+            <div className="mt-5 rounded-lg border border-emerald-300/15 bg-emerald-300/[.04] p-3"><div className="mb-2 flex items-center justify-between text-[10px] text-slate-400"><span>Submission activity</span><span className="text-emerald-300">SIMULATED UI</span></div><MiniBars /></div>
+          </div>
+          <div className="flex flex-col gap-3">
+            <div className="grid flex-1 place-items-center rounded-xl border border-emerald-300/20 bg-[#071719] p-4 text-center">
+              <div><div className="mx-auto grid h-24 w-24 place-items-center rounded-full border-[5px] border-emerald-400/80 shadow-[0_0_35px_rgba(16,185,129,.24)]"><span className="font-mono text-2xl font-semibold text-white">04:12</span></div><p className="mt-3 text-[10px] uppercase tracking-[.16em] text-emerald-200/70">Match timer preview</p></div>
+            </div>
+            <div className="rounded-xl border border-white/10 bg-[#0a1c20] p-3"><div className="mb-2 flex justify-between text-[10px]"><span className="text-slate-300">Code feed</span><span className="text-emerald-300">LOCAL PREVIEW</span></div><div className="space-y-2 font-mono text-[9px] text-slate-500"><p><span className="text-violet-300">const</span> result = solve(input);</p><p><span className="text-emerald-300">if</span> (result.valid) {'{'}</p><p className="pl-3">submit(result);</p><p>{'}'}</p></div></div>
+          </div>
+        </div>
+        <div className="flex flex-wrap items-center justify-between gap-2 border-t border-white/10 px-3 pt-3 text-[9px] text-slate-500"><span>Illustrative interface · Not live match data</span><span className="font-mono text-emerald-200/70">SYNC / READY</span></div>
+      </div>
+      <div className="absolute -bottom-5 -left-5 z-20 hidden rounded-xl border border-emerald-300/20 bg-[#102b2c] px-4 py-3 shadow-xl sm:block"><p className="font-mono text-[9px] text-emerald-300">ARENA ENGINE</p><p className="mt-1 text-xs font-semibold text-white">Skill-first competition</p></div>
+    </div>
+  );
+}
 
-function TodaysChallenge() {
-  const [language, setLanguage] = useState('python');
+function FeatureCard({ item, index }) {
+  const Icon = item.icon;
+  const violet = item.tone === 'violet';
+  return (
+    <article className={`group relative min-h-[190px] overflow-hidden rounded-[18px] border bg-[#0c1c22]/90 p-5 transition duration-300 hover:-translate-y-1 ${violet ? 'border-violet-400/45 shadow-[inset_0_0_40px_rgba(124,58,237,.10)] hover:border-violet-300/70' : 'border-emerald-300/20 hover:border-emerald-300/55'}`}>
+      <div className={`pointer-events-none absolute -right-10 -top-12 h-32 w-32 rounded-full blur-3xl ${violet ? 'bg-violet-500/20' : 'bg-emerald-400/10'}`} />
+      <div className="relative z-10 flex items-start justify-between"><span className={`grid h-10 w-10 place-items-center rounded-xl border ${violet ? 'border-violet-300/30 bg-violet-400/10 text-violet-200' : 'border-emerald-300/25 bg-emerald-300/[.08] text-emerald-200'}`}><Icon size={19}/></span><span className="font-mono text-[9px] text-slate-600">0{index+1} / MODULE</span></div>
+      <h3 className="relative z-10 mt-5 text-base font-semibold text-slate-100">{item.title}</h3>
+      <p className="relative z-10 mt-2 max-w-sm text-xs leading-5 text-slate-400">{item.copy}</p>
+      <div className={`absolute bottom-0 left-5 right-5 h-px ${violet ? 'bg-gradient-to-r from-transparent via-violet-300/60 to-transparent' : 'bg-gradient-to-r from-transparent via-emerald-300/50 to-transparent'}`} />
+    </article>
+  );
+}
 
-  const snippets = {
-    python: `def max_subarray(nums):
-    # Kadane's Algorithm
-    max_sum = cur = nums[0]
-    for n in nums[1:]:
-        cur = max(n, cur + n)
-        max_sum = max(max_sum, cur)
-    return max_sum`,
-    javascript: `function maxSubArray(nums) {
-    // Kadane's Algorithm
-    let maxSum = nums[0], cur = nums[0];
-    for (let i = 1; i < nums.length; i++) {
-        cur = Math.max(nums[i], cur + nums[i]);
-        maxSum = Math.max(maxSum, cur);
-    }
-    return maxSum;
-}`,
-    java: `public int maxSubArray(int[] nums) {
-    int maxSum = nums[0], cur = nums[0];
-    for (int i = 1; i < nums.length; i++) {
-        cur = Math.max(nums[i], cur + nums[i]);
-        maxSum = Math.max(maxSum, cur);
-    }
-    return maxSum;
-}`,
+function LiveShowcase() {
+  const [language, setLanguage] = useState('C++');
+  const code = {
+    'C++': ['#include <bits/stdc++.h>', 'using namespace std;', 'int main() {', '  vector<int> values = {2, 7, 11};', '  // build a solution, test edge cases', '  return 0;', '}'],
+    Python: ['def solve(values):', '    seen = {}', '    for index, value in enumerate(values):', '        # reason about the invariant', '        seen[value] = index', '    return seen'],
+    JavaScript: ['function solve(values) {', '  const seen = new Map();', '  for (const [index, value] of values.entries()) {', '    // validate the edge cases', '    seen.set(value, index);', '  }', '}'],
   };
-
   return (
-    <div className="bg-gray-800/50 border border-gray-700/50 rounded-2xl p-6 h-full flex flex-col justify-between relative z-10">
-      <div>
-        <div className="flex items-start justify-between mb-3">
-          <div>
-            <p className="text-xs font-medium text-orange-400 mb-1 uppercase tracking-wider">Daily Challenge</p>
-            <h3 className="text-white font-semibold text-lg">Maximum Subarray</h3>
-          </div>
-          <span className="text-xs font-medium bg-yellow-500/15 text-yellow-400 px-2.5 py-1 rounded-full border border-yellow-500/20">
-            Medium
-          </span>
-        </div>
-
-        <p className="text-gray-400 text-sm mb-3 leading-relaxed">
-          Find the contiguous subarray with the largest sum and return its sum.
-          Time limit: <span className="text-white">15 minutes</span>.
-        </p>
-
-        <div className="flex gap-2 mb-4 flex-wrap">
-          {['Array', 'Dynamic Programming', 'Divide & Conquer'].map(tag => (
-            <span key={tag} className="text-xs text-gray-400 bg-gray-700/60 border border-gray-600/40 px-2.5 py-1 rounded-lg">
-              {tag}
-            </span>
-          ))}
-        </div>
-
-        {/* Language Switcher */}
-        <div className="flex gap-1.5 mb-3">
-          {['python', 'javascript', 'java'].map(lang => (
-            <button
-              key={lang}
-              onClick={() => setLanguage(lang)}
-              aria-pressed={language === lang}
-              className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-150 font-medium active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
-                language === lang
-                  ? 'bg-indigo-600 text-white'
-                  : 'text-gray-400 bg-gray-700/50 hover:bg-gray-700'
-              }`}
-            >
-              {lang.charAt(0).toUpperCase() + lang.slice(1)}
-            </button>
-          ))}
-        </div>
-
-        {/* Code Block with Scrolling Glow Animation */}
-        <div className="relative overflow-hidden bg-gray-900/80 border border-gray-700/50 rounded-xl p-4 mb-4 font-mono text-xs leading-relaxed">
-          <motion.div 
-            initial={{ y: "-100%" }}
-            animate={{ y: "100%" }}
-            transition={{ repeat: Infinity, duration: 4, ease: "linear" }}
-            className="absolute left-0 right-0 h-12 bg-gradient-to-b from-transparent via-indigo-500/10 to-transparent pointer-events-none"
-          />
-          <pre className="relative z-10 text-gray-300 whitespace-pre overflow-x-auto">{snippets[language]}</pre>
-        </div>
+    <div className="grid items-stretch gap-4 lg:grid-cols-[.9fr_1.08fr_.9fr]">
+      <div className="arena-panel p-4">
+        <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-100">Matchmaking console</h3><span className="text-[9px] font-mono text-emerald-300">PREVIEW</span></div>
+        <div className="mb-4 rounded-xl border border-emerald-300/15 bg-[#071519] p-3"><div className="flex items-center justify-between text-[10px] text-slate-400"><span>Queue status</span><span className="text-emerald-300">READY TO JOIN</span></div><div className="mt-3 flex items-center gap-3"><span className="grid h-10 w-10 place-items-center rounded-full border border-emerald-300/30 bg-emerald-300/10 text-emerald-200"><Users size={17}/></span><div><p className="text-xs font-semibold text-slate-200">Find your next rival</p><p className="text-[10px] text-slate-500">Skill-based matchmaking</p></div></div></div>
+        {['Choose a problem','Select a language','Enter matchmaking'].map((s,i)=><div key={s} className="flex items-center gap-3 border-b border-white/[.06] py-3 last:border-0"><span className="font-mono text-[10px] text-emerald-300">0{i+1}</span><span className="text-xs text-slate-300">{s}</span><ChevronRight className="ml-auto text-slate-600" size={14}/></div>)}
       </div>
-
-      <div className="flex gap-2">
-        <Link
-          to="/battle"
-          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.97] hover:shadow-[0_0_22px_rgba(99,102,241,0.2)] text-white text-sm font-medium py-2.5 rounded-xl transition-all duration-200"
-        >
-          <Play size={15} /> Solve Challenge
-        </Link>
-        <Link
-          to="/problems"
-          className="flex items-center justify-center gap-1.5 border border-gray-700 hover:border-violet-300/40 active:scale-[0.97] text-gray-300 text-sm px-4 py-2.5 rounded-xl transition-all duration-200"
-        >
-          Browse All
-        </Link>
+      <div className="arena-panel overflow-hidden">
+        <div className="flex items-center justify-between border-b border-white/10 px-4 py-3"><div><p className="font-mono text-[9px] tracking-[.16em] text-emerald-300">DAILY PRACTICE</p><h3 className="mt-1 text-sm font-semibold text-white">Maximum Subarray</h3></div><span className="rounded bg-amber-300/10 px-2 py-1 text-[9px] text-amber-200">MEDIUM</span></div>
+        <div className="flex gap-1 border-b border-white/[.06] px-4 py-2">{Object.keys(code).map(lang=><button key={lang} onClick={()=>setLanguage(lang)} className={`rounded-md px-2.5 py-1 text-[10px] transition ${language===lang?'bg-emerald-300/15 text-emerald-200':'text-slate-500 hover:text-slate-200'}`}>{lang}</button>)}</div>
+        <div className="min-h-[190px] space-y-2 overflow-hidden bg-[#071419] p-4 font-mono text-[10px] leading-5 sm:text-[11px]">{code[language].map((line,i)=><div key={line} className="flex gap-4"><span className="select-none text-slate-700">{String(i+1).padStart(2,'0')}</span><span className={line.includes('//')||line.includes('#')?'text-slate-500':'text-emerald-100/85'}>{line}</span></div>)}</div>
+        <div className="flex items-center justify-between border-t border-white/[.06] px-4 py-3 text-[9px] text-slate-500"><span>Code editor preview</span><span className="text-emerald-300">Practice mode</span></div>
+      </div>
+      <div className="arena-panel p-4">
+        <div className="mb-4 flex items-center justify-between"><h3 className="text-sm font-semibold text-slate-100">Activity stream</h3><Activity size={15} className="text-emerald-300"/></div>
+        <div className="space-y-4">{['Choose a challenge and enter the queue.','Review your submission and test cases.','Track your progress from your profile.','Ask the coach for a reasoning hint.'].map((item,i)=><div key={item} className="flex gap-3"><span className="mt-1 h-2 w-2 shrink-0 rounded-full bg-emerald-300 shadow-[0_0_10px_rgba(52,211,153,.7)]"/><div><p className="text-xs leading-5 text-slate-300">{item}</p><p className="mt-1 font-mono text-[9px] text-slate-600">WORKFLOW / 0{i+1}</p></div></div>)}</div>
+        <div className="mt-5 rounded-lg border border-emerald-300/15 bg-emerald-300/[.05] p-3 text-[10px] text-emerald-200/80">A product preview of the arena workflow—not a live activity feed.</div>
       </div>
     </div>
   );
 }
 
-// ─── Leaderboard Component ───────────────────────────────────────────────────
-
-function Leaderboard() {
-  const rankEmojis = ['🥇', '🥈', '🥉'];
-  const [boardData, setBoardData] = useState(LEADERBOARD);
-
-  useEffect(() => {
-    const interval = setInterval(() => {
-      setBoardData(prev => {
-        const next = [...prev];
-        const temp = next[2];
-        next[2] = next[3];
-        next[3] = temp;
-        return next;
-      });
-    }, 8000);
-    return () => clearInterval(interval);
-  }, []);
-
+function JourneyDiagram() {
   return (
-    <div className="bg-gray-800/50 border border-gray-700/50 rounded-2xl p-6 h-full relative z-10">
-      <div className="flex items-center justify-between mb-5">
-        <div>
-          <p className="text-xs font-medium text-yellow-400 uppercase tracking-wider mb-1">Global Rankings</p>
-          <h3 className="text-white font-semibold">Today's Leaderboard</h3>
-        </div>
-        <Link to="/leaderboard" className="text-xs text-indigo-400 hover:text-indigo-300 flex items-center gap-1">
-          Full board <ChevronRight size={12} />
-        </Link>
+    <div className="relative overflow-hidden rounded-[22px] border border-emerald-300/20 bg-[#09191e] p-5 sm:p-8">
+      <div className="absolute inset-0 opacity-30" style={{backgroundImage:'linear-gradient(rgba(52,211,153,.12) 1px,transparent 1px),linear-gradient(90deg,rgba(52,211,153,.12) 1px,transparent 1px)',backgroundSize:'28px 28px'}}/>
+      <div className="relative grid gap-4 md:grid-cols-3">
+        {steps.map((step,i)=><div key={step.n} className="relative rounded-xl border border-emerald-300/20 bg-[#10262b]/90 p-5 shadow-[0_15px_35px_rgba(0,0,0,.2)]"><div className="flex items-center justify-between"><span className="font-mono text-3xl font-semibold text-emerald-300">{step.n}</span><span className="grid h-9 w-9 place-items-center rounded-lg border border-emerald-300/20 bg-emerald-300/10 text-emerald-200">{i===0?<Users size={17}/>:i===1?<Radio size={17}/>:<Swords size={17}/>}</span></div><h3 className="mt-5 text-lg font-semibold text-white">{step.title}</h3><p className="mt-2 text-xs leading-5 text-slate-400">{step.copy}</p>{i!==2&&<div className="mt-5 hidden items-center gap-2 font-mono text-[9px] text-emerald-300/70 md:flex">NEXT STAGE <ArrowRight size={13}/></div>}</div>)}
       </div>
-
-      <div className="space-y-1 relative">
-        <AnimatePresence mode="popLayout">
-          {boardData.map((player, index) => (
-            <motion.div
-              layout
-              key={player.name}
-              transition={{ type: "spring", stiffness: 300, damping: 28 }}
-              className="flex items-center gap-3 py-2.5 px-3 rounded-xl hover:bg-gray-700/30 transition-colors duration-150 cursor-pointer"
-            >
-              <span className="text-base w-6 text-center shrink-0">
-                {rankEmojis[index] || <span className="text-xs text-gray-500">{index + 1}</span>}
-              </span>
-
-              <div
-                className="w-8 h-8 rounded-full flex items-center justify-center text-xs font-semibold text-white shrink-0"
-                style={{ backgroundColor: player.color }}
-              >
-                {player.initials}
-              </div>
-
-              <div className="flex-1 min-w-0">
-                <p className="text-sm font-medium text-white truncate">{player.name} {player.country}</p>
-                <p className="text-xs text-gray-400">{player.lang} · <span className="tabular-nums">{player.wins}</span> wins</p>
-              </div>
-
-              <div className="flex items-center gap-2 shrink-0">
-                {player.streak >= 7 && (
-                  <span className="text-xs tabular-nums bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-full border border-orange-500/20 flex items-center gap-0.5">
-                    <Flame size={10} /> {player.streak}
-                  </span>
-                )}
-                <span className="min-w-[4.5rem] text-right font-mono text-sm font-semibold tabular-nums text-indigo-400">{player.elo.toLocaleString()}</span>
-              </div>
-            </motion.div>
-          ))}
-        </AnimatePresence>
-      </div>
+      <div className="relative mt-5 flex flex-wrap items-center justify-between gap-3 rounded-xl border border-white/[.07] bg-black/20 px-4 py-3"><span className="font-mono text-[9px] tracking-[.16em] text-slate-500">YOUR LOOP / PRACTICE → COMPETE → IMPROVE</span><span className="flex items-center gap-2 text-[10px] text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300"/>Built around your progress</span></div>
     </div>
   );
 }
 
-// ─── Activity Feed Component ─────────────────────────────────────────────────
-
-function ActivityFeed() {
+function CommunityPanel() {
   return (
-    <div className="bg-gray-800/50 border border-gray-700/50 rounded-2xl p-6 h-full relative z-10">
-      <p className="text-xs font-medium text-blue-400 uppercase tracking-wider mb-4">Your Activity</p>
-
-      <div className="space-y-0">
-        {ACTIVITY_FEED.map((item, i) => (
-          <div key={i} className="flex gap-3 py-3 border-b border-gray-700/40 last:border-0">
-            <div className={`w-8 h-8 rounded-lg flex items-center justify-center shrink-0 ${item.color}`}>
-              <item.icon size={15} />
-            </div>
-            <div className="flex-1 min-w-0">
-              <p className="text-sm text-gray-300 leading-snug">{item.text}</p>
-              <p className="text-xs tabular-nums text-gray-500 mt-0.5">{item.time}</p>
-            </div>
-          </div>
-        ))}
-      </div>
+    <div className="grid gap-4 lg:grid-cols-[1.25fr_.75fr]">
+      <div className="arena-panel relative overflow-hidden p-5 sm:p-7"><div className="absolute -right-12 -top-20 h-52 w-52 rounded-full bg-emerald-400/10 blur-3xl"/><div className="relative flex flex-col gap-5 sm:flex-row sm:items-center"><div className="grid h-20 w-20 shrink-0 place-items-center rounded-2xl border border-emerald-300/25 bg-emerald-300/10 text-emerald-200"><Code2 size={34}/></div><div><p className="font-mono text-[9px] tracking-[.18em] text-emerald-300">BUILT FOR DEVELOPERS</p><h3 className="mt-2 text-xl font-semibold text-white">A better way to practice together.</h3><p className="mt-2 max-w-xl text-xs leading-5 text-slate-400">Bring your curiosity, your favorite language, and a willingness to learn. The arena gives your practice a shared competitive edge.</p></div></div><div className="relative mt-6 flex flex-wrap gap-2">{['Competitive practice','Collaborative learning','Reasoning-first coaching','Skill progression'].map(t=><span key={t} className="rounded-full border border-emerald-300/15 bg-emerald-300/[.05] px-3 py-1.5 text-[10px] text-emerald-100/80">{t}</span>)}</div></div>
+      <div className="arena-panel flex flex-col justify-between p-5"><div><Sparkles className="text-violet-300" size={22}/><h3 className="mt-4 text-lg font-semibold text-white">Your next level starts here.</h3><p className="mt-2 text-xs leading-5 text-slate-400">Make every session count with deliberate practice and useful feedback.</p></div><Link to="/ai-coach" className="mt-6 inline-flex items-center gap-2 text-xs font-semibold text-emerald-200 hover:text-emerald-100">Explore AI Coach <ArrowUpRight size={14}/></Link></div>
     </div>
   );
 }
 
-// ─── Testimonials Component ───────────────────────────────────────────────────
-
-function Testimonials() {
+export default function HomePage() {
   return (
-    <section className="py-20 px-4 bg-gray-800/30 relative z-10">
-      <div className="max-w-7xl mx-auto">
-        <div className="text-center mb-12">
-          <h2 className="text-4xl font-bold text-white mb-3">
-            Loved by{' '}
-            <span className="bg-gradient-to-r from-yellow-400 to-orange-400 bg-clip-text text-transparent">
-              Developers
-            </span>
-          </h2>
-          <p className="text-gray-400">Real results from real developers in our community.</p>
+    <main className="cc-landing relative isolate overflow-hidden bg-[#061319] text-slate-100">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10"><div className="absolute -left-48 top-20 h-[32rem] w-[32rem] rounded-full bg-emerald-500/[.08] blur-[130px]"/><div className="absolute -right-48 top-[38rem] h-[34rem] w-[34rem] rounded-full bg-teal-500/[.06] blur-[140px]"/><div className="cc-landing-grid absolute inset-0 opacity-40"/></div>
+      <section className="relative px-4 pb-20 pt-16 sm:px-6 sm:pt-24 lg:px-8 lg:pb-28">
+        <div className="mx-auto grid max-w-7xl items-center gap-12 lg:grid-cols-[.92fr_1.08fr]">
+          <div className="relative z-10">
+            <div className="mb-6 inline-flex items-center gap-2 rounded-full border border-emerald-300/25 bg-emerald-300/[.06] px-3 py-1.5 font-mono text-[9px] tracking-[.18em] text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-300 shadow-[0_0_10px_#34d399]"/> THE COMPETITIVE CODING ARENA</div>
+            <h1 className="max-w-2xl text-[clamp(2.65rem,6vw,5.5rem)] font-semibold leading-[1.04] tracking-[-.055em] text-white">Think faster.<br/>Code sharper.<br/><span className="cc-landing-gradient">Compete beyond.</span></h1>
+            <p className="mt-6 max-w-lg text-sm leading-7 text-slate-400 sm:text-base">The real-time multiplayer coding arena where developers clash, iterate with Socratic AI, and prove their skills through deliberate practice.</p>
+            <div className="mt-8 flex flex-wrap gap-3"><Link to="/register" className="cc-landing-button inline-flex items-center gap-2 rounded-lg px-5 py-3 text-xs font-bold text-[#04221a]">Enter Arena <ArrowUpRight size={15}/></Link><Link to="/problems" className="inline-flex items-center gap-2 rounded-lg border border-slate-500/30 bg-white/[.025] px-5 py-3 text-xs font-semibold text-slate-200 transition hover:border-emerald-300/40 hover:bg-emerald-300/[.05]">Explore Problems <ChevronRight size={15}/></Link></div>
+            <div className="mt-9 flex flex-wrap gap-x-5 gap-y-2 font-mono text-[9px] text-slate-500"><span className="flex items-center gap-2"><ShieldCheck size={12} className="text-emerald-300"/> FAIR-PLAY FOCUSED</span><span className="flex items-center gap-2"><Zap size={12} className="text-emerald-300"/> BUILT FOR LIVE CODING</span></div>
+          </div>
+          <HeroConsole/>
         </div>
+      </section>
 
-        <div className="grid grid-cols-1 md:grid-cols-3 gap-6">
-          {TESTIMONIALS.map((t, i) => (
-            <motion.div
-              key={i}
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true, margin: "-50px" }}
-              transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="testimonial-card bg-gray-800/60 border border-gray-700/50 rounded-2xl p-6 hover:-translate-y-0.5 hover:border-violet-300/30 transition-all duration-200"
-            >
-              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-violet-300/[0.06] px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-violet-200/90">
-                <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
-                {['Career preparation', 'Consistent practice', 'Code quality'][i]}
-              </div>
-              <p className="text-gray-300 text-sm leading-relaxed mb-5">"{t.content}"</p>
-              <div className="flex items-center gap-3">
-                <div
-                  className="w-9 h-9 rounded-full flex items-center justify-center text-white text-xs font-semibold"
-                  style={{ backgroundColor: t.color }}
-                >
-                  {t.initials}
-                </div>
-                <div>
-                  <p className="text-white text-sm font-medium">{t.name}</p>
-                  <p className="text-gray-400 text-xs">{t.role}</p>
-                </div>
-              </div>
-            </motion.div>
-          ))}
-        </div>
-      </div>
-    </section>
+      <section id="features" className="px-4 py-12 sm:px-6 lg:px-8 lg:py-16">
+        <div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Feature 01" tag="THE TOOLKIT" title="Everything to level up" copy="A connected set of tools for focused practice, live competition, and thoughtful improvement."/><div className="grid gap-4 sm:grid-cols-2 lg:grid-cols-3">{features.map((item,i)=><FeatureCard key={item.title} item={item} index={i}/>)}</div></div>
+      </section>
+
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Feature 02" tag="PRODUCT PREVIEW" title="What's happening right now" copy="Explore the core arena workflow through an interactive product preview. Live scores and community activity appear only when connected to real platform data."/><LiveShowcase/></div></section>
+
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Section 03" tag="GET STARTED" title="Up and running in 60 seconds" copy="A simple path from profile creation to your first competitive coding session."/><JourneyDiagram/></div></section>
+
+      <section className="px-4 py-14 sm:px-6 lg:px-8 lg:py-20"><div className="mx-auto max-w-7xl"><SectionHeading eyebrow="Section 04" tag="THE COMMUNITY" title="Made for developers who keep building" copy="A focused space to challenge yourself, learn from others, and turn practice into progress."/><CommunityPanel/></div></section>
+
+      <section className="px-4 pb-16 pt-10 sm:px-6 lg:px-8 lg:pb-24"><div className="mx-auto max-w-7xl"><div className="relative overflow-hidden rounded-[22px] border border-emerald-300/30 bg-gradient-to-r from-[#122c30] via-[#10262c] to-[#102e2a] p-6 shadow-[0_25px_70px_rgba(0,0,0,.28)] sm:p-9"><div className="absolute -right-12 -top-24 h-64 w-64 rounded-full bg-emerald-400/15 blur-3xl"/><div className="relative flex flex-col items-start justify-between gap-6 md:flex-row md:items-center"><div><p className="font-mono text-[9px] tracking-[.2em] text-emerald-300">THE NEXT MATCH IS YOURS</p><h2 className="mt-2 max-w-xl text-2xl font-semibold text-white sm:text-3xl">Ready to enter the arena?</h2><p className="mt-2 text-xs text-slate-400">Create your profile and start with a practice session.</p></div><Link to="/register" className="cc-landing-button inline-flex shrink-0 items-center gap-2 rounded-lg px-6 py-3.5 text-xs font-bold text-[#04221a]">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
+    </main>
   );
 }
-
-
-// ─── Accessible, container-bound cyber puppet cursor ─────────────────────────
-function PuppetFollower({ containerRef }) {
-  const puppetRef = useRef(null);
-
-  useEffect(() => {
-    const container = containerRef.current;
-    const puppet = puppetRef.current;
-    if (!container || !puppet) return undefined;
-
-    const finePointer = window.matchMedia('(pointer: fine)');
-    const reducedMotion = window.matchMedia('(prefers-reduced-motion: reduce)');
-    if (!finePointer.matches || reducedMotion.matches) return undefined;
-
-    const target = { x: 0, y: 0 };
-    const current = { x: 0, y: 0 };
-    let frameId = 0;
-    let active = false;
-    let inView = true;
-    let pageVisible = !document.hidden;
-    let initialized = false;
-
-    const stop = () => {
-      if (frameId) cancelAnimationFrame(frameId);
-      frameId = 0;
-    };
-
-    const render = () => {
-      if (!active || !inView || !pageVisible) {
-        stop();
-        return;
-      }
-
-      current.x += (target.x - current.x) * 0.115;
-      current.y += (target.y - current.y) * 0.115;
-      const dx = target.x - current.x;
-      const dy = target.y - current.y;
-      const angle = Math.atan2(dy, dx) * (180 / Math.PI);
-
-      puppet.style.transform = `translate3d(${current.x - 18}px, ${current.y - 18}px, 0) rotate(${angle}deg)`;
-      puppet.style.opacity = '1';
-
-      if (Math.abs(dx) + Math.abs(dy) > 0.15) {
-        frameId = requestAnimationFrame(render);
-      } else {
-        frameId = 0;
-      }
-    };
-
-    const onPointerMove = (event) => {
-      if (event.pointerType === 'touch') return;
-      const bounds = container.getBoundingClientRect();
-      target.x = Math.max(20, Math.min(bounds.width - 20, event.clientX - bounds.left));
-      target.y = Math.max(20, Math.min(bounds.height - 20, event.clientY - bounds.top));
-
-      if (!initialized) {
-        current.x = target.x;
-        current.y = target.y;
-        initialized = true;
-      }
-      active = true;
-      if (!frameId && inView && pageVisible) frameId = requestAnimationFrame(render);
-    };
-
-    const onPointerLeave = () => {
-      active = false;
-      stop();
-      puppet.style.opacity = '0';
-    };
-
-    const onVisibilityChange = () => {
-      pageVisible = !document.hidden;
-      if (!pageVisible) stop();
-      else if (active && inView && !frameId) frameId = requestAnimationFrame(render);
-    };
-
-    const observer = new IntersectionObserver(([entry]) => {
-      inView = entry.isIntersecting;
-      if (!inView) stop();
-      else if (active && pageVisible && !frameId) frameId = requestAnimationFrame(render);
-    }, { threshold: 0.05 });
-
-    observer.observe(container);
-    container.addEventListener('pointermove', onPointerMove, { passive: true });
-    container.addEventListener('pointerleave', onPointerLeave);
-    document.addEventListener('visibilitychange', onVisibilityChange);
-
-    return () => {
-      stop();
-      observer.disconnect();
-      container.removeEventListener('pointermove', onPointerMove);
-      container.removeEventListener('pointerleave', onPointerLeave);
-      document.removeEventListener('visibilitychange', onVisibilityChange);
-    };
-  }, [containerRef]);
-
-  return (
-    <div
-      ref={puppetRef}
-      aria-hidden="true"
-      className="cc-puppet pointer-events-none absolute left-0 top-0 z-20 h-9 w-9 opacity-0"
-    >
-      <span className="cc-puppet-tail cc-puppet-tail-one" />
-      <span className="cc-puppet-tail cc-puppet-tail-two" />
-      <span className="cc-puppet-orbit" />
-      <span className="cc-puppet-core">
-        <span className="cc-puppet-eye" />
-      </span>
-    </div>
-  );
-}
-
-// ─── Main HomePage ────────────────────────────────────────────────────────────
-
-const HomePage = () => {
-  const heroRef = useRef(null);
-  const [showScrollTop, setShowScrollTop] = useState(false);
-
-  useEffect(() => {
-    const onScroll = () => {
-      setShowScrollTop(window.scrollY > 500);
-    };
-    window.addEventListener('scroll', onScroll, { passive: true });
-    return () => window.removeEventListener('scroll', onScroll);
-  }, []);
-
-  const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
-
-  return (
-    <div className="min-h-screen bg-gray-900 text-slate-100 overflow-x-hidden relative">
-      
-      {/* ── BACKGROUND ANIMATIONS ── */}
-      <FloatingBackground />
-
-      {/* ── Premium synthwave hero ─────────────────────────────────────────── */}
-      <section ref={heroRef} className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">
-        <PuppetFollower containerRef={heroRef} />
-        <div className="cc-hero-grid" aria-hidden="true" />
-        <div className="cc-hero-glow" aria-hidden="true" />
-        <div className="cc-hero-architecture cc-hero-architecture-left" aria-hidden="true">
-          <span className="cc-coordinate">X 04.821 / Y 09.144</span>
-          <span className="cc-wireframe cc-wireframe-cube" />
-          <span className="cc-bracket cc-bracket-left">&#123;</span>
-          <span className="cc-coordinate cc-coordinate-bottom">SYS.NODE // 001</span>
-        </div>
-        <div className="cc-hero-architecture cc-hero-architecture-right" aria-hidden="true">
-          <span className="cc-coordinate">ARENA.RUNTIME / ACTIVE</span>
-          <span className="cc-wireframe cc-wireframe-orbit" />
-          <span className="cc-bracket cc-bracket-right">&#125;</span>
-          <span className="cc-coordinate cc-coordinate-bottom">LATENCY 12ms</span>
-        </div>
-
-        <div className="relative z-10 mx-auto max-w-6xl">
-          <div className="mx-auto max-w-4xl text-center">
-            <motion.div
-              initial={{ opacity: 0, y: 14 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.55 }}
-              className="cc-hero-eyebrow mb-8 inline-flex items-center gap-2 rounded-full px-4 py-2"
-            >
-              <span className="cc-status-dot" />
-              <span>THE COMPETITIVE CODING ARENA</span>
-              <span className="cc-eyebrow-divider" />
-              <span className="text-violet-200/80">BUILT FOR THE NEXT MOVE</span>
-            </motion.div>
-
-            <motion.h1
-              initial={{ opacity: 0, y: 22 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.65, delay: 0.08 }}
-              className="cc-hero-title mx-auto mb-6 max-w-5xl text-5xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
-            >
-              Think faster.
-              <br className="hidden sm:block" />
-              <span>Code sharper.</span>
-              <br className="hidden sm:block" />
-              <span className="cc-hero-gradient">Compete beyond.</span>
-            </motion.h1>
-
-            <motion.p
-              initial={{ opacity: 0, y: 18 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.18 }}
-              className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-300/70 sm:text-lg"
-            >
-              A real-time arena for developers who want to sharpen their problem-solving,
-              challenge their limits, and prove their skills one battle at a time.
-            </motion.p>
-
-            <motion.div
-              initial={{ opacity: 0, y: 16 }}
-              animate={{ opacity: 1, y: 0 }}
-              transition={{ duration: 0.6, delay: 0.28 }}
-              className="mb-14 flex flex-col items-center justify-center gap-3 sm:flex-row"
-            >
-              <Link
-                to="/register"
-                className="cc-hero-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white transition-transform active:scale-[0.97] sm:w-auto"
-              >
-                Enter the arena
-                <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
-              </Link>
-              <a
-                href="#features"
-                className="cc-hero-secondary inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-slate-200 sm:w-auto"
-              >
-                Explore the platform
-                <ChevronRight size={17} />
-              </a>
-            </motion.div>
-          </div>
-
-          <motion.div
-            initial={{ opacity: 0, y: 28, scale: 0.985 }}
-            animate={{ opacity: 1, y: 0, scale: 1 }}
-            transition={{ duration: 0.75, delay: 0.38 }}
-            className="cc-hero-console mx-auto max-w-5xl"
-          >
-            <div className="cc-console-topbar flex items-center justify-between gap-4 px-4 py-3 sm:px-6">
-              <div className="flex items-center gap-2">
-                <span className="cc-window-dot cc-window-dot-red" />
-                <span className="cc-window-dot cc-window-dot-amber" />
-                <span className="cc-window-dot cc-window-dot-green" />
-                <span className="ml-3 hidden font-mono text-[10px] tracking-[0.18em] text-slate-400 sm:inline">CODECOLLAB / MATCH_SESSION</span>
-              </div>
-              <div className="flex items-center gap-2 font-mono text-[10px] tracking-wider text-violet-200/80">
-                <span className="cc-status-dot" /> SYSTEM READY
-              </div>
-            </div>
-            <div className="grid gap-0 md:grid-cols-[1.1fr_.9fr]">
-              <div className="cc-console-code p-5 sm:p-7">
-                <div className="mb-5 flex items-center justify-between">
-                  <span className="font-mono text-xs text-slate-400">solution.cpp</span>
-                  <span className="rounded-md border border-violet-400/20 bg-violet-400/10 px-2 py-1 font-mono text-[10px] text-violet-200">C++20</span>
-                </div>
-                <div className="space-y-2 overflow-hidden font-mono text-xs leading-relaxed sm:text-sm">
-                  <p><span className="text-violet-300">01</span><span className="ml-5 text-fuchsia-300">#include</span> <span className="text-emerald-200">&lt;bits/stdc++.h&gt;</span></p>
-                  <p><span className="text-violet-300">02</span><span className="ml-5 text-slate-500">// every millisecond counts</span></p>
-                  <p><span className="text-violet-300">03</span><span className="ml-5 text-sky-300">int</span> <span className="text-amber-200">main</span><span className="text-slate-300">() &#123;</span></p>
-                  <p><span className="text-violet-300">04</span><span className="ml-10 text-sky-300">ios</span><span className="text-slate-300">::</span><span className="text-amber-200">sync_with_stdio</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">false</span><span className="text-slate-300">);</span></p>
-                  <p><span className="text-violet-300">05</span><span className="ml-10 text-sky-300">cin</span><span className="text-slate-300">.</span><span className="text-amber-200">tie</span><span className="text-slate-300">(</span><span className="text-fuchsia-200">nullptr</span><span className="text-slate-300">);</span></p>
-                  <p><span className="text-violet-300">06</span><span className="ml-10 text-emerald-200">solve</span><span className="text-slate-300">();</span></p>
-                  <p><span className="text-violet-300">07</span><span className="ml-5 text-slate-300">&#125;</span></p>
-                </div>
-                <div className="mt-7 flex items-center gap-3 border-t border-white/[0.07] pt-4">
-                  <span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_rgba(52,211,153,.8)]" />
-                  <span className="font-mono text-[10px] tracking-wider text-emerald-200/80">EDITOR CONNECTED</span>
-                  <span className="ml-auto font-mono text-[10px] text-slate-500">UTF-8 · LF</span>
-                </div>
-              </div>
-              <div className="cc-console-match p-5 sm:p-7">
-                <div className="mb-6 flex items-center justify-between">
-                  <span className="font-mono text-[10px] tracking-[0.2em] text-slate-400">LIVE MATCH PREVIEW</span>
-                  <span className="rounded-full border border-rose-400/20 bg-rose-400/10 px-2.5 py-1 font-mono text-[9px] tracking-wider text-rose-200"><span className="mr-1.5 inline-block h-1.5 w-1.5 rounded-full bg-rose-400" /> LIVE</span>
-                </div>
-                <div className="mb-7 flex items-center justify-between">
-                  <div className="text-center">
-                    <div className="cc-player-avatar">YOU</div>
-                    <p className="mt-2 text-xs font-semibold text-white">Your side</p>
-                    <p className="font-mono text-[10px] text-slate-500">READY</p>
-                  </div>
-                  <div className="cc-versus">VS</div>
-                  <div className="text-center">
-                    <div className="cc-player-avatar cc-player-avatar-alt">OPP</div>
-                    <p className="mt-2 text-xs font-semibold text-white">Opponent</p>
-                    <p className="font-mono text-[10px] text-slate-500">READY</p>
-                  </div>
-                </div>
-                <div className="cc-match-track mb-3"><span /></div>
-                <div className="flex items-center justify-between font-mono text-[10px] text-slate-400">
-                  <span>PROBLEM: ARRAY / 02</span><span>RANKED QUEUE</span>
-                </div>
-                <div className="mt-7 grid grid-cols-3 gap-2">
-                  <div className="cc-mini-stat"><strong>01</strong><span>HEAD TO HEAD</span></div>
-                  <div className="cc-mini-stat"><strong>LIVE</strong><span>SYNC ENGINE</span></div>
-                  <div className="cc-mini-stat"><strong>∞</strong><span>SKILL CEILING</span></div>
-                </div>
-              </div>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      <ProductShowcase />
-
-      {/* ── Features ───────────────────────────────────────────────────────── */}
-      <section id="features" className="py-20 px-4 bg-gray-800/20 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
-              Everything to{' '}
-              <span className="bg-gradient-to-r from-indigo-400 to-purple-400 bg-clip-text text-transparent">
-                level up
-              </span>
-            </h2>
-            <p className="text-gray-400 max-w-xl mx-auto">
-              Tools built for developers who learn by doing, not by watching.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
-            {FEATURES.map((feature, i) => (
-              <motion.div
-                key={feature.title}
-                initial={{ opacity: 0, y: 24 }}
-                whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-80px" }}
-                transition={{ duration: 0.45, delay: i * 0.06 }}
-                whileHover={{ y: -2 }}
-                onPointerMove={(event) => {
-                  const bounds = event.currentTarget.getBoundingClientRect();
-                  event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
-                  event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
-                }}
-                className="feature-spotlight group relative overflow-hidden rounded-2xl border border-white/[0.09]
-                           bg-slate-900/65 p-7 transition-[border-color,background,box-shadow] duration-200
-                           hover:border-violet-300/35 hover:bg-slate-900/90 hover:shadow-[0_12px_40px_rgba(139,92,246,0.09)]"
-              >
-                <div className="relative z-10 mb-5 grid h-12 w-12 place-items-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] shadow-[inset_0_1px_rgba(255,255,255,0.05)]">
-                  <feature.icon className="text-violet-200" size={21} />
-                </div>
-                <h3 className="text-base font-semibold text-white mb-2">{feature.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Live Sections: Leaderboard, Challenge, Activity ────────────────── */}
-      <section className="py-20 px-4 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-12">
-            <h2 className="text-4xl font-bold text-white mb-3">
-              What's happening{' '}
-              <span className="bg-gradient-to-r from-green-400 to-blue-400 bg-clip-text text-transparent">
-                right now
-              </span>
-            </h2>
-            <p className="text-gray-400">Real battles, real rankings, real problems — updated live.</p>
-          </div>
-
-          <div className="grid grid-cols-1 lg:grid-cols-3 gap-6 items-stretch">
-            <motion.div 
-              initial={{ opacity: 0, x: -20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5 }}
-              className="lg:col-span-1"
-            >
-              <Leaderboard />
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, y: 20 }}
-              whileInView={{ opacity: 1, y: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.1 }}
-              className="lg:col-span-1"
-            >
-              <TodaysChallenge />
-            </motion.div>
-            <motion.div 
-              initial={{ opacity: 0, x: 20 }}
-              whileInView={{ opacity: 1, x: 0 }}
-              viewport={{ once: true }}
-              transition={{ duration: 0.5, delay: 0.2 }}
-              className="lg:col-span-1"
-            >
-              <ActivityFeed />
-            </motion.div>
-          </div>
-        </div>
-      </section>
-
-      {/* ── How It Works ───────────────────────────────────────────────────── */}
-      <section id="how-it-works" className="py-20 px-4 bg-gray-800/20 relative z-10">
-        <div className="max-w-7xl mx-auto">
-          <div className="text-center mb-14">
-            <h2 className="text-4xl md:text-5xl font-bold text-white mb-3">
-              Up and running in{' '}
-              <span className="bg-gradient-to-r from-green-400 to-cyan-400 bg-clip-text text-transparent">
-                60 seconds
-              </span>
-            </h2>
-            <p className="text-gray-400 max-w-xl mx-auto">
-              No setup, no friction. Your first battle is one click away.
-            </p>
-          </div>
-
-          <div className="grid grid-cols-1 md:grid-cols-3 gap-8 relative">
-            <div className="hidden md:block absolute top-8 left-1/3 right-1/3 h-px bg-gradient-to-r from-gray-700 via-indigo-500/30 to-gray-700" />
-
-            {STEPS.map((item, i) => (
-              <motion.div 
-                key={i} 
-                initial={{ opacity: 0, scale: 0.95 }}
-                whileInView={{ opacity: 1, scale: 1 }}
-                viewport={{ once: true }}
-                transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative text-center z-10"
-              >
-                <div
-                  className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"
-                >
-                  <span className="font-mono text-lg font-semibold tracking-widest text-violet-200">{item.step}</span>
-                </div>
-                <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
-                <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">{item.description}</p>
-              </motion.div>
-            ))}
-          </div>
-        </div>
-      </section>
-
-      {/* ── Testimonials ───────────────────────────────────────────────────── */}
-      <Testimonials />
-
-      {/* ── CTA ────────────────────────────────────────────────────────────── */}
-      <section className="py-20 px-4 relative z-10">
-        <div className="max-w-4xl mx-auto">
-          <motion.div 
-            initial={{ opacity: 0, y: 30 }}
-            whileInView={{ opacity: 1, y: 0 }}
-            viewport={{ once: true }}
-            transition={{ duration: 0.6 }}
-            className="relative bg-gray-800/70 border border-gray-700/50 rounded-3xl p-12 text-center overflow-hidden"
-          >
-            <div className="absolute inset-0 bg-gradient-to-br from-indigo-600/10 via-purple-600/10 to-pink-600/10 pointer-events-none" />
-            <div className="relative">
-              <h2 className="text-3xl md:text-4xl font-bold text-white mb-3">
-                Ready for your first battle?
-              </h2>
-              <p className="text-gray-400 text-lg mb-8 max-w-xl mx-auto">
-                Join 10,000+ developers who are already battling, improving, and landing better jobs.
-                Free forever. No credit card needed.
-              </p>
-              <div className="flex flex-col sm:flex-row items-center justify-center gap-3">
-                <Link
-                  to="/register"
-                  className="group inline-flex items-center gap-2 px-8 py-3.5
-                             bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
-                             text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.97]
-                             shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02]"
-                >
-                  Get started free
-                  <ArrowRight size={18} className="group-hover:translate-x-0.5 transition-transform" />
-                </Link>
-                <Link
-                  to="/pricing"
-                  className="inline-flex items-center gap-2 px-8 py-3.5 border border-gray-700
-                             hover:border-gray-600 text-gray-300 font-semibold rounded-xl
-                             transition-all duration-200 hover:bg-gray-700/40"
-                >
-                  View pricing
-                </Link>
-              </div>
-              <p className="text-xs text-gray-500 mt-5 flex items-center justify-center gap-1.5">
-                <CheckCircle size={12} className="text-green-500" /> No credit card
-                <span className="mx-1">·</span>
-                <CheckCircle size={12} className="text-green-500" /> Free plan forever
-                <span className="mx-1">·</span>
-                <CheckCircle size={12} className="text-green-500" /> Cancel anytime
-              </p>
-            </div>
-          </motion.div>
-        </div>
-      </section>
-
-      {/* Scroll to top */}
-      {showScrollTop && (
-        <button
-          onClick={scrollToTop}
-          className="fixed bottom-6 right-6 z-50 w-10 h-10 bg-indigo-600 hover:bg-indigo-500 text-white rounded-xl
-                     flex items-center justify-center shadow-lg shadow-indigo-500/30 transition-all duration-200 hover:scale-110"
-          aria-label="Scroll to top"
-        >
-          <ChevronUp size={18} />
-        </button>
-      )}
-    </div>
-  );
-};
-
-export default HomePage;
