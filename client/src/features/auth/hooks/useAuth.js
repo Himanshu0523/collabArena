@@ -1,7 +1,7 @@
 import { useSelector, useDispatch } from "react-redux";
 import { useCallback, useMemo } from "react";
 import { useLocation, useNavigate } from "react-router-dom";
-import { useToast } from "../../../shared/components/Toast/Toast";
+import { useToast } from "../../../shared/components/Toast/useToast";
 
 import {
   loginUser,
