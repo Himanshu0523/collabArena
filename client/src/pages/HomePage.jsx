@@ -112,7 +112,7 @@ function FloatingBackground() {
 // ─── Live Battle Component ───────────────────────────────────────────────────
 
 function LiveBattle() {
-  const DURATION = 15 * 60; 
+  const DURATION = LIVE_BATTLE_DURATION; 
   const [elapsed, setElapsed] = useState(10 * 60);
   const [p1Progress, setP1Progress] = useState(72);
   const [p2Progress, setP2Progress] = useState(58);
@@ -121,8 +121,8 @@ function LiveBattle() {
     const interval = setInterval(() => {
       setElapsed((previous) => Math.min(previous + 2, DURATION));
 
-      setP1Progress(prev => Math.min(100, prev + (Math.random() > 0.7 ? Math.random() * 1.5 : 0)));
-      setP2Progress(prev => Math.min(100, prev + (Math.random() > 0.65 ? Math.random() * 2 : 0)));
+      setP1Progress(prev => Math.min(100, prev + 0.25));
+      setP2Progress(prev => Math.min(100, prev + 0.35));
     }, 2000);
     return () => clearInterval(interval);
   }, [DURATION]);
@@ -454,6 +454,8 @@ function Testimonials() {
 }
 
 // ─── Main HomePage ────────────────────────────────────────────────────────────
+
+const LIVE_BATTLE_DURATION = 15 * 60;
 
 const HomePage = () => {
   const [showScrollTop, setShowScrollTop] = useState(false);
