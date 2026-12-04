@@ -26,7 +26,7 @@ export const useAuth = () => {
   const getErrorMessage = (err, fallback) =>
     typeof err === "string" ? err : err?.message || fallback;
 
-  const getPostLoginPath = () => {
+  const getPostLoginPath = useCallback(() => {
     const requestedPath = location.state?.from?.pathname;
     if (
       typeof requestedPath === "string" &&
@@ -37,7 +37,7 @@ export const useAuth = () => {
       return requestedPath;
     }
     return "/dashboard";
-  };
+  }, [location.state]);
 
   const login = useCallback(
     async (credentials) => {
@@ -55,7 +55,7 @@ export const useAuth = () => {
         return { success: false, error: message };
       }
     },
-    [dispatch, navigate, toast, location.state, getPostLoginPath]
+    [dispatch, navigate, toast, getPostLoginPath]
   );
 
   const register = useCallback(
