@@ -5,7 +5,7 @@ import {
   ChevronRight, Flame, CheckCircle, XCircle, 
   BarChart2, Terminal, Award, ChevronUp
 } from 'lucide-react';
-import { useState, useEffect, useRef } from 'react';
+import { useState, useEffect } from 'react';
 import { motion, AnimatePresence } from 'framer-motion';
 import ProductShowcase from '@/components/marketing/ProductShowcase';
 
@@ -97,187 +97,35 @@ const STEPS = [
   { step: '03', title: 'Battle & improve',    description: 'Race to solve, earn ELO, get AI review, and watch your skills compound.', color: 'from-orange-500 to-red-500' },
 ];
 
-// ─── UPGRADED: High-End Fluid Floating Background ─────────────────────────────
+// ─── Lightweight decorative background ───────────────────────────────────────
 function FloatingBackground() {
-  const [tokens, setTokens] = useState([]);
-  const [matrixStreams, setMatrixStreams] = useState([]);
-
-  useEffect(() => {
-    // 1. Core Floating Logical Tokens
-    const codeSymbols = [
-      '{ ... }', '</>', '=>', '[ i ]', '&&', '++', '!=', 'const', 'await', 
-      'fn()', 'import', 'ptr*', '0x7FFF', '::', 'nil', '->'
-    ];
-
-    const themeColors = [
-      'text-indigo-500/15 drop-shadow-[0_0_20px_rgba(79,70,229,0.25)]',
-      'text-purple-500/15 drop-shadow-[0_0_20px_rgba(147,51,234,0.25)]',
-      'text-pink-500/10 drop-shadow-[0_0_20px_rgba(236,72,153,0.15)]',
-      'text-cyan-500/20 drop-shadow-[0_0_20px_rgba(6,182,212,0.3)]',
-      'text-blue-500/15 drop-shadow-[0_0_20px_rgba(59,130,246,0.2)]',
-      'text-emerald-500/15 drop-shadow-[0_0_20px_rgba(16,185,129,0.25)]'
-    ];
-
-    const cols = 5; // Higher frequency grid layout
-    const rows = 3; 
-    const newTokens = [];
-
-    for (let r = 0; r < rows; r++) {
-      for (let c = 0; c < cols; c++) {
-        const cellLeft = (c / cols) * 100; 
-        const cellTop = (r / rows) * 100;
-
-        const innerOffsetX = 4 + Math.random() * 12; 
-        const innerOffsetY = 4 + Math.random() * 16;
-        
-        const symbol = codeSymbols[Math.floor(Math.random() * codeSymbols.length)];
-        
-        // Multi-layered depth layers (Foreground crisp vs background macroblur)
-        const depthRandom = Math.random();
-        let fontSize = Math.floor(Math.random() * 10) + 16; 
-        let blurClass = 'blur-[1.5px]';
-        let baseOpacity = 0.15;
-        
-        if (depthRandom > 0.7) { // Midground layer
-          fontSize = Math.floor(Math.random() * 10) + 26;
-          blurClass = 'blur-[0.5px]';
-          baseOpacity = 0.35;
-        } else if (depthRandom > 0.9) { // Foreground sharp layer
-          fontSize = Math.floor(Math.random() * 12) + 38;
-          blurClass = 'blur-none';
-          baseOpacity = 0.55;
-        }
-
-        const maxDrift = 50; 
-
-        newTokens.push({
-          symbol,
-          fontSize,
-          blurClass,
-          left: `calc(${cellLeft}% + ${innerOffsetX}%)`,
-          top: `calc(${cellTop}% + ${innerOffsetY}%)`,
-          delay: Math.random() * -15, 
-          duration: Math.floor(Math.random() * 20) + 30, // Unhurried slow liquid tracking
-          color: themeColors[(r * cols + c) % themeColors.length],
-          xTrajectory: [0, Math.random() * maxDrift - maxDrift / 2, Math.random() * maxDrift - maxDrift / 2, 0],
-          yTrajectory: [0, Math.random() * maxDrift - maxDrift / 2, Math.random() * maxDrift - maxDrift / 2, 0],
-          opacityTrajectory: [baseOpacity, baseOpacity * 1.8, baseOpacity * 0.7, baseOpacity],
-          flickerDelay: Math.random() * 5
-        });
-      }
-    }
-    setTokens(newTokens);
-
-    // 2. Matrix Executable Vertical Background Streams
-    const matrixFragments = [
-    '0x4000: MOV AX, 0x0100',
-    'segment .text',
-    'call query_tree(root)',
-    'mov ecx, offset buffer',
-    'lea rsi, [rdi + 16]',
-    'cmp rax, rsi',
-    'je handle_cycle',
-    '0xFFFF: RETN',
-    '8086_IRQ_handler:'
-];
-
-    const streams = Array.from({ length: 6 }).map((_, i) => ({
-      text: matrixFragments[Math.floor(Math.random() * matrixFragments.length)],
-      left: `${10 + (i * 16) + (Math.random() * 5)}%`,
-      top: `${15 + (Math.random() * 60)}%`,
-      duration: 8 + Math.random() * 6,
-      delay: Math.random() * -5,
-      color: Math.random() > 0.5 ? 'text-indigo-500/5' : 'text-cyan-500/5'
-    }));
-    setMatrixStreams(streams);
-
-  }, []);
-
   return (
-    <div className="fixed inset-0 pointer-events-none overflow-hidden z-0 select-none font-mono">
-      
-      {/* Dynamic Digital Rain Streams */}
-      {matrixStreams.map((stream, idx) => (
-        <motion.div
-          key={`stream-${idx}`}
-          className={`absolute text-[11px] whitespace-nowrap tracking-mono font-medium ${stream.color}`}
-          style={{ left: stream.left, top: stream.top }}
-          animate={{
-            y: [-40, 120],
-            opacity: [0, 0.7, 0.7, 0]
-          }}
-          transition={{
-            duration: stream.duration,
-            repeat: Infinity,
-            delay: stream.delay,
-            ease: "linear"
-          }}
-        >
-          {stream.text}
-        </motion.div>
-      ))}
-
-      {/* Primary Floating Multilayer Tokens */}
-      {tokens.map((token, idx) => (
-        <motion.div
-          key={`token-${idx}`}
-          className={`absolute font-bold tracking-wider ${token.color} ${token.blurClass}`}
-          style={{
-            fontSize: token.fontSize,
-            top: token.top,
-            left: token.left,
-          }}
-          animate={{
-            x: token.xTrajectory,
-            y: token.yTrajectory,
-            opacity: token.opacityTrajectory,
-            rotate: [0, -25, 25, 0],
-          }}
-          transition={{
-            duration: token.duration,
-            repeat: Infinity,
-            delay: token.delay,
-            ease: "easeInOut",
-          }}
-        >
-          {/* Internal Character Compilation Micro-Flicker Effect */}
-          <motion.span
-            animate={{ opacity: [1, 0.8, 1, 0.4, 1, 1] }}
-            transition={{
-              duration: 3,
-              repeat: Infinity,
-              delay: token.flickerDelay,
-              times: [0, 0.05, 0.06, 0.07, 0.09, 1]
-            }}
-          >
-            {token.symbol}
-          </motion.span>
-        </motion.div>
-      ))}
+    <div aria-hidden="true" className="pointer-events-none fixed inset-0 z-0 overflow-hidden">
+      <div className="premium-grid absolute inset-0 opacity-60" />
+      <div className="absolute -left-40 top-20 h-96 w-96 rounded-full bg-indigo-500/10 blur-[120px]" />
+      <div className="absolute -right-40 top-1/3 h-96 w-96 rounded-full bg-cyan-500/10 blur-[120px]" />
+      <div className="absolute bottom-0 left-1/3 h-80 w-80 rounded-full bg-violet-500/10 blur-[110px]" />
     </div>
-  ); 
+  );
 }
 
 // ─── Live Battle Component ───────────────────────────────────────────────────
 
 function LiveBattle() {
   const DURATION = 15 * 60; 
-  const startRef = useRef(Date.now() - 10 * 60 * 1000); 
   const [elapsed, setElapsed] = useState(10 * 60);
   const [p1Progress, setP1Progress] = useState(72);
   const [p2Progress, setP2Progress] = useState(58);
 
   useEffect(() => {
     const interval = setInterval(() => {
-      const now = Date.now();
-      const e = Math.floor((now - startRef.current) / 1000);
-      setElapsed(Math.min(e, DURATION));
+      setElapsed((previous) => Math.min(previous + 2, DURATION));
 
       setP1Progress(prev => Math.min(100, prev + (Math.random() > 0.7 ? Math.random() * 1.5 : 0)));
       setP2Progress(prev => Math.min(100, prev + (Math.random() > 0.65 ? Math.random() * 2 : 0)));
     }, 2000);
     return () => clearInterval(interval);
-  }, []);
+  }, [DURATION]);
 
   const remaining = DURATION - elapsed;
   const mins = Math.floor(remaining / 60).toString().padStart(2, '0');
@@ -608,12 +456,10 @@ function Testimonials() {
 // ─── Main HomePage ────────────────────────────────────────────────────────────
 
 const HomePage = () => {
-  const [scrolled, setScrolled] = useState(false);
   const [showScrollTop, setShowScrollTop] = useState(false);
 
   useEffect(() => {
     const onScroll = () => {
-      setScrolled(window.scrollY > 20);
       setShowScrollTop(window.scrollY > 500);
     };
     window.addEventListener('scroll', onScroll, { passive: true });
