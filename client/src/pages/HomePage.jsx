@@ -531,9 +531,9 @@ const HomePage = () => {
             >
               Think faster.
               <br className="hidden sm:block" />
-              <span className="cc-hero-gradient">Code sharper.</span>
+              <span>Code sharper.</span>
               <br className="hidden sm:block" />
-              Compete beyond.
+              <span className="cc-hero-gradient">Compete beyond.</span>
             </motion.h1>
 
             <motion.p
