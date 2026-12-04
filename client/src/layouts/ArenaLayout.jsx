@@ -18,6 +18,7 @@ import {
   Badge,
   CircularProgress,
   useMediaQuery,
+  useTheme,
   Paper,
   Divider,
   Chip,
@@ -101,7 +102,7 @@ const StatusIndicator = styled(CircleIcon)(({ status }) => ({
   },
 }));
 
-const NavigationItem = styled(ListItem)(({ theme, active }) => ({
+const NavigationItem = styled(ListItem)(({ active }) => ({
   borderRadius: 12,
   margin: '4px 12px',
   padding: '10px 16px',
