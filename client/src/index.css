@@ -84,6 +84,8 @@ body {
   background-size: 56px 56px;
   -webkit-mask-image: radial-gradient(ellipse 70% 58% at 50% 44%, #000 12%, rgba(0, 0, 0, .42) 58%, transparent 88%);
   mask-image: radial-gradient(ellipse 70% 58% at 50% 44%, #000 12%, rgba(0, 0, 0, .42) 58%, transparent 88%);
+  -webkit-mask-image: radial-gradient(ellipse 70% 58% at 50% 44%, #000 12%, rgba(0, 0, 0, .42) 58%, transparent 88%);
+  mask-image: radial-gradient(ellipse 70% 58% at 50% 44%, #000 12%, rgba(0, 0, 0, .42) 58%, transparent 88%);
 }
 .cc-hero-glow {
   position: absolute;
