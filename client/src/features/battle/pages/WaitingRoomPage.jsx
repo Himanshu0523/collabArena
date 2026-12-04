@@ -7,7 +7,7 @@ import { useQueueStatus } from '../hooks/useQueueStatus';
 export default function WaitingRoomPage() {
   const { matchmaking, leaveQueue } = useMatchmaking();
   const navigate = useNavigate();
-  const { dots, formatQueueTime, getQueueMessage } = useQueueStatus(
+  const { formatQueueTime, getQueueMessage } = useQueueStatus(
     matchmaking.queueTime
   );
 
