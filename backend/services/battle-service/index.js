@@ -110,7 +110,17 @@ io.on('connection', (socket) => {
     // Check if both submitted
     const battle = await Battle.findById(battleId);
     if (battle.players.every(p => p.submitted)) {
-      io.to(`battle:${battleId}`).emit('battle_ended', { battleId });
+      const rankedPlayers = [...battle.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const winner = rankedPlayers.length > 1 && (rankedPlayers[0].score || 0) !== (rankedPlayers[1].score || 0)
+        ? rankedPlayers[0].userId
+        : null;
+
+      await Battle.updateOne(
+        { _id: battleId, status: { $ne: 'ended' } },
+        { $set: { status: 'ended', endTime: new Date(), winner } }
+      );
+
+      io.to(`battle:${battleId}`).emit('battle_ended', { battleId, winner });
     }
   });
 
@@ -152,6 +162,43 @@ app.post('/create', authenticate, async (req, res) => {
   }
 });
 
+// Get the authenticated user's completed battle history.
+// Never accept a userId from the client for a private history query.
+app.get('/history', authenticate, async (req, res) => {
+  try {
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = 20;
+    const userId = String(req.user.id);
+    const filter = { 'players.userId': userId, status: 'ended' };
+    const [battles, totalBattles, wins, losses, draws] = await Promise.all([
+      Battle.find(filter)
+        .sort({ endTime: -1, createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      Battle.countDocuments(filter),
+      Battle.countDocuments({ ...filter, winner: userId }),
+      Battle.countDocuments({ ...filter, winner: { $nin: [null, userId] } }),
+      Battle.countDocuments({ ...filter, winner: null })
+    ]);
+
+    res.json({
+      battles,
+      pagination: { page, limit, total: totalBattles, hasMore: page * limit < totalBattles },
+      stats: {
+        totalBattles,
+        wins,
+        losses,
+        draws,
+        winRate: totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0
+      }
+    });
+  } catch (error) {
+    logger.error(`Failed to fetch battle history: ${error.message}`);
+    res.status(500).json({ message: 'Failed to fetch battle history' });
+  }
+});
+
 // Get battle by ID
 app.get('/:id', authenticate, async (req, res) => {
   const battle = await Battle.findById(req.params.id);
@@ -159,13 +206,7 @@ app.get('/:id', authenticate, async (req, res) => {
   res.json(battle);
 });
 
-// Get battle history
-app.get('/history/:userId', async (req, res) => {
-  const battles = await Battle.find({
-    'players.userId': req.params.userId
-  }).sort({ createdAt: -1 }).limit(20);
-  res.json(battles);
-});
+
 
 server.listen(PORT, () => {
   logger.info(`Battle Service running on port ${PORT}`);

@@ -36,8 +36,8 @@ export const battleAPI = {
   },
 
   // Get user's battle history
-  getBattleHistory: async (userId, page = 1) => {
-    const { data } = await axios.get(`/battles/history/${userId}`, {
+  getBattleHistory: async (page = 1) => {
+    const { data } = await axios.get('/battles/history', {
       params: { page }
     });
     return data;
