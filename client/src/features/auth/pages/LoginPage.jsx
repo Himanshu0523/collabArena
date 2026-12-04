@@ -1,12 +1,17 @@
-import { useEffect } from "react";
+import { useEffect, useState } from "react";
 import { Link, useNavigate } from "react-router-dom";
 import { useForm } from "react-hook-form";
+import { ArrowRight, Code2, Eye, EyeOff, Lock, Mail, ShieldCheck, Swords, BrainCircuit, Trophy, Sparkles } from "lucide-react";
 import Input from "@/shared/components/Input/Input";
 import Button from "@/shared/components/Button/Button";
 import OAuthButtons from "../components/OAuthButtons";
 import { useAuth } from "../hooks/useAuth";
-import { Eye, EyeOff, Mail, Lock, Code } from "lucide-react";
-import { useState } from "react";
+
+const highlights = [
+  { icon: Swords, title: "1v1 Real-Time Battles", description: "Match with developers and code live" },
+  { icon: BrainCircuit, title: "AI Socratic Coach", description: "Get guided hints, not copied answers" },
+  { icon: Trophy, title: "ELO Leaderboard", description: "Track progress and climb the ranks" },
+];
 
 export default function LoginPage() {
   const [showPassword, setShowPassword] = useState(false);
@@ -26,41 +31,72 @@ export default function LoginPage() {
   };
 
   return (
-    <div className="min-h-screen bg-gray-950 flex items-center justify-center p-4 relative overflow-hidden">
-      <div className="absolute inset-0 overflow-hidden pointer-events-none">
-        <div className="absolute -top-40 -right-40 w-80 h-80 bg-blue-500 rounded-full blur-3xl opacity-20 animate-pulse" />
-        <div className="absolute -bottom-40 -left-40 w-80 h-80 bg-purple-500 rounded-full blur-3xl opacity-20 animate-pulse delay-700" />
+    <main className="relative isolate min-h-screen overflow-hidden bg-[#07131b] px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
+      <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
+        <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-emerald-500/10 blur-[120px]" />
+        <div className="absolute -right-24 -top-28 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[130px]" />
+        <div className="absolute inset-0 opacity-[0.12]" style={{ backgroundImage: "linear-gradient(rgba(45,212,191,.16) 1px, transparent 1px), linear-gradient(90deg, rgba(45,212,191,.16) 1px, transparent 1px)", backgroundSize: "72px 72px", maskImage: "linear-gradient(to bottom, black, transparent 85%)" }} />
+        <svg className="absolute right-8 top-10 h-72 w-72 text-emerald-300/10" viewBox="0 0 300 300" fill="none"><path d="M150 8 286 86v128l-136 78L14 214V86L150 8Z M150 8v284 M14 86l272 128 M286 86 14 214" stroke="currentColor" strokeWidth="1" /></svg>
+        <div className="absolute bottom-0 left-1/3 h-px w-1/2 bg-gradient-to-r from-transparent via-emerald-400/30 to-transparent" />
       </div>
-      <div className="w-full max-w-6xl flex bg-gray-900/40 backdrop-blur-xl rounded-3xl overflow-hidden border border-gray-800 shadow-2xl relative z-10">
-        <div className="flex-1 flex items-center justify-center p-8">
-          <div className="w-full max-w-md">
-            <div className="mb-8 text-center">
-              <div className="flex justify-center mb-4"><div className="bg-gradient-to-r from-blue-500 to-purple-600 p-4 rounded-2xl shadow-lg"><Code size={32} className="text-white" /></div></div>
-              <h1 className="text-3xl font-bold text-white mb-2">Welcome Back</h1>
-              <p className="text-gray-400">Sign in to continue coding</p>
+
+      <div className="mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-6xl overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/35 shadow-[0_30px_100px_rgba(0,0,0,.38)] backdrop-blur-xl lg:grid-cols-[1.08fr_.92fr]">
+        <section className="relative flex flex-col justify-between border-b border-white/10 p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
+          <Link to="/" className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
+            <span className="grid h-11 w-11 place-items-center rounded-xl border border-emerald-300/30 bg-emerald-400/10 text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,.2)]"><Code2 size={25} strokeWidth={2.5} /></span>
+            <span className="text-xl font-bold tracking-tight">CodeCollab <span className="text-emerald-300">Arena</span></span>
+          </Link>
+
+          <div className="py-12 lg:py-16">
+            <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-1.5 text-xs font-medium tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" /> THE COMPETITIVE CODING ARENA</div>
+            <h1 className="max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl">Think faster.<br /><span className="bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">Battle smarter.</span></h1>
+            <p className="mt-5 max-w-lg text-base leading-7 text-slate-400 sm:text-lg">Sign in to challenge developers, sharpen your problem-solving, and build momentum one match at a time.</p>
+
+            <div className="mt-10 max-w-lg space-y-5">
+              {highlights.map(({ icon: Icon, title, description }, index) => (
+                <div key={title} className="group flex items-center gap-4">
+                  <div className="relative grid h-12 w-12 shrink-0 place-items-center rounded-xl border border-emerald-300/25 bg-emerald-300/[0.08] text-emerald-300 transition-colors group-hover:bg-emerald-300/[0.14]"><Icon size={21} />{index !== highlights.length - 1 && <span className="absolute -bottom-6 left-1/2 h-5 w-px bg-gradient-to-b from-emerald-300/40 to-transparent" />}</div>
+                  <div><h2 className="font-semibold text-slate-100">{title}</h2><p className="mt-0.5 text-sm text-slate-400">{description}</p></div>
+                </div>
+              ))}
             </div>
-            {error && <div role="alert" className="bg-red-500/10 border border-red-500/40 rounded-lg p-4 mb-6"><p className="text-red-400 text-sm font-medium">Login Failed</p><p className="text-red-300 text-sm mt-1">{error}</p></div>}
+          </div>
+
+          <div className="flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={14} className="text-emerald-400" /> Secure sign-in · Your progress stays yours</div>
+        </section>
+
+        <section className="flex items-center justify-center p-5 sm:p-9 lg:p-12">
+          <div className="w-full max-w-md rounded-2xl border border-emerald-200/20 bg-slate-800/55 p-6 shadow-[0_0_55px_rgba(16,185,129,.08),inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-2xl sm:p-8">
+            <div className="mb-7 text-center">
+              <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl border border-emerald-300/30 bg-emerald-300/10 text-emerald-300"><Sparkles size={22} /></div>
+              <h2 className="text-2xl font-semibold tracking-tight text-white">Welcome back</h2>
+              <p className="mt-1.5 text-sm text-slate-400">Enter your details to get back in the game</p>
+            </div>
+
+            {error && <div role="alert" className="mb-5 rounded-xl border border-rose-400/25 bg-rose-400/[0.08] p-3.5 text-sm text-rose-200"><p className="font-semibold">Sign-in failed</p><p className="mt-1 break-words text-rose-200/80">{error}</p></div>}
+
             <form onSubmit={handleSubmit(onSubmit)} className="space-y-5">
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Email Address</label>
-                <div className="relative"><Mail size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 z-10" /><Input type="email" placeholder="you@example.com" error={errors.email?.message} className="pl-10" {...register("email", { required: "Email is required" })} /></div>
+                <label htmlFor="login-email" className="mb-2 block text-sm font-medium text-slate-200">Email address</label>
+                <div className="relative"><Mail size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" /><Input id="login-email" type="email" autoComplete="email" placeholder="you@example.com" error={errors.email?.message} className="pl-10" {...register("email", { required: "Email is required" })} /></div>
               </div>
               <div>
-                <label className="block text-sm font-medium text-gray-300 mb-2">Password</label>
-                <div className="relative"><Lock size={18} className="absolute left-3 top-1/2 -translate-y-1/2 text-gray-500 z-10" /><Input type={showPassword ? "text" : "password"} placeholder="••••••••" error={errors.password?.message} className="pl-10 pr-12" {...register("password", { required: "Password is required" })} /><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)} className="absolute right-3 top-1/2 -translate-y-1/2 text-gray-500 hover:text-white z-10">{showPassword ? <EyeOff size={18} /> : <Eye size={18} />}</button></div>
+                <label htmlFor="login-password" className="mb-2 block text-sm font-medium text-slate-200">Password</label>
+                <div className="relative"><Lock size={17} className="pointer-events-none absolute left-3.5 top-1/2 -translate-y-1/2 text-slate-500" /><Input id="login-password" type={showPassword ? "text" : "password"} autoComplete="current-password" placeholder="Enter your password" error={errors.password?.message} className="pl-10 pr-12" {...register("password", { required: "Password is required" })} /><button type="button" aria-label={showPassword ? "Hide password" : "Show password"} onClick={() => setShowPassword((value) => !value)} className="absolute right-3.5 top-1/2 -translate-y-1/2 rounded text-slate-400 transition hover:text-emerald-300 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">{showPassword ? <EyeOff size={17} /> : <Eye size={17} />}</button></div>
               </div>
-              <div className="flex items-center justify-between">
-                <label className="flex items-center gap-2 cursor-pointer select-none"><input type="checkbox" className="rounded bg-gray-800 border-gray-700 text-blue-500 focus:ring-blue-500/30" {...register("rememberMe")} /><span className="text-sm text-gray-400">Remember me</span></label>
-                <Link to="/forgot-password" className="text-sm text-blue-400 hover:text-blue-300">Forgot password?</Link>
+              <div className="flex flex-wrap items-center justify-between gap-3 text-sm">
+                <label className="flex cursor-pointer items-center gap-2 text-slate-400"><input type="checkbox" className="h-4 w-4 rounded border-slate-600 bg-slate-900 text-emerald-400 accent-emerald-400 focus:ring-emerald-400/30" {...register("rememberMe")} />Remember me</label>
+                <Link to="/forgot-password" className="font-medium text-emerald-300 transition hover:text-emerald-200">Forgot password?</Link>
               </div>
-              <Button type="submit" loading={isLoading} size="lg" className="w-full">Sign In</Button>
+              <Button type="submit" loading={isLoading} size="lg" className="w-full">Sign In <ArrowRight size={17} className="ml-2" /></Button>
             </form>
-            <div className="mt-8"><div className="relative"><div className="absolute inset-0 flex items-center"><div className="w-full border-t border-gray-800" /></div><div className="relative flex justify-center text-sm"><span className="px-2 bg-gray-900 text-gray-500">Or continue with</span></div></div><OAuthButtons /></div>
-            <p className="text-center text-gray-400 mt-6">Don't have an account? <Link to="/register" className="text-blue-400 hover:text-blue-300 font-medium">Sign up</Link></p>
+
+            <div className="my-6 flex items-center gap-3"><span className="h-px flex-1 bg-white/10" /><span className="text-xs text-slate-500">OR CONTINUE WITH</span><span className="h-px flex-1 bg-white/10" /></div>
+            <OAuthButtons />
+            <p className="mt-7 text-center text-sm text-slate-400">New to the arena? <Link to="/register" className="font-semibold text-emerald-300 transition hover:text-emerald-200">Create an account</Link></p>
           </div>
-        </div>
-        <div className="hidden lg:flex flex-1 bg-gradient-to-br from-blue-900 to-purple-900 items-center justify-center p-12"><div className="text-center"><div className="text-8xl mb-6">⚔️</div><h2 className="text-4xl font-bold text-white mb-4">CodeCollab Arena</h2><p className="text-blue-200 text-lg max-w-md">Challenge developers worldwide in real-time coding battles and level up your programming skills.</p></div></div>
+        </section>
       </div>
-    </div>
+    </main>
   );
 }
