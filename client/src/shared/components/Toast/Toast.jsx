@@ -1,7 +1,7 @@
-import { useState, useEffect, createContext, useContext } from 'react';
+import { useState, useEffect, useContext } from 'react';
 import { X, CheckCircle, AlertCircle, AlertTriangle, Info } from 'lucide-react';
 
-const ToastContext = createContext();
+import { ToastContext } from './ToastContext';
 
 export const useToast = () => {
   const context = useContext(ToastContext);
@@ -55,7 +55,7 @@ const ToastItem = ({ id, message, type, duration, onRemove }) => {
   );
 };
 
-export const ToastProvider = ({ children }) => {
+const ToastProvider = ({ children }) => {
   const [toasts, setToasts] = useState([]);
 
   const addToast = (message, type = 'info', duration = 5000) => {
@@ -89,3 +89,4 @@ export const ToastProvider = ({ children }) => {
     </ToastContext.Provider>
   );
 };
+export { ToastProvider };
