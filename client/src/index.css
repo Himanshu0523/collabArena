@@ -457,3 +457,29 @@ body {
 @media (max-width: 640px) {
   .cc-page-shell { overflow-x: clip; }
 }
+
+
+/* Landing page component palette migration */
+.cc-home-page .text-indigo-300,
+.cc-home-page .text-indigo-400,
+.cc-home-page .text-indigo-500,
+.cc-home-page .text-violet-200,
+.cc-home-page .text-violet-300,
+.cc-home-page .text-violet-400 { color: #6ee7b7 !important; }
+.cc-home-page .text-purple-300,
+.cc-home-page .text-purple-400,
+.cc-home-page .text-cyan-300,
+.cc-home-page .text-cyan-400 { color: #5eead4 !important; }
+.cc-home-page .bg-indigo-600,
+.cc-home-page .bg-indigo-700,
+.cc-home-page .bg-purple-600 { background-color: #059669 !important; }
+.cc-home-page .border-indigo-500,
+.cc-home-page .border-violet-300,
+.cc-home-page .border-purple-500 { border-color: rgba(110,231,183,.3) !important; }
+.cc-home-page .from-indigo-600,
+.cc-home-page .from-purple-600 { --tw-gradient-from: #059669 var(--tw-gradient-from-position) !important; --tw-gradient-to: rgb(5 150 105 / 0%) var(--tw-gradient-to-position) !important; }
+.cc-home-page .to-purple-600,
+.cc-home-page .to-violet-600,
+.cc-home-page .to-pink-500 { --tw-gradient-to: #0f766e var(--tw-gradient-to-position) !important; }
+.cc-home-page .hover\\:bg-indigo-500:hover,
+.cc-home-page .hover\\:bg-purple-500:hover { background-color: #10b981 !important; }
