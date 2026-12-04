@@ -108,7 +108,6 @@ export default function BattleArenaPage() {
         <div className="w-1/4 border-l border-gray-800">
           <BattleChat 
             messages={battle.messages}
-            battleId={battleId}
           />
         </div>
       </div>
