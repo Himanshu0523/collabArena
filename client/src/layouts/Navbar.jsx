@@ -1,120 +1,43 @@
-import { Link, NavLink } from "react-router-dom";
-import { useSelector } from "react-redux";
-import { Code, ArrowRight, LogOut } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Link, NavLink } from 'react-router-dom';
+import { useSelector } from 'react-redux';
+import { useState } from 'react';
+import { Code2, ArrowUpRight, Menu, X, LogOut, Swords, Trophy, BrainCircuit, Terminal } from 'lucide-react';
 
-const navLinks = [
-  { to: "/dashboard", label: "Dashboard", icon: "📊" },
-  { to: "/arena", label: "Arena", icon: "⚔️" },
-  { to: "/problems", label: "Problems", icon: "📝" },
-  { to: "/leaderboard", label: "Leaderboard", icon: "🏆" },
+const publicLinks = [
+  { to: '/arena', label: 'Arena' },
+  { to: '/ai-coach', label: 'Socratic AI' },
+  { to: '/leaderboard', label: 'Leaderboards' },
+  { to: '/problems', label: 'Quests' },
+  { to: '/playground', label: 'Sandbox' },
+];
+const privateLinks = [
+  { to: '/dashboard', label: 'Dashboard' },
+  { to: '/arena', label: 'Arena' },
+  { to: '/problems', label: 'Problems' },
+  { to: '/leaderboard', label: 'Leaderboard' },
 ];
 
 export default function Navbar() {
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
+  const [menuOpen, setMenuOpen] = useState(false);
+  const links = isAuthenticated ? privateLinks : publicLinks;
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-gray-900/90 backdrop-blur-xl border-b border-gray-800 shadow-xl shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-              <Code size={20} className="text-white" />
-            </div>
-            <span className="text-lg font-bold text-white tracking-tight">
-              CodeCollab Arena
-            </span>
-          </Link>
-
-          {isAuthenticated && (
-            <div className="hidden md:flex items-center gap-6">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `text-sm transition-colors duration-150 ${
-                      isActive
-                        ? "text-white font-medium"
-                        : "text-gray-400 hover:text-white"
-                    }`
-                  }
-                >
-                  <span className="flex items-center gap-1.5">
-                    <span>{link.icon}</span>
-                    {link.label}
-                  </span>
-                </NavLink>
-              ))}
-            </div>
-          )}
-
-          <div className="flex items-center gap-3">
-            {isAuthenticated ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="Notifications"
-                  className="relative p-2 text-gray-400 hover:text-white transition-colors duration-150 rounded-lg hover:bg-gray-800/50"
-                >
-                  <span className="text-lg">🔔</span>
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-900" />
-                </button>
-
-                <Link to="/profile" className="flex items-center gap-3 group">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold text-white text-sm shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-                    {user?.username?.charAt(0)?.toUpperCase() || "U"}
-                  </div>
-                  <div className="hidden lg:block">
-                    <p className="text-sm font-medium text-white">
-                      {user?.username || "User"}
-                    </p>
-                    <p className="text-xs text-gray-400">
-                      {user?.role || "Developer"}
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/logout"
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
-                >
-                  <LogOut size={16} />
-                  <span className="hidden sm:inline">Sign out</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="hidden sm:block text-sm text-gray-400 hover:text-white transition-colors duration-150"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-medium rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02]"
-                >
-                  Get started <ArrowRight size={14} />
-                </Link>
-              </>
-            )}
-          </div>
+    <header className="cc-nav-wrap sticky top-0 z-50 px-3 pt-3 sm:px-5">
+      <nav className="cc-nav mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5">
+        <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="CodeCollab Arena home">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-300/30 bg-emerald-300/10 text-emerald-200"><Code2 size={19}/></span>
+          <span className="text-sm font-bold tracking-tight text-white sm:text-base">Code<span className="text-emerald-300">Collab</span> Arena</span>
+        </Link>
+        <div className="hidden items-center gap-6 lg:flex">
+          {links.map(link=><NavLink key={link.to} to={link.to} className={({isActive})=>`text-[11px] font-medium transition-colors ${isActive?'text-emerald-200':'text-slate-400 hover:text-white'}`}>{link.label}</NavLink>)}
         </div>
-      </div>
-    </nav>
+        <div className="hidden items-center gap-3 sm:flex">
+          {isAuthenticated ? <><Link to="/profile" className="text-xs text-slate-300 hover:text-white">{user?.username || 'Profile'}</Link><Link to="/logout" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-semibold text-slate-200 hover:border-rose-300/40 hover:text-rose-200"><LogOut size={13}/> Sign out</Link></> : <><Link to="/login" className="text-[11px] font-semibold text-slate-300 hover:text-white">Login</Link><Link to="/register" className="cc-landing-button inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[10px] font-bold text-[#04221a]">Enter Arena <ArrowUpRight size={13}/></Link></>}
+        </div>
+        <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-200 sm:hidden" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={17}/>:<Menu size={17}/>}</button>
+      </nav>
+      {menuOpen && <div className="cc-nav mx-auto mt-2 max-w-7xl rounded-xl p-3 sm:hidden"><div className="grid gap-1">{links.map(link=><NavLink key={link.to} onClick={()=>setMenuOpen(false)} to={link.to} className={({isActive})=>`rounded-lg px-3 py-2.5 text-xs ${isActive?'bg-emerald-300/10 text-emerald-200':'text-slate-300 hover:bg-white/5'}`}>{link.label}</NavLink>)}{isAuthenticated?<Link to="/logout" className="px-3 py-2.5 text-xs text-rose-200">Sign out</Link>:<><Link onClick={()=>setMenuOpen(false)} to="/login" className="px-3 py-2.5 text-xs text-slate-300">Login</Link><Link onClick={()=>setMenuOpen(false)} to="/register" className="px-3 py-2.5 text-xs text-emerald-200">Create account</Link></>}</div></div>}
+    </header>
   );
 }
