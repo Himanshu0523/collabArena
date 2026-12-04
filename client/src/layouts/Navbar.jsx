@@ -8,6 +8,8 @@ const navLinks = [
   { to: "/arena", label: "Arena" },
   { to: "/problems", label: "Problems" },
   { to: "/leaderboard", label: "Leaderboard" },
+  { to: "/tournaments", label: "Tournaments" },
+  { to: "/ai-coach", label: "AI Coach" },
 ];
 
 export default function Navbar() {
@@ -64,6 +66,7 @@ export default function Navbar() {
               <button type="button" aria-label="Notifications" className="relative grid h-10 w-10 place-items-center rounded-xl border border-white/10 bg-white/[0.035] text-slate-300 transition hover:border-emerald-300/30 hover:text-emerald-200">
                 <Bell size={18} />
               </button>
+              <Link to="/settings" aria-label="Settings" className="grid h-10 w-10 shrink-0 place-items-center rounded-xl border border-white/10 bg-white/[0.035] text-slate-300 transition hover:border-emerald-300/25 hover:text-emerald-200"><span aria-hidden="true">⚙</span></Link>
               <Link to="/profile" className="flex min-w-0 items-center gap-2 rounded-xl border border-white/10 bg-white/[0.035] py-1.5 pl-1.5 pr-3 transition hover:border-emerald-300/25">
                 <span className="grid h-8 w-8 shrink-0 place-items-center rounded-lg bg-gradient-to-br from-emerald-300 to-teal-600 text-sm font-bold text-[#06251c]">
                   {displayName.charAt(0).toUpperCase()}
