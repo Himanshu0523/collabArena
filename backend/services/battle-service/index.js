@@ -159,12 +159,26 @@ app.get('/:id', authenticate, async (req, res) => {
   res.json(battle);
 });
 
-// Get battle history
-app.get('/history/:userId', async (req, res) => {
-  const battles = await Battle.find({
-    'players.userId': req.params.userId
-  }).sort({ createdAt: -1 }).limit(20);
-  res.json(battles);
+// Get the authenticated user's completed battle history.
+// Never accept a userId from the client for a private history query.
+app.get('/history', authenticate, async (req, res) => {
+  try {
+    const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
+    const limit = 20;
+    const battles = await Battle.find({
+      'players.userId': String(req.user.id),
+      status: 'ended'
+    })
+      .sort({ endTime: -1, createdAt: -1 })
+      .skip((page - 1) * limit)
+      .limit(limit)
+      .lean();
+
+    res.json(battles);
+  } catch (error) {
+    logger.error(`Failed to fetch battle history: ${error.message}`);
+    res.status(500).json({ message: 'Failed to fetch battle history' });
+  }
 });
 
 server.listen(PORT, () => {
