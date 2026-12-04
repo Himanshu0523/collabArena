@@ -58,7 +58,7 @@ export default function LeaderboardPage() {
     );
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-6">
+    <div className="cc-page-shell min-h-screen bg-transparent text-white p-4 sm:p-6">
       <div className="max-w-7xl mx-auto">
 
         {/* Header */}
@@ -83,7 +83,7 @@ export default function LeaderboardPage() {
             onChange={(e) =>
               setSearch(e.target.value)
             }
-            className="w-full md:w-96 bg-gray-900 border border-gray-800 rounded-xl px-4 py-3 outline-none focus:border-blue-500"
+            className="w-full md:w-96 bg-[#111d1c]/85 border border-white/[0.09] rounded-xl px-4 py-3 outline-none focus:border-emerald-400"
           />
         </div>
 
@@ -102,14 +102,14 @@ export default function LeaderboardPage() {
               {leaderboardData[1].username}
             </h3>
 
-            <p className="text-blue-400 mt-2">
+            <p className="text-emerald-300 mt-2">
               {leaderboardData[1].rating} Rating
             </p>
           </div>
 
           {/* 1st */}
 
-          <div className="bg-gradient-to-r from-yellow-600/20 to-yellow-400/20 border border-yellow-500 rounded-2xl p-8 text-center">
+          <div className="bg-gradient-to-br from-emerald-400/15 to-teal-500/5 border border-emerald-300/25 rounded-2xl p-8 text-center">
             <div className="text-6xl mb-4">
               👑
             </div>
@@ -118,7 +118,7 @@ export default function LeaderboardPage() {
               {leaderboardData[0].username}
             </h3>
 
-            <p className="text-yellow-400 mt-2">
+            <p className="text-emerald-200 mt-2">
               {leaderboardData[0].rating} Rating
             </p>
           </div>
@@ -144,7 +144,7 @@ export default function LeaderboardPage() {
 
         <div className="bg-gray-900 border border-gray-800 rounded-2xl overflow-hidden">
           <table className="w-full">
-            <thead className="bg-gray-800">
+            <thead className="bg-[#142320]">
               <tr>
                 <th className="text-left p-4">
                   Rank
@@ -184,7 +184,7 @@ export default function LeaderboardPage() {
                 return (
                   <tr
                     key={user.rank}
-                    className="border-t border-gray-800 hover:bg-gray-800/50"
+                    className="border-t border-white/[0.07] hover:bg-emerald-300/[0.04]"
                   >
                     <td className="p-4 font-bold">
                       #{user.rank}
@@ -206,7 +206,7 @@ export default function LeaderboardPage() {
                       {user.battles}
                     </td>
 
-                    <td className="p-4 text-green-400">
+                    <td className="p-4 text-emerald-300">
                       {winRate}%
                     </td>
                   </tr>

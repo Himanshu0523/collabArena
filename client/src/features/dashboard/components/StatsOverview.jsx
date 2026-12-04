@@ -1,29 +1,30 @@
-// features/dashboard/components/StatsOverview.jsx
-import Card from '@/shared/components/Card/Card';
 import { useSelector } from 'react-redux';
+import { Activity, Swords, Target, Trophy } from 'lucide-react';
 
 export default function StatsOverview() {
   const { user } = useSelector((state) => state.auth);
+  const totalBattles = Number(user?.totalBattles) || 0;
+  const wins = Number(user?.wins) || 0;
+  const winRate = totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0;
 
   const stats = [
-    { label: 'ELO Rating', value: user?.elo || 1200, color: 'text-blue-400', icon: '⭐' },
-    { label: 'Battles', value: user?.totalBattles || 0, color: 'text-green-400', icon: '⚔️' },
-    { label: 'Wins', value: user?.wins || 0, color: 'text-purple-400', icon: '🏆' },
-    { label: 'Win Rate', value: `${user?.totalBattles ? Math.round((user.wins / user.totalBattles) * 100) : 0}%`, color: 'text-yellow-400', icon: '📈' }
+    { label: 'ELO rating', value: (Number(user?.elo) || 1200).toLocaleString(), detail: 'Current rating', icon: Trophy },
+    { label: 'Battles played', value: totalBattles.toLocaleString(), detail: 'Completed matches', icon: Swords },
+    { label: 'Victories', value: wins.toLocaleString(), detail: 'Matches won', icon: Activity },
+    { label: 'Win rate', value: `${winRate}%`, detail: 'Wins / battles', icon: Target },
   ];
 
   return (
-    <div className="grid grid-cols-4 gap-4">
-      {stats.map((stat) => (
-        <Card key={stat.label}>
-          <div className="flex items-center gap-3">
-            <span className="text-2xl">{stat.icon}</span>
-            <div>
-              <p className="text-gray-400 text-sm">{stat.label}</p>
-              <p className={`text-2xl font-bold ${stat.color}`}>{stat.value}</p>
-            </div>
+    <div className="grid grid-cols-2 gap-3 lg:grid-cols-4">
+      {stats.map(({ label, value, detail, icon: Icon }) => (
+        <article key={label} className="min-w-0 rounded-xl border border-white/[0.08] bg-[#0a1515]/75 p-4 transition hover:border-emerald-300/20 hover:bg-[#0c1b18] sm:p-5">
+          <div className="mb-4 flex items-center justify-between gap-2">
+            <span className="truncate text-xs font-medium text-slate-400">{label}</span>
+            <Icon size={17} className="shrink-0 text-emerald-300/80" />
           </div>
-        </Card>
+          <p className="font-mono text-2xl font-semibold tabular-nums tracking-tight text-white sm:text-3xl">{value}</p>
+          <p className="mt-1.5 text-[10px] text-slate-500">{detail}</p>
+        </article>
       ))}
     </div>
   );

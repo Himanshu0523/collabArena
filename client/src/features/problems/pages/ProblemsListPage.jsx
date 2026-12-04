@@ -26,7 +26,7 @@ export default function ProblemsListPage() {
       )
     },
     { key: 'title', label: 'Title', render: (_, row) => (
-      <Link to={`/problems/${row.id}`} className="text-blue-400 hover:text-blue-300">
+      <Link to={`/problems/${row.id}`} className="text-emerald-300 hover:text-emerald-200">
         {row.title}
       </Link>
     )},
@@ -39,7 +39,7 @@ export default function ProblemsListPage() {
   ];
 
   return (
-    <div className="min-h-screen bg-gray-950 text-white p-6">
+    <div className="cc-page-shell min-h-screen bg-transparent text-white p-4 sm:p-6">
       <div className="max-w-5xl mx-auto">
         <h1 className="text-3xl font-bold mb-6">Problems</h1>
         
@@ -53,7 +53,7 @@ export default function ProblemsListPage() {
           <select
             value={difficulty}
             onChange={(e) => setDifficulty(e.target.value)}
-            className="bg-gray-800 text-white px-4 py-2 rounded-lg border border-gray-700"
+            className="bg-[#0c1715] text-white px-4 py-2 rounded-lg border border-white/10"
           >
             <option value="all">All Difficulty</option>
             <option value="easy">Easy</option>
