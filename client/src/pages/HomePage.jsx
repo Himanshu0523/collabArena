@@ -263,16 +263,16 @@ function Leaderboard() {
 
               <div className="flex-1 min-w-0">
                 <p className="text-sm font-medium text-white truncate">{player.name} {player.country}</p>
-                <p className="text-xs text-gray-400">{player.lang} · {player.wins} wins</p>
+                <p className="text-xs text-gray-400">{player.lang} · <span className="tabular-nums">{player.wins}</span> wins</p>
               </div>
 
               <div className="flex items-center gap-2 shrink-0">
                 {player.streak >= 7 && (
-                  <span className="text-xs bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-full border border-orange-500/20 flex items-center gap-0.5">
+                  <span className="text-xs tabular-nums bg-orange-500/15 text-orange-400 px-1.5 py-0.5 rounded-full border border-orange-500/20 flex items-center gap-0.5">
                     <Flame size={10} /> {player.streak}
                   </span>
                 )}
-                <span className="text-sm font-semibold text-indigo-400">{player.elo.toLocaleString()}</span>
+                <span className="min-w-[4.5rem] text-right font-mono text-sm font-semibold tabular-nums text-indigo-400">{player.elo.toLocaleString()}</span>
               </div>
             </motion.div>
           ))}
@@ -297,7 +297,7 @@ function ActivityFeed() {
             </div>
             <div className="flex-1 min-w-0">
               <p className="text-sm text-gray-300 leading-snug">{item.text}</p>
-              <p className="text-xs text-gray-500 mt-0.5">{item.time}</p>
+              <p className="text-xs tabular-nums text-gray-500 mt-0.5">{item.time}</p>
             </div>
           </div>
         ))}
@@ -492,7 +492,8 @@ const HomePage = () => {
       <FloatingBackground />
 
       {/* ── Premium synthwave hero ─────────────────────────────────────────── */}
-      <section ref={heroRef} className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">\n        <PuppetFollower containerRef={heroRef} />
+      <section ref={heroRef} className="cc-hero relative isolate overflow-hidden px-4 pb-20 pt-28 sm:pt-32 lg:pb-24">
+        <PuppetFollower containerRef={heroRef} />
         <div className="cc-hero-grid" aria-hidden="true" />
         <div className="cc-hero-glow" aria-hidden="true" />
         <div className="cc-hero-architecture cc-hero-architecture-left" aria-hidden="true">
@@ -526,7 +527,7 @@ const HomePage = () => {
               initial={{ opacity: 0, y: 22 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.65, delay: 0.08 }}
-              className="cc-hero-title mx-auto mb-6 max-w-5xl text-5xl font-extrabold tracking-[-0.055em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
+              className="cc-hero-title mx-auto mb-6 max-w-5xl text-5xl font-extrabold tracking-[-0.03em] text-white sm:text-6xl md:text-7xl lg:text-[5.5rem]"
             >
               Think faster.
               <br className="hidden sm:block" />
