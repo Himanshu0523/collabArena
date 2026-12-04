@@ -13,10 +13,7 @@ export default function CommandPalette({ open, onClose, onNavigate, onQueueRanke
   const inputRef = useRef(null);
 
   useEffect(() => {
-    if (!open) {
-      setQuery('');
-      return undefined;
-    }
+    if (!open) return undefined;
     inputRef.current?.focus();
     return undefined;
   }, [open]);
