@@ -7,14 +7,14 @@ const ServerErrorPage = () => {
   const [isRetrying, setIsRetrying] = useState(false);
   const [serviceStatus, setServiceStatus] = useState(null);
 
-  useEffect(() => {
-    checkServices();
-  }, []);
-
   const checkServices = async () => {
     const statuses = await checkAllServices();
     setServiceStatus(statuses);
   };
+
+  useEffect(() => {
+    checkServices();
+  }, []);
 
   const handleRetry = async () => {
     setIsRetrying(true);
@@ -24,7 +24,7 @@ const ServerErrorPage = () => {
       if (isHealthy) {
         window.location.reload();
       }
-    } catch (error) {
+    } catch {
       // Still down
     } finally {
       setIsRetrying(false);
