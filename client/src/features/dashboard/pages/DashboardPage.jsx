@@ -40,11 +40,12 @@ const formatRelativeTime = (value) => {
   if (!value) return 'Time unavailable';
   const date = new Date(value);
   if (Number.isNaN(date.getTime())) return 'Time unavailable';
-  const seconds = Math.max(0, Math.floor((Date.now() - date.getTime()) / 1000));
-  if (seconds < 60) return 'Just now';
-  if (seconds < 3600) return Math.floor(seconds / 60) + 'm ago';
-  if (seconds < 86400) return Math.floor(seconds / 3600) + 'h ago';
-  return Math.floor(seconds / 86400) + 'd ago';
+  return date.toLocaleString(undefined, {
+    month: 'short',
+    day: 'numeric',
+    hour: 'numeric',
+    minute: '2-digit'
+  });
 };
 
 function Metric({ label, value, detail, tone = 'text-white', icon: Icon }) {
