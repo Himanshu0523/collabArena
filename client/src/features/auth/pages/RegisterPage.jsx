@@ -224,7 +224,7 @@ export default function RegisterPage() {
                     error={errors.confirmPassword?.message}
                     {...register("confirmPassword", {
                       required: "Please confirm password",
-                      validate: (value) => value === watch("password") || "Passwords do not match",
+                      validate: (value) => value === password || "Passwords do not match",
                     })}
                   />
                   <button
