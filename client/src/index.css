@@ -267,3 +267,46 @@ body {
 @media (prefers-reduced-motion: reduce) {
   .cc-hero-primary, .cc-hero-secondary { transition: none; }
 }
+
+
+/* Interactive landing-page polish */
+.feature-spotlight::before {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  opacity: 0;
+  background: radial-gradient(320px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(139,92,246,.16), rgba(34,211,238,.055) 38%, transparent 72%);
+  transition: opacity .22s ease;
+}
+.feature-spotlight::after {
+  content: "";
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  pointer-events: none;
+  border-radius: inherit;
+  padding: 1px;
+  background: radial-gradient(220px circle at var(--spotlight-x, 50%) var(--spotlight-y, 50%), rgba(196,181,253,.5), rgba(103,232,249,.18) 42%, transparent 75%);
+  -webkit-mask: linear-gradient(#fff 0 0) content-box, linear-gradient(#fff 0 0);
+  -webkit-mask-composite: xor;
+  mask-composite: exclude;
+  opacity: 0;
+  transition: opacity .22s ease;
+}
+.feature-spotlight:hover::before, .feature-spotlight:hover::after { opacity: 1; }
+.feature-spotlight > h3, .feature-spotlight > p { position: relative; z-index: 1; }
+.step-reveal { animation: step-soft-rise .55s both; }
+.step-reveal:nth-child(2) { animation-delay: .1s; }
+.step-reveal:nth-child(3) { animation-delay: .2s; }
+.step-reveal:nth-child(4) { animation-delay: .3s; }
+.testimonial-card { will-change: transform; }
+@media (prefers-reduced-motion: reduce) {
+  .step-reveal { animation: none; }
+  .feature-spotlight::before, .feature-spotlight::after { transition: none; }
+}
+@keyframes step-soft-rise {
+  from { opacity: 0; transform: translateY(12px); }
+  to { opacity: 1; transform: translateY(0); }
+}
