@@ -1,5 +1,4 @@
-import React from 'react';
-import { Box, Typography, Chip, Paper, Divider } from '@mui/material';
+import { Box, Typography, Chip, Paper } from '@mui/material';
 import ReactMarkdown from 'react-markdown';
 
 export default function ProblemPanel({ problem }) {
