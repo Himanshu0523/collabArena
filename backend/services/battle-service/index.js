@@ -168,16 +168,31 @@ app.get('/history', authenticate, async (req, res) => {
   try {
     const page = Math.max(1, Number.parseInt(req.query.page, 10) || 1);
     const limit = 20;
-    const battles = await Battle.find({
-      'players.userId': String(req.user.id),
-      status: 'ended'
-    })
-      .sort({ endTime: -1, createdAt: -1 })
-      .skip((page - 1) * limit)
-      .limit(limit)
-      .lean();
+    const userId = String(req.user.id);
+    const filter = { 'players.userId': userId, status: 'ended' };
+    const [battles, totalBattles, wins, losses, draws] = await Promise.all([
+      Battle.find(filter)
+        .sort({ endTime: -1, createdAt: -1 })
+        .skip((page - 1) * limit)
+        .limit(limit)
+        .lean(),
+      Battle.countDocuments(filter),
+      Battle.countDocuments({ ...filter, winner: userId }),
+      Battle.countDocuments({ ...filter, winner: { $nin: [null, userId] } }),
+      Battle.countDocuments({ ...filter, winner: null })
+    ]);
 
-    res.json(battles);
+    res.json({
+      battles,
+      pagination: { page, limit, total: totalBattles, hasMore: page * limit < totalBattles },
+      stats: {
+        totalBattles,
+        wins,
+        losses,
+        draws,
+        winRate: totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0
+      }
+    });
   } catch (error) {
     logger.error(`Failed to fetch battle history: ${error.message}`);
     res.status(500).json({ message: 'Failed to fetch battle history' });
