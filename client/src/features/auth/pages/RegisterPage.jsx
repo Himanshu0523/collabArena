@@ -33,6 +33,7 @@ export default function RegisterPage() {
   } = useForm();
 
   const password = useWatch({ control, name: "password", defaultValue: "" });
+  const confirmPassword = useWatch({ control, name: "confirmPassword", defaultValue: "" });
 
   const passwordStrength = {
     hasMinLength: password.length >= 8,
@@ -234,7 +235,7 @@ export default function RegisterPage() {
                   >
                     {showConfirmPassword ? <EyeOff size={18} /> : <Eye size={18} />}
                   </button>
-                  {watch("confirmPassword") && watch("confirmPassword") === watch("password") && (
+                  {confirmPassword && confirmPassword === password && (
                     <Check size={18} className="absolute right-10 top-1/2 -translate-y-1/2 text-green-400 z-10" />
                   )}
                 </div>
