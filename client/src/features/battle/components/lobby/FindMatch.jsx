@@ -10,10 +10,7 @@ export default function FindMatch({ matchmaking, mode = 'quick' }) {
   const [elapsed, setElapsed] = useState(0);
 
   useEffect(() => {
-    if (!searching) {
-      setElapsed(0);
-      return undefined;
-    }
+    if (!searching) return undefined;
 
     const startedAt = Date.now();
     const intervalId = window.setInterval(() => {
