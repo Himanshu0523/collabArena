@@ -743,7 +743,7 @@ const HomePage = () => {
                 className="relative text-center z-10"
               >
                 <div
-                  className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"}
+                  className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"
                 >
                   <span className="font-mono text-lg font-semibold tracking-widest text-violet-200">{item.step}</span>
                 </div>
