@@ -14,6 +14,7 @@ const RegisterPage = lazy(() => import('@/features/auth/pages/RegisterPage'));
 const ForgotPasswordPage = lazy(() => import('@/features/auth/pages/ForgotPasswordPage'));
 const LogoutPage = lazy(() => import('@/features/auth/pages/LogoutPage'));
 const DashboardPage = lazy(() => import('@/features/dashboard/pages/DashboardPage'));
+const UserProfilePage = lazy(() => import('@/features/profile/pages/UserProfilePage'));
 const ArenaLobbyPage = lazy(() => import('@/features/battle/pages/ArenaLobbyPage'));
 const WaitingRoomPage = lazy(() => import('@/features/battle/pages/WaitingRoomPage'));
 const BattleArenaPage = lazy(() => import('@/features/battle/pages/BattleArenaPage'));
@@ -52,6 +53,7 @@ export default function AppRouter() {
         <Route element={<PrivateRoute />}>
           <Route element={<DashboardLayout />}>
             <Route path="/dashboard" element={<DashboardPage />} />
+            <Route path="/profile" element={<UserProfilePage />} />
             <Route path="/arena" element={<ArenaLobbyPage />} />
             <Route path="/practice" element={<PracticeModePage />} />
             <Route path="/problems" element={<ProblemsListPage />} />
