@@ -214,10 +214,12 @@ export default function DashboardPage() {
     return { wins, losses, draws, count: outcomes.filter((result) => result !== 'unknown').length };
   }, [normalizedBattles, userId]);
 
-  const totalBattles = asNumber(stats?.totalBattles, derived.count);
-  const wins = asNumber(stats?.wins ?? stats?.battlesWon, derived.wins);
-  const losses = asNumber(stats?.losses, derived.losses);
-  const winRate = asNumber(stats?.winRate, totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0);
+  // Prefer the profile aggregate, but never let stale zero aggregates hide
+  // completed battles already returned by the authenticated history endpoint.
+  const totalBattles = Math.max(asNumber(stats?.totalBattles), derived.count);
+  const wins = Math.max(asNumber(stats?.wins ?? stats?.battlesWon), derived.wins);
+  const losses = Math.max(asNumber(stats?.losses), derived.losses);
+  const winRate = totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0;
   const elo = asNumber(stats?.rating ?? stats?.elo ?? user?.elo, 1200);
   const latestBattle = normalizedBattles[0];
   const latestResult = latestBattle ? getBattleResult(latestBattle, userId) : 'unknown';
