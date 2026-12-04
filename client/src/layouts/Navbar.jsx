@@ -27,7 +27,7 @@ export default function Navbar() {
       <nav className="cc-nav mx-auto flex max-w-7xl items-center justify-between gap-3 rounded-2xl px-4 py-2.5 sm:px-5">
         <Link to="/" className="flex shrink-0 items-center gap-2.5" aria-label="CodeCollab Arena home">
           <span className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-300/30 bg-emerald-300/10 text-emerald-200"><Code2 size={19}/></span>
-          <span className="text-sm font-bold tracking-tight text-white sm:text-base">Code<span className="text-emerald-300">Collab</span> Arena</span>
+          <span className="text-sm font-bold tracking-tight text-white sm:text-base"><span className="text-emerald-300">Code</span>Arena</span>
         </Link>
         <div className="hidden items-center gap-6 lg:flex">
           {links.map(link=><NavLink key={link.to} to={link.to} className={({isActive})=>`text-[11px] font-medium transition-colors ${isActive?'text-emerald-200':'text-slate-400 hover:text-white'}`}>{link.label}</NavLink>)}
