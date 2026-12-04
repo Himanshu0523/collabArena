@@ -110,7 +110,17 @@ io.on('connection', (socket) => {
     // Check if both submitted
     const battle = await Battle.findById(battleId);
     if (battle.players.every(p => p.submitted)) {
-      io.to(`battle:${battleId}`).emit('battle_ended', { battleId });
+      const rankedPlayers = [...battle.players].sort((a, b) => (b.score || 0) - (a.score || 0));
+      const winner = rankedPlayers.length > 1 && (rankedPlayers[0].score || 0) !== (rankedPlayers[1].score || 0)
+        ? rankedPlayers[0].userId
+        : null;
+
+      await Battle.updateOne(
+        { _id: battleId, status: { $ne: 'ended' } },
+        { $set: { status: 'ended', endTime: new Date(), winner } }
+      );
+
+      io.to(`battle:${battleId}`).emit('battle_ended', { battleId, winner });
     }
   });
 
