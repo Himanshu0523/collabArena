@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useState, useEffect, useCallback } from 'react';
 import { useSelector } from 'react-redux';
 import { Link } from 'react-router-dom';
 import { 
@@ -12,7 +12,7 @@ const Dashboard = () => {
   const [stats, setStats] = useState(null);
   const [isLoading, setIsLoading] = useState(true);
 
-  const fetchUserStats = async () => {
+  const fetchUserStats = useCallback(async () => {
     try {
       // This will return empty/null for new users
       const data = await profileApi.getUserStats();
@@ -22,11 +22,11 @@ const Dashboard = () => {
     } finally {
       setIsLoading(false);
     }
-  };
+  }, []);
 
   useEffect(() => {
     fetchUserStats();
-  }, []);
+  }, [fetchUserStats]);
 
   // New user empty state
   const isNewUser = !stats || (stats.totalBattles === 0 && stats.problemsSolved === 0);
