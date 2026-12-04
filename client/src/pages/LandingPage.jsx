@@ -5,34 +5,49 @@ import {
   Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
-import { useState, useEffect, useCallback } from 'react';
+import { useState, useEffect } from 'react';
 
 const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
   const [topPlayers, setTopPlayers] = useState([]);
   const [liveBattles, setLiveBattles] = useState(0);
 
-  const fetchLiveStats = useCallback(async () => {
-    try {
-      const [playersRes, battlesRes] = await Promise.all([
-        fetch('/api/leaderboard/top?limit=3'),
-        fetch('/api/battles/live-count')
-      ]);
-      const players = await playersRes.json();
-      const battles = await battlesRes.json();
-      
-      setTopPlayers(players.slice(0, 3));
-      setLiveBattles(battles.count || 0);
-    } catch { 
-      console.log('Live stats are currently unavailable.');
-      setTopPlayers([]);
-      setLiveBattles(0);
-    }
-  }, []);
-
   useEffect(() => {
-    fetchLiveStats();
-  }, [fetchLiveStats]);
+    let isActive = true;
+
+    const loadLiveStats = async () => {
+      try {
+        const [playersRes, battlesRes] = await Promise.all([
+          fetch('/api/leaderboard/top?limit=3'),
+          fetch('/api/battles/live-count')
+        ]);
+
+        if (!playersRes.ok || !battlesRes.ok) {
+          throw new Error('Live stats request failed');
+        }
+
+        const [players, battles] = await Promise.all([
+          playersRes.json(),
+          battlesRes.json()
+        ]);
+
+        if (isActive) {
+          setTopPlayers(Array.isArray(players) ? players.slice(0, 3) : []);
+          setLiveBattles(Number(battles.count) || 0);
+        }
+      } catch {
+        if (isActive) {
+          setTopPlayers([]);
+          setLiveBattles(0);
+        }
+      }
+    };
+
+    loadLiveStats();
+    return () => {
+      isActive = false;
+    };
+  }, []);
 
   const features = [
     {
