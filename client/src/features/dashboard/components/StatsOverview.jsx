@@ -1,14 +1,36 @@
 // features/dashboard/components/StatsOverview.jsx
+import { useEffect, useState } from 'react';
 import Card from '@/shared/components/Card/Card';
 import { useSelector } from 'react-redux';
+import { profileApi } from '@/features/profile/api/profileApi';
 
 export default function StatsOverview() {
   const { user } = useSelector((state) => state.auth);
+  const [profileStats, setProfileStats] = useState(null);
 
-  const totalBattles = Number(user?.totalBattles ?? 0);
-  const wins = Number(user?.wins ?? 0);
-  const rating = user?.elo ?? 1200;
-  const winRate = totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0;
+  useEffect(() => {
+    let active = true;
+
+    profileApi.getUserStats()
+      .then((response) => {
+        const payload = response?.stats || response?.data?.stats || response?.data || response;
+        if (active && payload && typeof payload === 'object') setProfileStats(payload);
+      })
+      .catch((error) => {
+        // Keep the dashboard usable with the authenticated profile if stats are unavailable.
+        console.error('[DASHBOARD] Unable to load profile stats:', error);
+      });
+
+    return () => {
+      active = false;
+    };
+  }, []);
+
+  const totalBattles = Number(profileStats?.totalBattles ?? user?.totalBattles ?? 0);
+  const wins = Number(profileStats?.wins ?? profileStats?.battlesWon ?? user?.wins ?? 0);
+  const rating = profileStats?.elo ?? profileStats?.rating ?? user?.elo ?? 1200;
+  const calculatedWinRate = totalBattles > 0 ? Math.round((wins / totalBattles) * 100) : 0;
+  const winRate = profileStats?.winRate ?? user?.winRate ?? calculatedWinRate;
 
   const stats = [
     { label: 'ELO Rating', value: rating, color: 'text-blue-400', icon: '⭐' },
