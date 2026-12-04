@@ -152,13 +152,6 @@ app.post('/create', authenticate, async (req, res) => {
   }
 });
 
-// Get battle by ID
-app.get('/:id', authenticate, async (req, res) => {
-  const battle = await Battle.findById(req.params.id);
-  if (!battle) return res.status(404).json({ message: 'Battle not found' });
-  res.json(battle);
-});
-
 // Get the authenticated user's completed battle history.
 // Never accept a userId from the client for a private history query.
 app.get('/history', authenticate, async (req, res) => {
@@ -180,6 +173,15 @@ app.get('/history', authenticate, async (req, res) => {
     res.status(500).json({ message: 'Failed to fetch battle history' });
   }
 });
+
+// Get battle by ID
+app.get('/:id', authenticate, async (req, res) => {
+  const battle = await Battle.findById(req.params.id);
+  if (!battle) return res.status(404).json({ message: 'Battle not found' });
+  res.json(battle);
+});
+
+
 
 server.listen(PORT, () => {
   logger.info(`Battle Service running on port ${PORT}`);
