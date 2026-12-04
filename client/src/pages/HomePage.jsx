@@ -740,7 +740,7 @@ const HomePage = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="step-reveal relative text-center z-10"
+                className="relative text-center z-10"
               >
                 <div
                   className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"}
