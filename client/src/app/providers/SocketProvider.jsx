@@ -10,7 +10,7 @@ export default function SocketProvider({ children }) {
   useEffect(() => {
     if (!token) return;
 
-    const socket = io(import.meta.env.VITE_WS_URL, {
+    const socket = io(import.meta.env.VITE_WS_URL || window.location.origin, {
       auth: { token }
     });
 
