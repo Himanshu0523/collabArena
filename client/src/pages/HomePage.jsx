@@ -16,37 +16,37 @@ const FEATURES = [
     icon: Zap,
     title: 'Real-time Battles',
     description: 'Compete head-to-head with developers worldwide. See their code progress live as you race to the solution.',
-    color: 'from-yellow-500 to-orange-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Trophy,
     title: 'Weekly Tournaments',
     description: 'Bracket-style tournaments every Sunday. Win ELO rating, badges, and bragging rights on the global leaderboard.',
-    color: 'from-purple-500 to-pink-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Shield,
     title: 'Skill-based Matching',
     description: 'Our ELO system matches you with opponents at your exact level — never a stomp, always a challenge.',
-    color: 'from-green-500 to-emerald-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: BarChart2,
     title: 'Deep Analytics',
     description: 'Track speed, accuracy, and patterns across topics. Know exactly which data structures to fix next.',
-    color: 'from-blue-500 to-cyan-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Terminal,
     title: '15+ Languages',
     description: 'Python, JavaScript, Java, C++, Go, Rust and more. Switch languages mid-battle if you dare.',
-    color: 'from-red-500 to-pink-500',
+    color: 'from-violet-300 to-cyan-300',
   },
   {
     icon: Zap,
     title: 'AI Code Coach',
     description: 'After every battle, AI reviews your solution — time complexity, style, edge cases — in plain English.',
-    color: 'from-indigo-500 to-purple-500',
+    color: 'from-violet-300 to-cyan-300',
   },
 ];
 
@@ -264,7 +264,8 @@ function TodaysChallenge() {
             <button
               key={lang}
               onClick={() => setLanguage(lang)}
-              className={`text-xs px-3 py-1.5 rounded-lg transition-all duration-150 font-medium ${
+              aria-pressed={language === lang}
+              className={`text-xs px-3 py-1.5 rounded-lg border transition-all duration-150 font-medium active:scale-95 focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-violet-400/70 ${
                 language === lang
                   ? 'bg-indigo-600 text-white'
                   : 'text-gray-400 bg-gray-700/50 hover:bg-gray-700'
@@ -290,13 +291,13 @@ function TodaysChallenge() {
       <div className="flex gap-2">
         <Link
           to="/battle"
-          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 text-white text-sm font-medium py-2.5 rounded-xl transition-colors duration-200"
+          className="flex-1 flex items-center justify-center gap-2 bg-indigo-600 hover:bg-indigo-500 active:scale-[0.97] hover:shadow-[0_0_22px_rgba(99,102,241,0.2)] text-white text-sm font-medium py-2.5 rounded-xl transition-all duration-200"
         >
           <Play size={15} /> Solve Challenge
         </Link>
         <Link
           to="/problems"
-          className="flex items-center justify-center gap-1.5 border border-gray-700 hover:border-gray-600 text-gray-300 text-sm px-4 py-2.5 rounded-xl transition-colors duration-200"
+          className="flex items-center justify-center gap-1.5 border border-gray-700 hover:border-violet-300/40 active:scale-[0.97] text-gray-300 text-sm px-4 py-2.5 rounded-xl transition-all duration-200"
         >
           Browse All
         </Link>
@@ -425,12 +426,11 @@ function Testimonials() {
               whileInView={{ opacity: 1, y: 0 }}
               viewport={{ once: true, margin: "-50px" }}
               transition={{ duration: 0.5, delay: i * 0.1 }}
-              className="bg-gray-800/60 border border-gray-700/50 rounded-2xl p-6 hover:border-gray-600/60 transition-all duration-300"
+              className="testimonial-card bg-gray-800/60 border border-gray-700/50 rounded-2xl p-6 hover:-translate-y-0.5 hover:border-violet-300/30 transition-all duration-200"
             >
-              <div className="flex gap-0.5 mb-4">
-                {Array.from({ length: t.rating }).map((_, j) => (
-                  <Star key={j} size={14} className="text-yellow-400 fill-yellow-400" />
-                ))}
+              <div className="mb-4 inline-flex items-center gap-2 rounded-full border border-violet-300/15 bg-violet-300/[0.06] px-2.5 py-1 text-[10px] font-mono uppercase tracking-wider text-violet-200/90">
+                <span className="h-1.5 w-1.5 rounded-full bg-violet-300" />
+                {['Career preparation', 'Consistent practice', 'Code quality'][i]}
               </div>
               <p className="text-gray-300 text-sm leading-relaxed mb-5">"{t.content}"</p>
               <div className="flex items-center gap-3">
@@ -538,7 +538,7 @@ const HomePage = () => {
             >
               <Link
                 to="/register"
-                className="cc-hero-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white sm:w-auto"
+                className="cc-hero-primary group inline-flex w-full items-center justify-center gap-2 rounded-xl px-7 py-3.5 font-semibold text-white transition-transform active:scale-[0.97] sm:w-auto"
               >
                 Enter the arena
                 <ArrowRight size={17} className="transition-transform group-hover:translate-x-1" />
@@ -644,21 +644,23 @@ const HomePage = () => {
           <div className="grid grid-cols-1 md:grid-cols-2 lg:grid-cols-3 gap-5">
             {FEATURES.map((feature, i) => (
               <motion.div
-                key={i}
-                initial={{ opacity: 0, y: 30 }}
+                key={feature.title}
+                initial={{ opacity: 0, y: 24 }}
                 whileInView={{ opacity: 1, y: 0 }}
-                viewport={{ once: true, margin: "-100px" }}
-                transition={{ duration: 0.5, delay: i * 0.05 }}
-                whileHover={{ y: -6, scale: 1.02, rotateX: 1.5, rotateY: -1.5 }}
-                className="group bg-gray-800/50 border border-gray-700/50 rounded-2xl p-7
-                           hover:border-indigo-500/50 hover:bg-gray-800/80 transition-all duration-300
-                           hover:shadow-xl hover:shadow-indigo-500/5 cursor-pointer perspective-[1000px]"
+                viewport={{ once: true, margin: "-80px" }}
+                transition={{ duration: 0.45, delay: i * 0.06 }}
+                whileHover={{ y: -2 }}
+                onPointerMove={(event) => {
+                  const bounds = event.currentTarget.getBoundingClientRect();
+                  event.currentTarget.style.setProperty('--spotlight-x', `${event.clientX - bounds.left}px`);
+                  event.currentTarget.style.setProperty('--spotlight-y', `${event.clientY - bounds.top}px`);
+                }}
+                className="feature-spotlight group relative overflow-hidden rounded-2xl border border-white/[0.09]
+                           bg-slate-900/65 p-7 transition-[border-color,background,box-shadow] duration-200
+                           hover:border-violet-300/35 hover:bg-slate-900/90 hover:shadow-[0_12px_40px_rgba(139,92,246,0.09)]"
               >
-                <div
-                  className={`w-12 h-12 bg-gradient-to-br ${feature.color} rounded-xl flex items-center
-                              justify-center mb-5 group-hover:scale-110 transition-transform duration-300 shadow-md`}
-                >
-                  <feature.icon className="text-white" size={22} />
+                <div className="relative z-10 mb-5 grid h-12 w-12 place-items-center rounded-xl border border-violet-300/15 bg-violet-300/[0.07] shadow-[inset_0_1px_rgba(255,255,255,0.05)]">
+                  <feature.icon className="text-violet-200" size={21} />
                 </div>
                 <h3 className="text-base font-semibold text-white mb-2">{feature.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed">{feature.description}</p>
@@ -738,13 +740,12 @@ const HomePage = () => {
                 whileInView={{ opacity: 1, scale: 1 }}
                 viewport={{ once: true }}
                 transition={{ duration: 0.5, delay: i * 0.1 }}
-                className="relative text-center z-10"
+                className="step-reveal relative text-center z-10"
               >
                 <div
-                  className={`w-16 h-16 bg-gradient-to-br ${item.color} rounded-2xl flex items-center
-                              justify-center mx-auto mb-6 shadow-lg`}
+                  className="mx-auto mb-6 grid h-14 w-14 place-items-center rounded-xl border border-violet-300/20 bg-slate-900/80 shadow-[0_0_28px_rgba(139,92,246,0.10)]"}
                 >
-                  <span className="text-2xl font-bold text-white">{item.step}</span>
+                  <span className="font-mono text-lg font-semibold tracking-widest text-violet-200">{item.step}</span>
                 </div>
                 <h3 className="text-lg font-semibold text-white mb-2">{item.title}</h3>
                 <p className="text-gray-400 text-sm leading-relaxed max-w-xs mx-auto">{item.description}</p>
@@ -781,7 +782,7 @@ const HomePage = () => {
                   to="/register"
                   className="group inline-flex items-center gap-2 px-8 py-3.5
                              bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500
-                             text-white font-semibold rounded-xl transition-all duration-200
+                             text-white font-semibold rounded-xl transition-all duration-200 active:scale-[0.97]
                              shadow-lg shadow-indigo-500/30 hover:shadow-indigo-500/50 hover:scale-[1.02]"
                 >
                   Get started free
