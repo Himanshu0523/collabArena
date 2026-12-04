@@ -1,120 +1,43 @@
 import { Link, NavLink } from "react-router-dom";
 import { useSelector } from "react-redux";
-import { Code, ArrowRight, LogOut } from "lucide-react";
-import { useState, useEffect } from "react";
+import { Code, ArrowUpRight } from "lucide-react";
 
 const navLinks = [
-  { to: "/dashboard", label: "Dashboard", icon: "📊" },
-  { to: "/arena", label: "Arena", icon: "⚔️" },
-  { to: "/problems", label: "Problems", icon: "📝" },
-  { to: "/leaderboard", label: "Leaderboard", icon: "🏆" },
+  { to: "/arena", label: "Arena" },
+  { to: "/problems", label: "Problems" },
+  { to: "/leaderboard", label: "Leaderboard" },
 ];
 
 export default function Navbar() {
   const { isAuthenticated, user } = useSelector((state) => state.auth);
-  const [scrolled, setScrolled] = useState(false);
-
-  useEffect(() => {
-    const handleScroll = () => setScrolled(window.scrollY > 10);
-    window.addEventListener("scroll", handleScroll);
-    return () => window.removeEventListener("scroll", handleScroll);
-  }, []);
 
   return (
-    <nav
-      className={`fixed top-0 left-0 right-0 z-50 transition-all duration-300 ${
-        scrolled
-          ? "bg-gray-900/90 backdrop-blur-xl border-b border-gray-800 shadow-xl shadow-black/20"
-          : "bg-transparent"
-      }`}
-    >
-      <div className="max-w-7xl mx-auto px-4 sm:px-6 lg:px-8">
-        <div className="flex items-center justify-between h-16">
-          <Link to="/" className="flex items-center gap-2.5 group">
-            <div className="bg-gradient-to-br from-indigo-500 to-purple-600 p-2 rounded-xl shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-              <Code size={20} className="text-white" />
-            </div>
-            <span className="text-lg font-bold text-white tracking-tight">
-              CodeCollab Arena
-            </span>
-          </Link>
+    <header className="fixed inset-x-0 top-0 z-50 px-3 pt-3 sm:px-5 sm:pt-4">
+      <nav aria-label="Main navigation" className="mx-auto flex h-[58px] max-w-6xl items-center justify-between gap-3 rounded-2xl border border-white/[0.14] bg-slate-900/75 px-3 shadow-[0_12px_45px_rgba(0,0,0,.22)] backdrop-blur-2xl sm:px-5">
+        <Link to="/" className="group flex min-w-0 shrink-0 items-center gap-2.5 whitespace-nowrap" aria-label="CodeCollab Arena home">
+          <span className="grid h-8 w-8 place-items-center rounded-lg border border-emerald-200/25 bg-emerald-300/10 text-emerald-200 shadow-[0_0_22px_rgba(52,211,153,.13)] transition group-hover:bg-emerald-300/15">
+            <Code size={19} strokeWidth={2.5} />
+          </span>
+          <span className="text-[15px] font-bold tracking-[-.035em] text-white sm:text-base">CodeCollab <span className="font-medium text-slate-300">Arena</span></span>
+        </Link>
 
-          {isAuthenticated && (
-            <div className="hidden md:flex items-center gap-6">
-              {navLinks.map((link) => (
-                <NavLink
-                  key={link.to}
-                  to={link.to}
-                  className={({ isActive }) =>
-                    `text-sm transition-colors duration-150 ${
-                      isActive
-                        ? "text-white font-medium"
-                        : "text-gray-400 hover:text-white"
-                    }`
-                  }
-                >
-                  <span className="flex items-center gap-1.5">
-                    <span>{link.icon}</span>
-                    {link.label}
-                  </span>
-                </NavLink>
-              ))}
-            </div>
-          )}
-
-          <div className="flex items-center gap-3">
-            {isAuthenticated ? (
-              <>
-                <button
-                  type="button"
-                  aria-label="Notifications"
-                  className="relative p-2 text-gray-400 hover:text-white transition-colors duration-150 rounded-lg hover:bg-gray-800/50"
-                >
-                  <span className="text-lg">🔔</span>
-                  <span className="absolute right-1.5 top-1.5 h-2 w-2 rounded-full bg-red-500 ring-2 ring-gray-900" />
-                </button>
-
-                <Link to="/profile" className="flex items-center gap-3 group">
-                  <div className="flex h-10 w-10 items-center justify-center rounded-full bg-gradient-to-r from-indigo-500 to-purple-600 font-semibold text-white text-sm shadow-lg shadow-indigo-500/25 group-hover:shadow-indigo-500/40 transition-shadow duration-200">
-                    {user?.username?.charAt(0)?.toUpperCase() || "U"}
-                  </div>
-                  <div className="hidden lg:block">
-                    <p className="text-sm font-medium text-white">
-                      {user?.username || "User"}
-                    </p>
-                    <p className="text-xs text-gray-400">
-                      {user?.role || "Developer"}
-                    </p>
-                  </div>
-                </Link>
-
-                <Link
-                  to="/logout"
-                  className="inline-flex items-center gap-2 rounded-xl border border-gray-700 px-3 py-2 text-sm font-medium text-gray-300 transition-colors hover:border-red-500/50 hover:bg-red-500/10 hover:text-red-300"
-                >
-                  <LogOut size={16} />
-                  <span className="hidden sm:inline">Sign out</span>
-                </Link>
-              </>
-            ) : (
-              <>
-                <Link
-                  to="/login"
-                  className="hidden sm:block text-sm text-gray-400 hover:text-white transition-colors duration-150"
-                >
-                  Sign in
-                </Link>
-                <Link
-                  to="/register"
-                  className="inline-flex items-center gap-1.5 px-4 py-2 bg-gradient-to-r from-indigo-600 to-purple-600 hover:from-indigo-500 hover:to-purple-500 text-white text-sm font-medium rounded-xl transition-all duration-200 shadow-lg shadow-indigo-500/25 hover:shadow-indigo-500/40 hover:scale-[1.02]"
-                >
-                  Get started <ArrowRight size={14} />
-                </Link>
-              </>
-            )}
-          </div>
+        <div className="hidden items-center gap-5 md:flex lg:gap-8">
+          {isAuthenticated && <NavLink to="/dashboard" className={({isActive}) => `text-sm transition-colors ${isActive ? "text-emerald-200" : "text-slate-300 hover:text-white"}`}>Dashboard</NavLink>}
+          {navLinks.map((link) => (
+            <NavLink key={link.to} to={link.to} className={({isActive}) => `relative py-5 text-sm transition-colors after:absolute after:inset-x-0 after:bottom-0 after:h-0.5 after:rounded-full after:bg-emerald-300 after:transition-transform ${isActive ? "text-white after:scale-x-100" : "text-slate-300 after:scale-x-0 hover:text-white"}`}>
+              {link.label}
+            </NavLink>
+          ))}
+          <a href="/#features" className="text-sm text-slate-300 transition-colors hover:text-white">Features</a>
         </div>
-      </div>
-    </nav>
+
+        <div className="flex shrink-0 items-center gap-2">
+          {isAuthenticated && <span className="hidden max-w-28 truncate text-xs text-slate-400 lg:block">{user?.username || "Developer"}</span>}
+          <Link to="/arena" className="inline-flex h-10 items-center gap-1.5 whitespace-nowrap rounded-xl border border-emerald-200/30 bg-gradient-to-r from-emerald-400 to-teal-300 px-3.5 text-xs font-bold text-[#062019] shadow-[0_7px_24px_rgba(16,185,129,.2)] transition hover:-translate-y-0.5 hover:brightness-105 sm:px-4 sm:text-sm">
+            Enter Arena <ArrowUpRight size={15}/>
+          </Link>
+        </div>
+      </nav>
+    </header>
   );
 }
