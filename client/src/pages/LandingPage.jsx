@@ -1,8 +1,8 @@
 import { Link } from 'react-router-dom';
 import { useSelector } from 'react-redux';
 import { 
-  Code, Swords, Trophy, Users, Zap, Globe, Shield, 
-  Terminal, Star, ArrowRight, Play, TrendingUp, Clock,
+  Code, Swords, Trophy, Users, Shield, 
+  Terminal, Star, ArrowRight, Play, TrendingUp,
   ChevronRight, Sparkles, Target, Crown, Medal
 } from 'lucide-react';
 import { useState, useEffect } from 'react';
@@ -11,10 +11,6 @@ const LandingPage = () => {
   const { isAuthenticated } = useSelector(state => state.auth);
   const [topPlayers, setTopPlayers] = useState([]);
   const [liveBattles, setLiveBattles] = useState(0);
-
-  useEffect(() => {
-    fetchLiveStats();
-  }, []);
 
   const fetchLiveStats = async () => {
     try {
@@ -27,16 +23,16 @@ const LandingPage = () => {
       
       setTopPlayers(players.slice(0, 3));
       setLiveBattles(battles.count || 0);
-    } catch (error) {
-      console.log('Using fallback stats');
-      setTopPlayers([
-        { username: 'CodeMaster', rating: 2450, wins: 342 },
-        { username: 'AlgoQueen', rating: 2380, wins: 298 },
-        { username: 'DebugKing', rating: 2310, wins: 276 }
-      ]);
-      setLiveBattles(47);
+    } catch { 
+      console.log('Live stats are currently unavailable.');
+      setTopPlayers([]);
+      setLiveBattles(0);
     }
   };
+
+  useEffect(() => {
+    fetchLiveStats();
+  }, []);
 
   const features = [
     {
