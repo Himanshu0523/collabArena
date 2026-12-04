@@ -9,7 +9,7 @@ import ActivityFeed from "../components/ActivityFeed";
 
 export default function DashboardPage()  {
     const { user } = useSelector((state) => state.auth);
-    const displayName = user?.displayName || user?.name || user?.username || user?.email?.split('@')[0] || 'Developer';
+    const displayName = user?.displayName || user?.name || user?.email?.split('@')[0] || user?.username || 'Developer';
 
     return (
         <div className="min-h-screen bg-transparent text-white px-4 py-8 sm:px-6 lg:py-10">
