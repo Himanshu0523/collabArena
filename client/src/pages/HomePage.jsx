@@ -540,7 +540,7 @@ const HomePage = () => {
               initial={{ opacity: 0, y: 18 }}
               animate={{ opacity: 1, y: 0 }}
               transition={{ duration: 0.6, delay: 0.18 }}
-              className="mx-auto mb-9 max-w-2xl text-base leading-8 text-slate-300/70 sm:text-lg"
+              className="cc-hero-subtitle mx-auto mb-9 text-slate-300/70"
             >
               A real-time arena for developers who want to sharpen their problem-solving,
               challenge their limits, and prove their skills one battle at a time.
