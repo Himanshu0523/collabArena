@@ -486,7 +486,7 @@ const HomePage = () => {
   const scrollToTop = () => window.scrollTo({ top: 0, behavior: 'smooth' });
 
   return (
-    <div className="min-h-screen bg-gray-900 text-slate-100 overflow-x-hidden relative">
+    <div className="cc-home-page min-h-screen bg-gray-900 text-slate-100 overflow-x-hidden relative">
       
       {/* ── BACKGROUND ANIMATIONS ── */}
       <FloatingBackground />
