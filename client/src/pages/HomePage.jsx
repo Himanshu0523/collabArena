@@ -1,7 +1,7 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  ArrowUpRight, BrainCircuit, ChartNoAxesCombined, ChevronRight, Code2,
+  ArrowUpRight, BrainCircuit, ChartNoAxesCombined, Code2,
   Gauge, Sparkles, Swords, Trophy, Users
 } from 'lucide-react';
 
