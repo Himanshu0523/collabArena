@@ -1,9 +1,8 @@
 import { useState } from 'react';
 import { Link } from 'react-router-dom';
 import {
-  Activity, ArrowUpRight, BrainCircuit, ChartNoAxesCombined, CheckCircle2,
-  ChevronRight, Code2, Flame, Gauge, GitBranch, Radio, ShieldCheck,
-  Sparkles, Swords, Terminal, Trophy, Users, Zap
+  ArrowUpRight, BrainCircuit, ChartNoAxesCombined, ChevronRight, Code2,
+  Gauge, Sparkles, Swords, Trophy, Users
 } from 'lucide-react';
 
 const features = [
@@ -120,13 +119,13 @@ export default function HomePage() {
       <HeroPreview/>
     </div></section>
 
-    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Feature 1" tag="FEATURE 01" title="Everything to level up" copy="Redesigned with an irregular, interlocking mosaic grid. Instead of standard grids, hover-border-emerald-500/40."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div></div></section>
+    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Feature 1" tag="FEATURE 01" title="Everything to level up" copy="Six focused tools for live competition, deliberate practice, and developer growth."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div></div></section>
 
     <section className="cc-ref-section cc-ref-live-section"><div className="cc-ref-container"><SectionTitle eyebrow="Feature 2" tag="● LIVE" title="What's happening right now"/><div className="cc-ref-live-grid"><LiveMatchCard/><ChallengeCard/><PulseCard/></div></div></section>
 
     <section className="cc-ref-section cc-ref-steps-section"><div className="cc-ref-container"><SectionTitle eyebrow="Section 3" title={<>Up and running<br/>in 60 seconds</>} copy="Steps to enter the arena, connect, and start competing."/><OnboardingDiagram/></div></section>
 
-    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Section 4" title="Your developer journey"/><DeveloperShowcase/></div></section>
+    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Section 4" title="Loved by Developers"/><DeveloperShowcase/></div></section>
 
     <section className="cc-ref-cta-wrap"><div className="cc-ref-container"><div className="cc-ref-cta"><div><span>THE CTA & GAMER LOBBY INVITATION?</span><h2>Ready to enter the arena?</h2></div><div className="cc-ref-cta-action"><div><b>BUILD</b><small>your next streak</small></div><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
   </main>;
