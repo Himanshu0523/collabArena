@@ -1047,3 +1047,71 @@ body {
 @media(prefers-reduced-motion:reduce) {
   .cc-tech-glow,.cc-tech-beam,.cc-tech-star {animation:none!important}
 }
+
+
+/* Visibility fix: keep the wallpaper above the legacy overlay and inside the clipped scene. */
+.cc-reference-home {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #030406;
+}
+.cc-reference-home::before {
+  z-index: 0;
+}
+.cc-tech-scene {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: min(100vw, 600px);
+  height: 100%;
+  min-height: 100vh;
+  transform: translateX(-50%);
+  overflow: hidden;
+  contain: none;
+  pointer-events: none;
+}
+.cc-tech-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(ellipse 78% 66% at 50% 48%, #040508 0%, #040508 36%, rgba(5,7,12,.94) 66%, #0a0d14 100%),
+    linear-gradient(145deg,#040508 0%,#070a10 56%,#0a0d14 100%);
+}
+.cc-tech-glow-top {
+  top: -72px;
+  left: 50%;
+  width: 390px;
+  height: 330px;
+  transform: translateX(-50%);
+  opacity: .95;
+}
+.cc-tech-glow-bottom {
+  bottom: -76px;
+  left: 50%;
+  width: 460px;
+  height: 360px;
+  opacity: .92;
+}
+.cc-tech-glow-right {
+  top: 44%;
+  right: -105px;
+  width: 350px;
+  height: 420px;
+  opacity: .82;
+}
+.cc-tech-glow-top,
+.cc-tech-glow-bottom,
+.cc-tech-glow-right {
+  mix-blend-mode: screen;
+}
+.cc-tech-beams { z-index: 2; }
+.cc-tech-grid { z-index: 3; }
+.cc-tech-traces { z-index: 4; }
+.cc-tech-star { z-index: 5; }
+.cc-reference-home > :not(.cc-tech-scene) {
+  position: relative;
+  z-index: 6;
+}
