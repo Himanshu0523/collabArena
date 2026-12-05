@@ -1186,3 +1186,170 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Neon SVG feature cards — scoped to the six-card feature grid. */
+.cc-ref-feature.cc-neon-feature {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  min-height: 218px;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  clip-path: none;
+  box-shadow: none;
+  filter: drop-shadow(0 15px 24px rgba(0,0,0,.72)) drop-shadow(0 0 11px rgba(0,255,204,.18));
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275), filter .4s ease;
+}
+.cc-ref-feature.cc-neon-feature:hover {
+  transform: translateY(-6px) scale(1.015);
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.86)) drop-shadow(0 0 22px rgba(0,255,204,.48));
+}
+.cc-ref-feature.cc-neon-feature.is-violet {
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 15px 24px rgba(0,0,0,.72)) drop-shadow(0 0 15px rgba(122,92,255,.32));
+}
+.cc-ref-feature.cc-neon-feature.is-violet:hover {
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.86)) drop-shadow(0 0 27px rgba(122,92,255,.62));
+}
+.cc-neon-card-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cc-neon-card-bg {
+  stroke: rgba(0,255,204,.15);
+  stroke-width: 1.2;
+  transition: fill .35s ease, stroke .35s ease;
+}
+.cc-neon-card-border {
+  fill: none;
+  stroke: #00ffcc;
+  stroke-width: 1.35;
+  opacity: .8;
+  transition: stroke .35s ease, opacity .35s ease;
+}
+.cc-neon-card-accent {
+  fill: none;
+  stroke: #00ffcc;
+  stroke-width: 1.5;
+  opacity: .78;
+}
+.cc-neon-card-runner {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 54 1000;
+  stroke-dashoffset: 1080;
+  opacity: 0;
+}
+.cc-neon-feature:hover .cc-neon-card-runner {
+  opacity: 1;
+  animation: cc-neon-run-light 2s linear infinite;
+}
+.cc-neon-feature.is-violet .cc-neon-card-bg {
+  fill: url(#cc-feature-violet-2) !important;
+  stroke: rgba(122,92,255,.4);
+}
+.cc-neon-feature.is-violet .cc-neon-card-border,
+.cc-neon-feature.is-violet .cc-neon-card-accent {
+  stroke: #7a5cff;
+}
+.cc-neon-card-star {
+  fill: #fff;
+  opacity: .92;
+  filter: drop-shadow(0 0 6px #fff);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-neon-star-pulse 2s ease-in-out infinite alternate;
+}
+.cc-ref-feature-content {
+  position: relative;
+  z-index: 1;
+  min-height: 218px;
+  padding: 17px 20px 19px;
+}
+.cc-neon-feature .cc-ref-feature-index {
+  color: rgba(164,255,232,.65);
+  letter-spacing: .12em;
+}
+.cc-neon-feature.is-violet .cc-ref-feature-index { color: rgba(199,181,255,.78); }
+.cc-neon-feature .cc-ref-feature h3 { color: #effffc; }
+.cc-neon-feature .cc-ref-feature-icon {
+  border-color: rgba(0,255,204,.3);
+  background: rgba(0,255,204,.08);
+  color: #78ffe0;
+}
+.cc-neon-feature.is-violet .cc-ref-feature-icon {
+  border-color: rgba(174,148,255,.4);
+  background: rgba(122,92,255,.16);
+  color: #cbbaff;
+}
+.cc-neon-feature .cc-art-match,
+.cc-neon-feature .cc-art-bracket,
+.cc-neon-feature .cc-art-coach,
+.cc-neon-feature .cc-art-insights,
+.cc-neon-feature .cc-art-languages,
+.cc-neon-feature .cc-art-guild {
+  height: 48px;
+  margin: 9px 0 5px;
+}
+.cc-neon-feature .cc-ref-feature-content h3 {
+  margin: 7px 0 4px;
+  color: #f2fffc;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cc-neon-feature .cc-ref-feature-content p {
+  max-width: 360px;
+  color: #9aadaa;
+  font-size: 10px;
+  line-height: 1.55;
+}
+@keyframes cc-neon-run-light {
+  from { stroke-dashoffset: 1080; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes cc-neon-star-pulse {
+  from { opacity: .52; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+@media (max-width: 900px) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-ref-feature-content { min-height: 205px; }
+  .cc-ref-feature-content { padding: 15px 17px; }
+}
+@media (max-width: 640px) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-ref-feature-content { min-height: 188px; }
+  .cc-ref-feature-content { padding: 12px 13px 15px; }
+  .cc-neon-feature .cc-art-match,
+  .cc-neon-feature .cc-art-bracket,
+  .cc-neon-feature .cc-art-coach,
+  .cc-neon-feature .cc-art-insights,
+  .cc-neon-feature .cc-art-languages,
+  .cc-neon-feature .cc-art-guild { height: 36px; }
+  .cc-neon-feature .cc-ref-feature-content h3 { font-size: 12px; }
+  .cc-neon-feature .cc-ref-feature-content p { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-neon-card-bg,
+  .cc-neon-card-border { transition: none; }
+  .cc-neon-feature:hover .cc-neon-card-runner,
+  .cc-neon-card-star { animation: none; }
+  .cc-ref-feature.cc-neon-feature:hover { transform: none; }
+}
