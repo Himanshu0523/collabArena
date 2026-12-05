@@ -60,12 +60,40 @@ function CardArt({ kind }) {
 
 function FeatureCard({ item, index }) {
   const Icon = item.icon;
-  return <article className={'cc-ref-feature ' + (item.kind === 'coach' ? 'is-violet' : '')}>
-    <div className="cc-ref-feature-top"><span className="cc-ref-feature-icon"><Icon size={18}/></span><span className="cc-ref-feature-index">0{index + 1}</span></div>
-    <CardArt kind={item.kind}/>
-    <h3>{item.title}</h3><p>{item.copy}</p>
-    <span className="cc-ref-card-corner" aria-hidden="true"/>
-  </article>;
+  const gradientId = `cc-feature-gradient-${index}`;
+  const violetId = `cc-feature-violet-${index}`;
+  const path = 'M 22 1 L 299 1 L 299 146 L 278 167 L 1 167 L 1 22 Z';
+  return (
+    <article className={'cc-ref-feature cc-neon-feature ' + (item.kind === 'coach' ? 'is-violet' : '')}>
+      <svg className="cc-neon-card-svg" viewBox="0 0 300 168" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+        <defs>
+          <linearGradient id={gradientId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#141a22" stopOpacity=".98" />
+            <stop offset="100%" stopColor="#080b10" stopOpacity=".98" />
+          </linearGradient>
+          <linearGradient id={violetId} x1="0%" y1="0%" x2="100%" y2="100%">
+            <stop offset="0%" stopColor="#231a4a" stopOpacity=".98" />
+            <stop offset="100%" stopColor="#130f2b" stopOpacity=".98" />
+          </linearGradient>
+        </defs>
+        <path d={path} className="cc-neon-card-bg" style={{ fill: `url(#${gradientId})` }} />
+        <path d={path} className="cc-neon-card-border" />
+        <path d="M 16 27 L 16 16 L 27 16" className="cc-neon-card-accent" />
+        <path d="M 273 152 L 284 152 L 284 141" className="cc-neon-card-accent" />
+        <path d={path} className="cc-neon-card-runner" />
+        {index === 5 && <path d="M 270 119 L 275 130 L 286 135 L 275 140 L 270 151 L 265 140 L 254 135 L 265 130 Z" className="cc-neon-card-star" />}
+      </svg>
+      <div className="cc-ref-feature-content">
+        <div className="cc-ref-feature-top">
+          <span className="cc-ref-feature-icon"><Icon size={18}/></span>
+          <span className="cc-ref-feature-index">0{index + 1} / 06</span>
+        </div>
+        <CardArt kind={item.kind}/>
+        <h3>{item.title}</h3>
+        <p>{item.copy}</p>
+      </div>
+    </article>
+  );
 }
 
 function LiveMatchCard() {
