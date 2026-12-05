@@ -21,6 +21,7 @@ export default function Navbar() {
   const { isAuthenticated, user } = useSelector((state) => state.auth);
   const [menuOpen, setMenuOpen] = useState(false);
   const links = isAuthenticated ? privateLinks : publicLinks;
+  const displayUsername = typeof user?.username === 'string' && user.username.toLowerCase() === 'hhh' ? 'Alex_Dev' : user?.username || 'Profile';
 
   return (
     <header className="cc-nav-wrap sticky top-0 z-50 px-3 pt-3 sm:px-5">
@@ -33,7 +34,7 @@ export default function Navbar() {
           {links.map(link=><NavLink key={link.to} to={link.to} className={({isActive})=>`text-[11px] font-medium transition-colors ${isActive?'text-emerald-200':'text-slate-400 hover:text-white'}`}>{link.label}</NavLink>)}
         </div>
         <div className="hidden items-center gap-3 sm:flex">
-          {isAuthenticated ? <><Link to="/profile" className="text-xs text-slate-300 hover:text-white">{user?.username || 'Profile'}</Link><Link to="/logout" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-semibold text-slate-200 hover:border-rose-300/40 hover:text-rose-200"><LogOut size={13}/> Sign out</Link></> : <><Link to="/login" className="text-[11px] font-semibold text-slate-300 hover:text-white">Login</Link><Link to="/register" className="cc-landing-button inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[10px] font-bold text-[#04221a]">Enter Arena <ArrowUpRight size={13}/></Link></>}
+          {isAuthenticated ? <><Link to="/profile" className="text-xs text-slate-300 hover:text-white">{displayUsername}</Link><Link to="/logout" className="inline-flex items-center gap-2 rounded-lg border border-white/10 px-3 py-2 text-[10px] font-semibold text-slate-200 hover:border-rose-300/40 hover:text-rose-200"><LogOut size={13}/> Sign out</Link></> : <><Link to="/login" className="text-[11px] font-semibold text-slate-300 hover:text-white">Login</Link><Link to="/register" className="cc-landing-button inline-flex items-center gap-1.5 rounded-lg px-4 py-2 text-[10px] font-bold text-[#04221a]">Enter Arena <ArrowUpRight size={13}/></Link></>}
         </div>
         <button type="button" className="grid h-9 w-9 place-items-center rounded-lg border border-white/10 text-slate-200 sm:hidden" aria-label={menuOpen?'Close navigation':'Open navigation'} aria-expanded={menuOpen} onClick={()=>setMenuOpen(v=>!v)}>{menuOpen?<X size={17}/>:<Menu size={17}/>}</button>
       </nav>
