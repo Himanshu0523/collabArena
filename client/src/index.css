@@ -876,3 +876,89 @@ body {
     transition: none !important;
   }
 }
+
+
+/* CodeCollab Arena — animated radial glow layer */
+.cc-tech-glow {
+  position: absolute;
+  z-index: 2;
+  display: block;
+  border-radius: 50%;
+  pointer-events: none;
+  will-change: opacity, transform;
+}
+
+.cc-tech-glow-top {
+  top: -170px;
+  left: 50%;
+  width: 360px;
+  height: 300px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 136, 0.62) 0%,
+    rgba(0, 255, 136, 0.32) 34%,
+    rgba(0, 255, 136, 0.10) 58%,
+    transparent 76%
+  );
+  filter: blur(60px);
+  opacity: 0.78;
+  animation: cc-tech-top-breathe 8s ease-in-out infinite;
+}
+
+.cc-tech-glow-bottom {
+  bottom: -190px;
+  left: 50%;
+  width: 440px;
+  height: 330px;
+  transform: translateX(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(0, 255, 120, 0.58) 0%,
+    rgba(0, 255, 120, 0.30) 36%,
+    rgba(0, 255, 120, 0.09) 61%,
+    transparent 78%
+  );
+  filter: blur(65px);
+  opacity: 0.72;
+  animation: cc-tech-bottom-breathe 8s ease-in-out infinite;
+}
+
+.cc-tech-glow-right {
+  top: 45%;
+  right: -190px;
+  width: 350px;
+  height: 420px;
+  transform: translateY(-50%);
+  background: radial-gradient(
+    ellipse at center,
+    rgba(75, 75, 255, 0.50) 0%,
+    rgba(75, 75, 255, 0.26) 38%,
+    rgba(75, 75, 255, 0.08) 62%,
+    transparent 78%
+  );
+  filter: blur(70px);
+  opacity: 0.62;
+  animation: cc-tech-right-breathe 8s ease-in-out infinite;
+}
+
+@keyframes cc-tech-top-breathe {
+  0%, 100% { opacity: 0.62; }
+  50% { opacity: 0.94; }
+}
+
+@keyframes cc-tech-bottom-breathe {
+  0%, 100% { opacity: 0.92; }
+  50% { opacity: 0.56; }
+}
+
+@keyframes cc-tech-right-breathe {
+  0%, 100% { opacity: 0.52; }
+  50% { opacity: 0.72; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-tech-glow {
+    animation: none !important;
+  }
+}
