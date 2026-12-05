@@ -114,6 +114,10 @@ function DeveloperShowcase() {
 
 export default function HomePage() {
   return <main className="cc-reference-home">
+    <div className="cc-tech-scene" aria-hidden="true">
+      <div className="cc-tech-base" />
+      <div className="cc-tech-art" />
+    </div>
     <section className="cc-ref-hero"><div className="cc-ref-hero-grid"/><div className="cc-ref-hero-inner">
       <div className="cc-ref-hero-copy"><Eyebrow>THE COMPETITIVE CODING ARENA</Eyebrow><h1>Think faster.<br/>Code sharper.<br/><span>Compete beyond.</span></h1><p>The real-time multiplayer coding arena where developers clash, iterate with Socratic AI, and prove their skills.</p><div className="cc-ref-hero-actions"><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link><Link to="/playground" className="cc-ref-secondary">Launch Sandbox</Link></div></div>
       <HeroPreview/>
