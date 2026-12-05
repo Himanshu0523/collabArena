@@ -1124,3 +1124,65 @@ body {
 .cc-tech-base {
   background: transparent !important;
 }
+
+
+/* Neon wallpaper final layer contract: restore the requested dark gradient base. */
+.cc-reference-home {
+  position: relative;
+  isolation: isolate;
+  min-height: 100vh;
+  background: #030406 !important;
+}
+
+.cc-tech-scene {
+  position: absolute;
+  z-index: 1;
+  top: 0;
+  left: 50%;
+  width: min(100vw, 600px);
+  height: 100%;
+  min-height: 100vh;
+  transform: translateX(-50%);
+  overflow: hidden;
+  pointer-events: none;
+}
+
+.cc-tech-scene,
+.cc-tech-scene * {
+  pointer-events: none !important;
+}
+
+.cc-tech-base {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  background:
+    radial-gradient(
+      ellipse 78% 66% at 50% 48%,
+      #040508 0%,
+      #040508 36%,
+      rgba(5, 7, 12, 0.94) 66%,
+      #0a0d14 100%
+    ),
+    linear-gradient(145deg, #040508 0%, #070a10 56%, #0a0d14 100%) !important;
+}
+
+.cc-reference-home > :not(.cc-tech-scene) {
+  position: relative;
+  z-index: 6;
+}
+
+@media (max-width: 640px) {
+  .cc-tech-scene {
+    width: min(100vw, 600px);
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-tech-glow,
+  .cc-tech-beam,
+  .cc-tech-star {
+    animation: none !important;
+    transition: none !important;
+  }
+}
