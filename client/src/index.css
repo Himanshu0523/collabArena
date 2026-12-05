@@ -1186,3 +1186,397 @@ body {
     transition: none !important;
   }
 }
+
+
+/* Neon SVG feature cards — scoped to the six-card feature grid. */
+.cc-ref-feature.cc-neon-feature {
+  position: relative;
+  isolation: isolate;
+  display: block;
+  min-width: 0;
+  min-height: 218px;
+  overflow: visible;
+  padding: 0;
+  border: 0;
+  border-radius: 0;
+  background: transparent;
+  clip-path: none;
+  box-shadow: none;
+  filter: drop-shadow(0 15px 24px rgba(0,0,0,.72)) drop-shadow(0 0 11px rgba(0,255,204,.18));
+  transition: transform .4s cubic-bezier(.175,.885,.32,1.275), filter .4s ease;
+}
+.cc-ref-feature.cc-neon-feature:hover {
+  transform: translateY(-6px) scale(1.015);
+  border: 0;
+  box-shadow: none;
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.86)) drop-shadow(0 0 22px rgba(0,255,204,.48));
+}
+.cc-ref-feature.cc-neon-feature.is-violet {
+  border: 0;
+  background: transparent;
+  filter: drop-shadow(0 15px 24px rgba(0,0,0,.72)) drop-shadow(0 0 15px rgba(122,92,255,.32));
+}
+.cc-ref-feature.cc-neon-feature.is-violet:hover {
+  filter: drop-shadow(0 20px 30px rgba(0,0,0,.86)) drop-shadow(0 0 27px rgba(122,92,255,.62));
+}
+.cc-neon-card-svg {
+  position: absolute;
+  inset: 0;
+  z-index: 0;
+  display: block;
+  width: 100%;
+  height: 100%;
+  overflow: visible;
+  pointer-events: none;
+}
+.cc-neon-card-bg {
+  stroke: rgba(0,255,204,.15);
+  stroke-width: 1.2;
+  transition: fill .35s ease, stroke .35s ease;
+}
+.cc-neon-card-border {
+  fill: none;
+  stroke: #00ffcc;
+  stroke-width: 1.35;
+  opacity: .8;
+  transition: stroke .35s ease, opacity .35s ease;
+}
+.cc-neon-card-accent {
+  fill: none;
+  stroke: #00ffcc;
+  stroke-width: 1.5;
+  opacity: .78;
+}
+.cc-neon-card-runner {
+  fill: none;
+  stroke: #fff;
+  stroke-width: 2.2;
+  stroke-linecap: round;
+  stroke-dasharray: 54 1000;
+  stroke-dashoffset: 1080;
+  opacity: 0;
+}
+.cc-neon-feature:hover .cc-neon-card-runner {
+  opacity: 1;
+  animation: cc-neon-run-light 2s linear infinite;
+}
+.cc-neon-feature.is-violet .cc-neon-card-bg {
+  fill: url(#cc-feature-violet-2) !important;
+  stroke: rgba(122,92,255,.4);
+}
+.cc-neon-feature.is-violet .cc-neon-card-border,
+.cc-neon-feature.is-violet .cc-neon-card-accent {
+  stroke: #7a5cff;
+}
+.cc-neon-card-star {
+  fill: #fff;
+  opacity: .92;
+  filter: drop-shadow(0 0 6px #fff);
+  transform-box: fill-box;
+  transform-origin: center;
+  animation: cc-neon-star-pulse 2s ease-in-out infinite alternate;
+}
+.cc-ref-feature-content {
+  position: relative;
+  z-index: 1;
+  min-height: 218px;
+  padding: 17px 20px 19px;
+}
+.cc-neon-feature .cc-ref-feature-index {
+  color: rgba(164,255,232,.65);
+  letter-spacing: .12em;
+}
+.cc-neon-feature.is-violet .cc-ref-feature-index { color: rgba(199,181,255,.78); }
+.cc-neon-feature .cc-ref-feature h3 { color: #effffc; }
+.cc-neon-feature .cc-ref-feature-icon {
+  border-color: rgba(0,255,204,.3);
+  background: rgba(0,255,204,.08);
+  color: #78ffe0;
+}
+.cc-neon-feature.is-violet .cc-ref-feature-icon {
+  border-color: rgba(174,148,255,.4);
+  background: rgba(122,92,255,.16);
+  color: #cbbaff;
+}
+.cc-neon-feature .cc-art-match,
+.cc-neon-feature .cc-art-bracket,
+.cc-neon-feature .cc-art-coach,
+.cc-neon-feature .cc-art-insights,
+.cc-neon-feature .cc-art-languages,
+.cc-neon-feature .cc-art-guild {
+  height: 48px;
+  margin: 9px 0 5px;
+}
+.cc-neon-feature .cc-ref-feature-content h3 {
+  margin: 7px 0 4px;
+  color: #f2fffc;
+  font-size: 15px;
+  font-weight: 700;
+}
+.cc-neon-feature .cc-ref-feature-content p {
+  max-width: 360px;
+  color: #9aadaa;
+  font-size: 10px;
+  line-height: 1.55;
+}
+@keyframes cc-neon-run-light {
+  from { stroke-dashoffset: 1080; }
+  to { stroke-dashoffset: 0; }
+}
+@keyframes cc-neon-star-pulse {
+  from { opacity: .52; transform: scale(.88); }
+  to { opacity: 1; transform: scale(1.1); }
+}
+@media (max-width: 900px) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-ref-feature-content { min-height: 205px; }
+  .cc-ref-feature-content { padding: 15px 17px; }
+}
+@media (max-width: 640px) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-ref-feature-content { min-height: 188px; }
+  .cc-ref-feature-content { padding: 12px 13px 15px; }
+  .cc-neon-feature .cc-art-match,
+  .cc-neon-feature .cc-art-bracket,
+  .cc-neon-feature .cc-art-coach,
+  .cc-neon-feature .cc-art-insights,
+  .cc-neon-feature .cc-art-languages,
+  .cc-neon-feature .cc-art-guild { height: 36px; }
+  .cc-neon-feature .cc-ref-feature-content h3 { font-size: 12px; }
+  .cc-neon-feature .cc-ref-feature-content p { font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .cc-ref-feature.cc-neon-feature,
+  .cc-neon-card-bg,
+  .cc-neon-card-border { transition: none; }
+  .cc-neon-feature:hover .cc-neon-card-runner,
+  .cc-neon-card-star { animation: none; }
+  .cc-ref-feature.cc-neon-feature:hover { transform: none; }
+}
+
+
+/* Launch polish: quiet the hero wallpaper behind the headline. */
+.cc-ref-hero { position: relative; isolation: isolate; }
+.cc-ref-hero::after {
+  content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 78% 105% at 19% 48%, rgba(3,7,10,.82) 0%, rgba(3,7,10,.55) 42%, rgba(3,7,10,.12) 76%, transparent 100%);
+}
+.cc-ref-hero-inner { position: relative; z-index: 1; }
+.cc-tech-beams { opacity: .48; }
+.cc-tech-grid { opacity: .58; }
+.cc-tech-traces { opacity: .52; }
+
+/* The hero mockup is a duel, not a four-player leaderboard. */
+.cc-ref-duel-player { display:grid; grid-template-columns:1fr auto; gap:5px 8px; margin:12px 0 14px; align-items:center; }
+.cc-ref-duel-player>div { display:flex; align-items:baseline; gap:7px; min-width:0; }
+.cc-ref-duel-player>div b { color:#e5f7f1; font-size:9px; }
+.cc-ref-duel-player>div small { color:#7e9a96; font-size:7px; }
+.cc-ref-duel-player>span { grid-column:1/2; display:block; height:5px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.08); }
+.cc-ref-duel-player>span i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#20c997,#80f3d0); box-shadow:0 0 10px rgba(32,201,151,.35); }
+.cc-ref-duel-player:nth-of-type(3)>span i { background:linear-gradient(90deg,#8066e8,#c2a8ff); box-shadow:0 0 10px rgba(128,102,232,.3); }
+.cc-ref-duel-player>strong { grid-column:2; grid-row:2; color:#a8c9bf; font:8px ui-monospace,monospace; }
+
+/* Interactive Socratic hint preview: progressive guidance, never a pasted solution. */
+.cc-ref-coach-preview { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 20px; align-items:center; margin-top:18px; padding:15px 17px; border:1px solid rgba(154,123,255,.3); border-radius:10px; background:linear-gradient(115deg,rgba(34,25,67,.76),rgba(10,17,31,.86)); box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 28px rgba(0,0,0,.16); }
+.cc-ref-coach-preview-head { grid-column:1/-1; display:flex; justify-content:space-between; gap:10px; color:#c8b6ff; font:8px ui-monospace,monospace; letter-spacing:.1em; }
+.cc-ref-coach-preview-head span { display:inline-flex; align-items:center; gap:7px; }
+.cc-ref-coach-preview-head b { color:#8de7ca; font-size:7px; }
+.cc-ref-coach-prompt { display:grid; gap:4px; }
+.cc-ref-coach-prompt span { color:#7f8ba7; font:7px ui-monospace,monospace; letter-spacing:.1em; }
+.cc-ref-coach-prompt strong { color:#e9e3ff; font-size:11px; }
+.cc-ref-coach-hint { grid-column:1; margin:0; color:#c6c4df; font-size:10px; line-height:1.6; }
+.cc-ref-coach-preview-foot { grid-column:2; grid-row:2/span 2; display:grid; justify-items:end; gap:9px; }
+.cc-ref-coach-preview-foot>span { color:#8490a9; font:8px ui-monospace,monospace; }
+.cc-ref-coach-preview-foot button { display:inline-flex; align-items:center; gap:5px; padding:7px 9px; border:1px solid rgba(167,139,250,.35); border-radius:6px; background:rgba(139,92,246,.12); color:#e0d5ff; font-size:8px; font-weight:650; cursor:pointer; transition:background .2s,border-color .2s; }
+.cc-ref-coach-preview-foot button:hover { border-color:rgba(196,181,253,.7); background:rgba(139,92,246,.22); }
+.cc-ref-coach-preview-foot button:focus-visible { outline:2px solid #c4b5fd; outline-offset:3px; }
+@media(max-width:640px) {
+  .cc-ref-coach-preview { grid-template-columns:1fr; gap:9px; padding:12px; }
+  .cc-ref-coach-preview-head,.cc-ref-coach-hint { grid-column:1; }
+  .cc-ref-coach-preview-foot { grid-column:1; grid-row:auto; display:flex; justify-content:space-between; align-items:center; }
+}
+
+
+/* Final viewport polish: opaque sticky navigation and unclipped profile content. */
+.cc-nav-wrap {
+  z-index: 100;
+  background: rgba(4, 16, 20, .97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.cc-nav {
+  background: rgba(8, 27, 32, .98);
+}
+.cc-ref-developer-grid,
+.cc-ref-developer-showcase,
+.cc-ref-proof-grid,
+.cc-ref-dev-social {
+  min-width: 0;
+}
+.cc-ref-developer-grid {
+  align-items: stretch;
+}
+.cc-ref-dev-social {
+  overflow: hidden;
+}
+.cc-ref-social-bottom {
+  min-width: 0;
+  gap: 10px;
+}
+.cc-ref-social-bottom div {
+  min-width: 0;
+}
+.cc-ref-social-bottom small {
+  overflow-wrap: anywhere;
+}
+.cc-ref-developer-showcase {
+  display: grid;
+  gap: 14px;
+}
+.cc-ref-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cc-ref-proof-card {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid rgba(80, 218, 176, .2);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(12, 34, 39, .94), rgba(8, 22, 30, .96));
+}
+.cc-ref-proof-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6eddbb;
+  font: 8px ui-monospace, monospace;
+  letter-spacing: .1em;
+}
+.cc-ref-proof-card strong {
+  display: block;
+  color: #e9f8f1;
+  font-size: 12px;
+}
+.cc-ref-proof-card p {
+  margin: 6px 0 0;
+  color: #9aadaa;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.cc-ref-cta>div:first-child>span {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #a5f3d8;
+  font: 700 8px ui-monospace, monospace;
+  letter-spacing: .14em;
+}
+@media (max-width: 900px) {
+  .cc-ref-proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .cc-nav-wrap {
+    background: rgba(4, 16, 20, .985);
+  }
+  .cc-ref-developer-main {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+  }
+  .cc-ref-dev-avatar {
+    width: 54px;
+    height: 64px;
+  }
+}
+
+
+/* Hero-to-capabilities transition: dissolve the circuit wallpaper instead of cutting it. */
+.cc-ref-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: transparent;
+}
+.cc-ref-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 -1px;
+  height: clamp(120px, 18vw, 210px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 11, 14, 0) 0%,
+    rgba(7, 11, 14, .52) 42%,
+    rgba(7, 11, 14, .88) 76%,
+    #070b0e 100%
+  );
+}
+.cc-ref-hero::after {
+  z-index: 0;
+}
+.cc-ref-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.cc-ref-feature-section {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(64px, 8vw, 100px);
+  background: #070b0e;
+}
+.cc-ref-feature-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #070b0e 0%,
+    rgba(7, 11, 14, .84) 35%,
+    rgba(7, 11, 14, .38) 72%,
+    rgba(7, 11, 14, 0) 100%
+  );
+}
+.cc-ref-feature-section > .cc-ref-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Quiet the circuit artwork; no raster text should compete with page content. */
+.cc-tech-traces {
+  opacity: .16 !important;
+  filter: blur(1.35px);
+}
+.cc-tech-grid {
+  opacity: .28 !important;
+}
+.cc-tech-beams {
+  opacity: .3 !important;
+}
+
+/* The old wallpaper sparkle is not part of the current visual system. */
+.cc-tech-star {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .cc-ref-hero::before {
+    height: 150px;
+  }
+  .cc-ref-feature-section {
+    padding-top: 58px;
+  }
+  .cc-ref-feature-section::before {
+    height: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-tech-traces {
+    filter: none;
+  }
+}
