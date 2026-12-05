@@ -962,3 +962,88 @@ body {
     animation: none !important;
   }
 }
+
+
+/* CodeCollab Arena — complete six-layer neon wallpaper */
+.cc-reference-home {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: #030406;
+}
+.cc-tech-scene {
+  position: fixed;
+  z-index: 0;
+  inset: 0 auto 0 50%;
+  width: min(100vw, 600px);
+  height: 100vh;
+  height: 100svh;
+  overflow: hidden;
+  transform: translateX(-50%);
+  contain: paint;
+  pointer-events: none;
+}
+.cc-tech-scene *,
+.cc-tech-traces,
+.cc-tech-star { pointer-events: none !important; }
+.cc-tech-base {
+  position: absolute; inset: 0; z-index: 0;
+  background:
+    radial-gradient(ellipse 78% 66% at 50% 48%, #040508 0%, #040508 42%, rgba(5,7,12,.97) 70%, #0a0d14 100%),
+    linear-gradient(145deg,#040508 0%,#070a10 56%,#0a0d14 100%);
+}
+.cc-tech-glow { position:absolute; z-index:1; display:block; border-radius:50%; will-change:opacity; }
+.cc-tech-glow-top {
+  top:-170px; left:50%; width:360px; height:300px; transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,255,136,.62),rgba(0,255,136,.28) 38%,transparent 76%);
+  filter:blur(60px); animation:cc-tech-top-breathe 8s ease-in-out infinite;
+}
+.cc-tech-glow-bottom {
+  bottom:-190px; left:50%; width:440px; height:330px; transform:translateX(-50%);
+  background:radial-gradient(ellipse,rgba(0,255,120,.58),rgba(0,255,120,.25) 40%,transparent 78%);
+  filter:blur(65px); animation:cc-tech-bottom-breathe 8s ease-in-out infinite;
+}
+.cc-tech-glow-right {
+  top:45%; right:-190px; width:350px; height:420px; transform:translateY(-50%);
+  background:radial-gradient(ellipse,rgba(75,75,255,.5),rgba(75,75,255,.22) 42%,transparent 78%);
+  filter:blur(70px); animation:cc-tech-right-breathe 9s ease-in-out infinite;
+}
+@keyframes cc-tech-top-breathe {0%,100%{opacity:.55}50%{opacity:.92}}
+@keyframes cc-tech-bottom-breathe {0%,100%{opacity:.9}50%{opacity:.5}}
+@keyframes cc-tech-right-breathe {0%,100%{opacity:.48}50%{opacity:.72}}
+.cc-tech-beams { position:absolute; z-index:2; inset:-18%; overflow:hidden; }
+.cc-tech-beam {
+  position:absolute; display:block; width:150%; height:1px; left:-25%;
+  transform:rotate(-42deg); transform-origin:center;
+  background:linear-gradient(90deg,transparent,rgba(255,255,255,.08) 32%,rgba(115,235,255,.22) 50%,rgba(95,125,255,.12) 68%,transparent);
+  filter:blur(6px); opacity:.55; animation:cc-beam-drift 18s ease-in-out infinite alternate;
+}
+.cc-tech-beam-one {top:18%;animation-delay:-3s}
+.cc-tech-beam-two {top:38%;opacity:.38;filter:blur(9px);animation-delay:-9s}
+.cc-tech-beam-three {top:64%;opacity:.42;animation-delay:-13s}
+.cc-tech-beam-four {top:83%;opacity:.3;filter:blur(8px);animation-delay:-6s}
+@keyframes cc-beam-drift {from{translate:-2% -22px}to{translate:2% 22px}}
+.cc-tech-grid {
+  position:absolute; z-index:3; inset:0;
+  background-image:linear-gradient(rgba(255,255,255,.04) 1px,transparent 1px),linear-gradient(90deg,rgba(255,255,255,.04) 1px,transparent 1px);
+  background-size:28px 28px;
+  -webkit-mask-image:radial-gradient(ellipse 82% 74% at 50% 50%,transparent 18%,rgba(0,0,0,.1) 42%,rgba(0,0,0,.8) 100%);
+  mask-image:radial-gradient(ellipse 82% 74% at 50% 50%,transparent 18%,rgba(0,0,0,.1) 42%,rgba(0,0,0,.8) 100%);
+}
+.cc-tech-traces { position:absolute; z-index:4; inset:0; width:100%; height:100%; fill:none; }
+.cc-trace-group {stroke:rgba(119,222,235,.32);stroke-width:1;vector-effect:non-scaling-stroke}
+.cc-trace-nodes {fill:rgba(191,248,255,.42);filter:drop-shadow(0 0 4px rgba(83,221,255,.55))}
+.cc-tech-star {
+  position:absolute; z-index:5; width:19px; height:19px; right:12%; bottom:7%;
+  fill:#f5ffff; filter:drop-shadow(0 0 5px rgba(255,255,255,.9)) drop-shadow(0 0 12px rgba(104,225,255,.55));
+  transform-origin:center; animation:cc-star-twinkle 5s ease-in-out infinite;
+}
+@keyframes cc-star-twinkle {0%,100%{opacity:.62;transform:scale(.82) rotate(0)}50%{opacity:1;transform:scale(1.12) rotate(45deg)}}
+.cc-reference-home > :not(.cc-tech-scene) { position:relative; z-index:2; }
+@media(max-width:640px) {
+  .cc-tech-scene {width:min(100vw,600px)}
+  .cc-tech-beam {filter:blur(8px)}
+}
+@media(prefers-reduced-motion:reduce) {
+  .cc-tech-glow,.cc-tech-beam,.cc-tech-star {animation:none!important}
+}
