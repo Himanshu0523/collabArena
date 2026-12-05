@@ -119,7 +119,37 @@ export default function HomePage() {
       <div className="cc-tech-glow cc-tech-glow-top" />
       <div className="cc-tech-glow cc-tech-glow-bottom" />
       <div className="cc-tech-glow cc-tech-glow-right" />
-      <div className="cc-tech-art" />
+      <div className="cc-tech-beams">
+        <i className="cc-tech-beam cc-tech-beam-one" />
+        <i className="cc-tech-beam cc-tech-beam-two" />
+        <i className="cc-tech-beam cc-tech-beam-three" />
+        <i className="cc-tech-beam cc-tech-beam-four" />
+      </div>
+      <div className="cc-tech-grid" />
+      <svg className="cc-tech-traces" viewBox="0 0 600 1000" preserveAspectRatio="none">
+        <g className="cc-trace-group">
+          <path d="M600 82H520L492 110H448V158L420 186H382" />
+          <path d="M600 220H548L526 242V286H488L462 312" />
+          <path d="M0 310H42L68 284H104V244L132 216H168" />
+          <path d="M0 392H62L90 420V466H132L154 488" />
+          <path d="M0 760H64L92 732V690H136L162 664H202" />
+          <path d="M600 690H548L520 718V760H480L454 786H418" />
+          <path d="M600 862H540L512 834H468V800L440 772H408" />
+          <path d="M0 890H48L76 862V824H116L142 798" />
+          <path d="M486 0V54L462 78H430V112" />
+          <path d="M92 1000V942L118 916H156V884" />
+        </g>
+        <g className="cc-trace-nodes">
+          <circle cx="382" cy="186" r="2.2"/><circle cx="462" cy="312" r="2"/>
+          <circle cx="168" cy="216" r="2.2"/><circle cx="154" cy="488" r="2"/>
+          <circle cx="202" cy="664" r="2.2"/><circle cx="418" cy="786" r="2"/>
+          <circle cx="408" cy="772" r="2"/><circle cx="142" cy="798" r="2"/>
+          <circle cx="430" cy="112" r="2"/><circle cx="156" cy="884" r="2"/>
+        </g>
+      </svg>
+      <svg className="cc-tech-star" viewBox="0 0 40 40">
+        <path d="M20 1.5L23.7 16.3L38.5 20L23.7 23.7L20 38.5L16.3 23.7L1.5 20L16.3 16.3Z" />
+      </svg>
     </div>
     <section className="cc-ref-hero"><div className="cc-ref-hero-grid"/><div className="cc-ref-hero-inner">
       <div className="cc-ref-hero-copy"><Eyebrow>THE COMPETITIVE CODING ARENA</Eyebrow><h1>Think faster.<br/>Code sharper.<br/><span>Compete beyond.</span></h1><p>The real-time multiplayer coding arena where developers clash, iterate with Socratic AI, and prove their skills.</p><div className="cc-ref-hero-actions"><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link><Link to="/playground" className="cc-ref-secondary">Launch Sandbox</Link></div></div>
