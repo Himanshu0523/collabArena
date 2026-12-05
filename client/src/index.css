@@ -1353,3 +1353,45 @@ body {
   .cc-neon-card-star { animation: none; }
   .cc-ref-feature.cc-neon-feature:hover { transform: none; }
 }
+
+
+/* Launch polish: quiet the hero wallpaper behind the headline. */
+.cc-ref-hero { position: relative; isolation: isolate; }
+.cc-ref-hero::after {
+  content: ""; position: absolute; z-index: 0; inset: 0; pointer-events: none;
+  background: radial-gradient(ellipse 78% 105% at 19% 48%, rgba(3,7,10,.82) 0%, rgba(3,7,10,.55) 42%, rgba(3,7,10,.12) 76%, transparent 100%);
+}
+.cc-ref-hero-inner { position: relative; z-index: 1; }
+.cc-tech-beams { opacity: .48; }
+.cc-tech-grid { opacity: .58; }
+.cc-tech-traces { opacity: .52; }
+
+/* The hero mockup is a duel, not a four-player leaderboard. */
+.cc-ref-duel-player { display:grid; grid-template-columns:1fr auto; gap:5px 8px; margin:12px 0 14px; align-items:center; }
+.cc-ref-duel-player>div { display:flex; align-items:baseline; gap:7px; min-width:0; }
+.cc-ref-duel-player>div b { color:#e5f7f1; font-size:9px; }
+.cc-ref-duel-player>div small { color:#7e9a96; font-size:7px; }
+.cc-ref-duel-player>span { grid-column:1/2; display:block; height:5px; overflow:hidden; border-radius:9px; background:rgba(255,255,255,.08); }
+.cc-ref-duel-player>span i { display:block; height:100%; border-radius:inherit; background:linear-gradient(90deg,#20c997,#80f3d0); box-shadow:0 0 10px rgba(32,201,151,.35); }
+.cc-ref-duel-player:nth-of-type(3)>span i { background:linear-gradient(90deg,#8066e8,#c2a8ff); box-shadow:0 0 10px rgba(128,102,232,.3); }
+.cc-ref-duel-player>strong { grid-column:2; grid-row:2; color:#a8c9bf; font:8px ui-monospace,monospace; }
+
+/* Interactive Socratic hint preview: progressive guidance, never a pasted solution. */
+.cc-ref-coach-preview { display:grid; grid-template-columns:minmax(0,1fr) auto; gap:12px 20px; align-items:center; margin-top:18px; padding:15px 17px; border:1px solid rgba(154,123,255,.3); border-radius:10px; background:linear-gradient(115deg,rgba(34,25,67,.76),rgba(10,17,31,.86)); box-shadow:inset 0 1px rgba(255,255,255,.04),0 12px 28px rgba(0,0,0,.16); }
+.cc-ref-coach-preview-head { grid-column:1/-1; display:flex; justify-content:space-between; gap:10px; color:#c8b6ff; font:8px ui-monospace,monospace; letter-spacing:.1em; }
+.cc-ref-coach-preview-head span { display:inline-flex; align-items:center; gap:7px; }
+.cc-ref-coach-preview-head b { color:#8de7ca; font-size:7px; }
+.cc-ref-coach-prompt { display:grid; gap:4px; }
+.cc-ref-coach-prompt span { color:#7f8ba7; font:7px ui-monospace,monospace; letter-spacing:.1em; }
+.cc-ref-coach-prompt strong { color:#e9e3ff; font-size:11px; }
+.cc-ref-coach-hint { grid-column:1; margin:0; color:#c6c4df; font-size:10px; line-height:1.6; }
+.cc-ref-coach-preview-foot { grid-column:2; grid-row:2/span 2; display:grid; justify-items:end; gap:9px; }
+.cc-ref-coach-preview-foot>span { color:#8490a9; font:8px ui-monospace,monospace; }
+.cc-ref-coach-preview-foot button { display:inline-flex; align-items:center; gap:5px; padding:7px 9px; border:1px solid rgba(167,139,250,.35); border-radius:6px; background:rgba(139,92,246,.12); color:#e0d5ff; font-size:8px; font-weight:650; cursor:pointer; transition:background .2s,border-color .2s; }
+.cc-ref-coach-preview-foot button:hover { border-color:rgba(196,181,253,.7); background:rgba(139,92,246,.22); }
+.cc-ref-coach-preview-foot button:focus-visible { outline:2px solid #c4b5fd; outline-offset:3px; }
+@media(max-width:640px) {
+  .cc-ref-coach-preview { grid-template-columns:1fr; gap:9px; padding:12px; }
+  .cc-ref-coach-preview-head,.cc-ref-coach-hint { grid-column:1; }
+  .cc-ref-coach-preview-foot { grid-column:1; grid-row:auto; display:flex; justify-content:space-between; align-items:center; }
+}
