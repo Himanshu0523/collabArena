@@ -1489,3 +1489,94 @@ body {
     height: 64px;
   }
 }
+
+
+/* Hero-to-capabilities transition: dissolve the circuit wallpaper instead of cutting it. */
+.cc-ref-hero {
+  position: relative;
+  isolation: isolate;
+  overflow: clip;
+  background: transparent;
+}
+.cc-ref-hero::before {
+  content: "";
+  position: absolute;
+  z-index: 0;
+  inset: auto 0 -1px;
+  height: clamp(120px, 18vw, 210px);
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    rgba(7, 11, 14, 0) 0%,
+    rgba(7, 11, 14, .52) 42%,
+    rgba(7, 11, 14, .88) 76%,
+    #070b0e 100%
+  );
+}
+.cc-ref-hero::after {
+  z-index: 0;
+}
+.cc-ref-hero-inner {
+  position: relative;
+  z-index: 1;
+}
+.cc-ref-feature-section {
+  position: relative;
+  isolation: isolate;
+  padding-top: clamp(64px, 8vw, 100px);
+  background: #070b0e;
+}
+.cc-ref-feature-section::before {
+  content: "";
+  position: absolute;
+  z-index: -1;
+  inset: 0 0 auto;
+  height: 150px;
+  pointer-events: none;
+  background: linear-gradient(
+    to bottom,
+    #070b0e 0%,
+    rgba(7, 11, 14, .84) 35%,
+    rgba(7, 11, 14, .38) 72%,
+    rgba(7, 11, 14, 0) 100%
+  );
+}
+.cc-ref-feature-section > .cc-ref-container {
+  position: relative;
+  z-index: 1;
+}
+
+/* Quiet the circuit artwork; no raster text should compete with page content. */
+.cc-tech-traces {
+  opacity: .16 !important;
+  filter: blur(1.35px);
+}
+.cc-tech-grid {
+  opacity: .28 !important;
+}
+.cc-tech-beams {
+  opacity: .3 !important;
+}
+
+/* The old wallpaper sparkle is not part of the current visual system. */
+.cc-tech-star {
+  display: none !important;
+}
+
+@media (max-width: 640px) {
+  .cc-ref-hero::before {
+    height: 150px;
+  }
+  .cc-ref-feature-section {
+    padding-top: 58px;
+  }
+  .cc-ref-feature-section::before {
+    height: 110px;
+  }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  .cc-tech-traces {
+    filter: none;
+  }
+}
