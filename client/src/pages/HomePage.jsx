@@ -241,7 +241,7 @@ export default function HomePage() {
       <HeroPreview/>
     </div></section>
 
-    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle title="Everything to level up" copy="Six focused tools for live competition, deliberate practice, and developer growth."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div><SocraticHintDemo/></div></section>
+    <section className="cc-ref-section cc-ref-feature-section"><div className="cc-ref-container"><SectionTitle eyebrow="CORE CAPABILITIES" title="Everything to level up" copy="Six focused tools for live competition, deliberate practice, and developer growth."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div><SocraticHintDemo/></div></section>
 
     <section className="cc-ref-section cc-ref-live-section"><div className="cc-ref-container"><SectionTitle tag="● LIVE" title="What's happening right now"/><div className="cc-ref-live-grid"><LiveMatchCard/><ChallengeCard/><PulseCard/></div></div></section>
 
