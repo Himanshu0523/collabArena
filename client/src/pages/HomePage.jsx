@@ -36,7 +36,7 @@ const codeSamples = {
     '        best = max(best, current)',
     '    return best',
     '',
-    'nums = [-2, 1, -3, 4, -1, 2, 1]'
+    'nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4]'
   ],
   JavaScript: [
     'function maxSubArray(nums) {',
@@ -47,7 +47,7 @@ const codeSamples = {
     '  }',
     '  return best;',
     '}',
-    'const nums = [-2, 1, -3, 4, -1, 2, 1];'
+    'const nums = [-2, 1, -3, 4, -1, 2, 1, -5, 4];'
   ],
 };
 
@@ -67,8 +67,8 @@ function HeroPreview() {
         <div className="cc-ref-clash-head"><div><span>LIVE MATCH INTERFACE</span><h3>1v1 Clash View</h3></div><span className="cc-ref-close">×</span></div>
         <div className="cc-ref-clash-grid">
           <div className="cc-ref-leader">
-            <div className="cc-ref-mini-title">HEAD-TO-HEAD</div>
-            {[{ name: 'You', rating: '1,842 ELO', progress: 78 }, { name: 'Rival', rating: '1,816 ELO', progress: 64 }].map((player) => <div className="cc-ref-duel-player" key={player.name}><div><b>{player.name}</b><small>{player.rating}</small></div><span><i style={{ width: player.progress + '%' }} /></span><strong>{player.progress}%</strong></div>)}
+            <div className="cc-ref-mini-title">MATCH PROGRESS</div>
+            {[{ name: 'You', rating: '1,842 ELO', progress: 84 }, { name: 'Opponent', rating: '1,816 ELO', progress: 52 }].map((player) => <div className="cc-ref-duel-player" key={player.name}><div><b>{player.name}</b><small>{player.rating}</small></div><span><i style={{ width: player.progress + '%' }} /></span><strong>{player.progress}%</strong></div>)}
             <div className="cc-ref-score"><span>Elixir / C++</span><span>Code feed</span><div className="cc-ref-score-numbers"><b>52%</b><b>84%</b></div><div className="cc-ref-bars">{[20, 34, 26, 50, 43, 62, 40, 75, 54, 82, 65, 94, 73, 60, 88, 70].map((v, i) => <i key={i} style={{ height: v + '%' }} />)}</div></div>
           </div>
           <div className="cc-ref-match-side"><div className="cc-ref-timer"><div>04:12</div><span>Matching Timer</span></div><div className="cc-ref-code"><b>Binary Search · JavaScript</b><code><i>function</i> search(nums, target) {'{'}<br/>&nbsp; <i>let</i> left = 0, right = nums.length - 1;<br/>&nbsp; <i>while</i> (left &lt;= right) {'{'}<br/>&nbsp;&nbsp; <i>const</i> mid = left + ((right - left) &gt;&gt; 1);<br/>&nbsp;&nbsp; <i>if</i> (nums[mid] === target) <i>return</i> mid;<br/>&nbsp;&nbsp; nums[mid] &lt; target ? left = mid + 1 : right = mid - 1;<br/>&nbsp; {'}'}<br/>&nbsp; <i>return</i> -1;<br/>{'}'}</code></div></div>
@@ -165,9 +165,21 @@ function OnboardingDiagram() {
 }
 
 function DeveloperShowcase() {
-  return <div className="cc-ref-developer-grid">
-    <article className="cc-ref-developer-main"><div className="cc-ref-dev-avatar"><Code2 size={30}/></div><div className="cc-ref-dev-copy"><span>YOUR DEVELOPER SPACE</span><h3>Make your progress visible.</h3><p>Build a profile around the problems you solve, the skills you sharpen, and the sessions you complete.</p><div className="cc-ref-dev-tags"><i>React</i><i>C++</i><i>Problem Solving</i></div></div></article>
-    <article className="cc-ref-dev-social"><div className="cc-ref-social-top"><span>⌘</span><span>DEMO PROFILE</span></div><h3>const progress = practice();</h3><p>Consistency compounds.</p><div className="cc-ref-social-bottom"><span className="cc-ref-avatar">AD</span><div><b>Alex_Dev</b><small>Sample developer workspace</small></div><Sparkles size={17}/></div></article>
+  return <div className="cc-ref-developer-showcase">
+    <article className="cc-ref-developer-main">
+      <div className="cc-ref-dev-avatar"><Code2 size={30}/></div>
+      <div className="cc-ref-dev-copy">
+        <span>YOUR DEVELOPER SPACE</span>
+        <h3>Make your progress visible.</h3>
+        <p>Build a profile around the problems you solve, the skills you sharpen, and the sessions you complete.</p>
+        <div className="cc-ref-dev-tags"><i>React</i><i>C++</i><i>Problem Solving</i></div>
+      </div>
+    </article>
+    <div className="cc-ref-proof-grid" aria-label="CodeArena platform capabilities">
+      <article className="cc-ref-proof-card"><span>01 / COMPETE</span><strong>Live 1v1 arena</strong><p>Face one opponent on the same coding challenge.</p></article>
+      <article className="cc-ref-proof-card"><span>02 / LEARN</span><strong>Socratic guidance</strong><p>Progressive reasoning hints that keep the solution yours.</p></article>
+      <article className="cc-ref-proof-card"><span>03 / BUILD</span><strong>30+ languages</strong><p>Practice in the language that fits your workflow.</p></article>
+    </div>
   </div>;
 }
 
@@ -223,9 +235,6 @@ export default function HomePage() {
           <circle cx="430" cy="112" r="2"/><circle cx="156" cy="884" r="2"/>
         </g>
       </svg>
-      <svg className="cc-tech-star" viewBox="0 0 40 40">
-        <path d="M20 1.5L23.7 16.3L38.5 20L23.7 23.7L20 38.5L16.3 23.7L1.5 20L16.3 16.3Z" />
-      </svg>
     </div>
     <section className="cc-ref-hero"><div className="cc-ref-hero-grid"/><div className="cc-ref-hero-inner">
       <div className="cc-ref-hero-copy"><Eyebrow>THE COMPETITIVE CODING ARENA</Eyebrow><h1>Think faster.<br/>Code sharper.<br/><span>Compete beyond.</span></h1><p>The real-time multiplayer coding arena where developers clash, iterate with Socratic AI, and prove their skills.</p><div className="cc-ref-hero-actions"><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link><Link to="/playground" className="cc-ref-secondary">Launch Sandbox</Link></div></div>
@@ -240,6 +249,6 @@ export default function HomePage() {
 
     <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle title="Built for Visible Progress" copy="Turn completed sessions, problem-solving patterns, and skills into a developer profile that reflects your work."/><DeveloperShowcase/></div></section>
 
-    <section className="cc-ref-cta-wrap"><div className="cc-ref-container"><div className="cc-ref-cta"><div><h2>Ready to enter the arena?</h2></div><div className="cc-ref-cta-action"><div><b>BUILD</b><small>your next streak</small></div><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
+    <section className="cc-ref-cta-wrap"><div className="cc-ref-container"><div className="cc-ref-cta"><div><span>JOIN THE ARENA</span><h2>Ready to enter the arena?</h2></div><div className="cc-ref-cta-action"><div><b>BUILD</b><small>your next streak</small></div><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
   </main>;
 }
