@@ -15,9 +15,40 @@ const features = [
 ];
 
 const codeSamples = {
-  'C++': ['#include <bits/stdc++.h>', 'using namespace std;', 'int main() {', '  vector<int> nums = {2, 7, 11};', '  // reason through the edge cases', '  return 0;', '}'],
-  Python: ['def solve(nums):', '    seen = {}', '    for index, value in enumerate(nums):', '        # preserve the invariant', '        seen[value] = index', '    return seen'],
-  JavaScript: ['function solve(nums) {', '  const seen = new Map();', '  for (const [index, value] of nums.entries()) {', '    // validate every edge case', '    seen.set(value, index);', '  }', '}'],
+  'C++': [
+    '#include <bits/stdc++.h>',
+    'using namespace std;',
+    'int maxSubArray(vector<int>& nums) {',
+    '  int best = nums[0], current = nums[0];',
+    '  for (int i = 1; i < nums.size(); ++i) {',
+    '    current = max(nums[i], current + nums[i]);',
+    '    best = max(best, current);',
+    '  }',
+    '  return best;',
+    '}',
+    'vector<int> nums = {-2, 1, -3, 4, -1, 2, 1};'
+  ],
+  Python: [
+    'def max_sub_array(nums):',
+    '    best = current = nums[0]',
+    '    for value in nums[1:]:',
+    '        current = max(value, current + value)',
+    '        best = max(best, current)',
+    '    return best',
+    '',
+    'nums = [-2, 1, -3, 4, -1, 2, 1]'
+  ],
+  JavaScript: [
+    'function maxSubArray(nums) {',
+    '  let best = nums[0], current = nums[0];',
+    '  for (const value of nums.slice(1)) {',
+    '    current = Math.max(value, current + value);',
+    '    best = Math.max(best, current);',
+    '  }',
+    '  return best;',
+    '}',
+    'const nums = [-2, 1, -3, 4, -1, 2, 1];'
+  ],
 };
 
 function Eyebrow({ children, tag }) {
@@ -25,7 +56,7 @@ function Eyebrow({ children, tag }) {
 }
 
 function SectionTitle({ eyebrow, tag, title, copy }) {
-  return <header className="cc-ref-section-title"><Eyebrow tag={tag}>{eyebrow}</Eyebrow><h2>{title}</h2>{copy && <p>{copy}</p>}</header>;
+  return <header className="cc-ref-section-title">{(eyebrow || tag) && <Eyebrow tag={tag}>{eyebrow}</Eyebrow>}<h2>{title}</h2>{copy && <p>{copy}</p>}</header>;
 }
 
 function HeroPreview() {
@@ -36,11 +67,11 @@ function HeroPreview() {
         <div className="cc-ref-clash-head"><div><span>LIVE MATCH INTERFACE</span><h3>1v1 Clash View</h3></div><span className="cc-ref-close">×</span></div>
         <div className="cc-ref-clash-grid">
           <div className="cc-ref-leader">
-            <div className="cc-ref-mini-title">Active Leaderboard</div>
-            {[78, 62, 91, 68].map((width, i) => <div className="cc-ref-rank" key={i}><b>{i + 1}</b><span><i style={{ width: width + '%' }} /></span></div>)}
+            <div className="cc-ref-mini-title">HEAD-TO-HEAD</div>
+            {[{ name: 'You', rating: '1,842 ELO', progress: 78 }, { name: 'Rival', rating: '1,816 ELO', progress: 64 }].map((player) => <div className="cc-ref-duel-player" key={player.name}><div><b>{player.name}</b><small>{player.rating}</small></div><span><i style={{ width: player.progress + '%' }} /></span><strong>{player.progress}%</strong></div>)}
             <div className="cc-ref-score"><span>Elixir / C++</span><span>Code feed</span><div className="cc-ref-score-numbers"><b>52%</b><b>84%</b></div><div className="cc-ref-bars">{[20, 34, 26, 50, 43, 62, 40, 75, 54, 82, 65, 94, 73, 60, 88, 70].map((v, i) => <i key={i} style={{ height: v + '%' }} />)}</div></div>
           </div>
-          <div className="cc-ref-match-side"><div className="cc-ref-timer"><div>04:12</div><span>Matching Timer</span></div><div className="cc-ref-code"><b>Code feed</b><code><i>const</i> result = solve(input);<br/><i>if</i> (result.valid) {'{'}<br/>&nbsp; submit(result);<br/>{'}'}</code></div></div>
+          <div className="cc-ref-match-side"><div className="cc-ref-timer"><div>04:12</div><span>Matching Timer</span></div><div className="cc-ref-code"><b>Binary Search · JavaScript</b><code><i>function</i> search(nums, target) {'{'}<br/>&nbsp; <i>let</i> left = 0, right = nums.length - 1;<br/>&nbsp; <i>while</i> (left &lt;= right) {'{'}<br/>&nbsp;&nbsp; <i>const</i> mid = left + ((right - left) &gt;&gt; 1);<br/>&nbsp;&nbsp; <i>if</i> (nums[mid] === target) <i>return</i> mid;<br/>&nbsp;&nbsp; nums[mid] &lt; target ? left = mid + 1 : right = mid - 1;<br/>&nbsp; {'}'}<br/>&nbsp; <i>return</i> -1;<br/>{'}'}</code></div></div>
         </div>
         <div className="cc-ref-preview-note">Illustrative interface · Connect to enter a live match</div>
       </div>
@@ -110,7 +141,7 @@ function LiveMatchCard() {
 function ChallengeCard() {
   const [language, setLanguage] = useState('C++');
   return <article className="cc-ref-challenge">
-    <div className="cc-ref-challenge-head"><div><h3>Maximum Subarray</h3><p>Extra-large Card of the Day</p></div><span>MED</span></div>
+    <div className="cc-ref-challenge-head"><div><h3>Maximum Subarray</h3><p>Kadane’s algorithm · O(n)</p></div><span>MED</span></div>
     <div className="cc-ref-language-tabs">{Object.keys(codeSamples).map(lang => <button type="button" key={lang} onClick={() => setLanguage(lang)} className={language === lang ? 'active' : ''}>{lang}</button>)}</div>
     <div className="cc-ref-code-window">{codeSamples[language].map((line, i) => <div key={line}><b>{String(i + 1).padStart(2, '0')}</b><code>{line}</code></div>)}</div>
     <Link to="/problems" className="cc-ref-accept">Explore Challenge <ArrowUpRight size={14}/></Link>
@@ -136,8 +167,25 @@ function OnboardingDiagram() {
 function DeveloperShowcase() {
   return <div className="cc-ref-developer-grid">
     <article className="cc-ref-developer-main"><div className="cc-ref-dev-avatar"><Code2 size={30}/></div><div className="cc-ref-dev-copy"><span>YOUR DEVELOPER SPACE</span><h3>Make your progress visible.</h3><p>Build a profile around the problems you solve, the skills you sharpen, and the sessions you complete.</p><div className="cc-ref-dev-tags"><i>React</i><i>C++</i><i>Problem Solving</i></div></div></article>
-    <article className="cc-ref-dev-social"><div className="cc-ref-social-top"><span>⌘</span><span>PROFILE / ACTIVITY</span></div><h3>const progress = practice();</h3><p>Consistency compounds.</p><div className="cc-ref-social-bottom"><span className="cc-ref-avatar">DEV</span><div><b>Your profile</b><small>Developer workspace</small></div><Sparkles size={17}/></div></article>
+    <article className="cc-ref-dev-social"><div className="cc-ref-social-top"><span>⌘</span><span>DEMO PROFILE</span></div><h3>const progress = practice();</h3><p>Consistency compounds.</p><div className="cc-ref-social-bottom"><span className="cc-ref-avatar">AD</span><div><b>Alex_Dev</b><small>Sample developer workspace</small></div><Sparkles size={17}/></div></article>
   </div>;
+}
+
+function SocraticHintDemo() {
+  const hints = [
+    'What information would you keep as you scan the array from left to right?',
+    'Can the best subarray ending here be described using the previous position?',
+    'When is extending the current range worse than starting a new one?'
+  ];
+  const [hintIndex, setHintIndex] = useState(0);
+  const isLastHint = hintIndex === hints.length - 1;
+
+  return <aside className="cc-ref-coach-preview" aria-label="Interactive Socratic AI hint preview">
+    <div className="cc-ref-coach-preview-head"><span><Sparkles size={15}/> SOCRATIC COACH / LIVE PREVIEW</span><b>NO SPOILERS</b></div>
+    <div className="cc-ref-coach-prompt"><span>YOU’RE WORKING ON</span><strong>Maximum Subarray</strong></div>
+    <p className="cc-ref-coach-hint" aria-live="polite">“{hints[hintIndex]}”</p>
+    <div className="cc-ref-coach-preview-foot"><span>Hint {hintIndex + 1} of {hints.length}</span><button type="button" onClick={() => setHintIndex(isLastHint ? 0 : hintIndex + 1)}>{isLastHint ? 'Restart hint path' : 'Ask for another hint'} <ArrowUpRight size={13}/></button></div>
+  </aside>;
 }
 
 export default function HomePage() {
@@ -184,14 +232,14 @@ export default function HomePage() {
       <HeroPreview/>
     </div></section>
 
-    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Feature 1" tag="FEATURE 01" title="Everything to level up" copy="Six focused tools for live competition, deliberate practice, and developer growth."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div></div></section>
+    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle title="Everything to level up" copy="Six focused tools for live competition, deliberate practice, and developer growth."/><div className="cc-ref-feature-grid">{features.map((item, i) => <FeatureCard key={item.title} item={item} index={i}/>)}</div><SocraticHintDemo/></div></section>
 
-    <section className="cc-ref-section cc-ref-live-section"><div className="cc-ref-container"><SectionTitle eyebrow="Feature 2" tag="● LIVE" title="What's happening right now"/><div className="cc-ref-live-grid"><LiveMatchCard/><ChallengeCard/><PulseCard/></div></div></section>
+    <section className="cc-ref-section cc-ref-live-section"><div className="cc-ref-container"><SectionTitle tag="● LIVE" title="What's happening right now"/><div className="cc-ref-live-grid"><LiveMatchCard/><ChallengeCard/><PulseCard/></div></div></section>
 
-    <section className="cc-ref-section cc-ref-steps-section"><div className="cc-ref-container"><SectionTitle eyebrow="Section 3" title={<>Up and running<br/>in 60 seconds</>} copy="Steps to enter the arena, connect, and start competing."/><OnboardingDiagram/></div></section>
+    <section className="cc-ref-section cc-ref-steps-section"><div className="cc-ref-container"><SectionTitle title={<>Up and running<br/>in 60 seconds</>} copy="Steps to enter the arena, connect, and start competing."/><OnboardingDiagram/></div></section>
 
-    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle eyebrow="Section 4" title="Loved by Developers"/><DeveloperShowcase/></div></section>
+    <section className="cc-ref-section"><div className="cc-ref-container"><SectionTitle title="Built for Visible Progress" copy="Turn completed sessions, problem-solving patterns, and skills into a developer profile that reflects your work."/><DeveloperShowcase/></div></section>
 
-    <section className="cc-ref-cta-wrap"><div className="cc-ref-container"><div className="cc-ref-cta"><div><span>THE CTA & GAMER LOBBY INVITATION?</span><h2>Ready to enter the arena?</h2></div><div className="cc-ref-cta-action"><div><b>BUILD</b><small>your next streak</small></div><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
+    <section className="cc-ref-cta-wrap"><div className="cc-ref-container"><div className="cc-ref-cta"><div><h2>Ready to enter the arena?</h2></div><div className="cc-ref-cta-action"><div><b>BUILD</b><small>your next streak</small></div><Link to="/register" className="cc-ref-primary">Enter Arena <ArrowUpRight size={15}/></Link></div></div></div></section>
   </main>;
 }
