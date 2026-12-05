@@ -1395,3 +1395,97 @@ body {
   .cc-ref-coach-preview-head,.cc-ref-coach-hint { grid-column:1; }
   .cc-ref-coach-preview-foot { grid-column:1; grid-row:auto; display:flex; justify-content:space-between; align-items:center; }
 }
+
+
+/* Final viewport polish: opaque sticky navigation and unclipped profile content. */
+.cc-nav-wrap {
+  z-index: 100;
+  background: rgba(4, 16, 20, .97);
+  -webkit-backdrop-filter: blur(18px);
+  backdrop-filter: blur(18px);
+}
+.cc-nav {
+  background: rgba(8, 27, 32, .98);
+}
+.cc-ref-developer-grid,
+.cc-ref-developer-showcase,
+.cc-ref-proof-grid,
+.cc-ref-dev-social {
+  min-width: 0;
+}
+.cc-ref-developer-grid {
+  align-items: stretch;
+}
+.cc-ref-dev-social {
+  overflow: hidden;
+}
+.cc-ref-social-bottom {
+  min-width: 0;
+  gap: 10px;
+}
+.cc-ref-social-bottom div {
+  min-width: 0;
+}
+.cc-ref-social-bottom small {
+  overflow-wrap: anywhere;
+}
+.cc-ref-developer-showcase {
+  display: grid;
+  gap: 14px;
+}
+.cc-ref-proof-grid {
+  display: grid;
+  grid-template-columns: repeat(3, minmax(0, 1fr));
+  gap: 12px;
+}
+.cc-ref-proof-card {
+  min-width: 0;
+  padding: 15px 16px;
+  border: 1px solid rgba(80, 218, 176, .2);
+  border-radius: 9px;
+  background: linear-gradient(145deg, rgba(12, 34, 39, .94), rgba(8, 22, 30, .96));
+}
+.cc-ref-proof-card span {
+  display: block;
+  margin-bottom: 10px;
+  color: #6eddbb;
+  font: 8px ui-monospace, monospace;
+  letter-spacing: .1em;
+}
+.cc-ref-proof-card strong {
+  display: block;
+  color: #e9f8f1;
+  font-size: 12px;
+}
+.cc-ref-proof-card p {
+  margin: 6px 0 0;
+  color: #9aadaa;
+  font-size: 9px;
+  line-height: 1.6;
+}
+.cc-ref-cta>div:first-child>span {
+  display: inline-block;
+  margin-bottom: 4px;
+  color: #a5f3d8;
+  font: 700 8px ui-monospace, monospace;
+  letter-spacing: .14em;
+}
+@media (max-width: 900px) {
+  .cc-ref-proof-grid {
+    grid-template-columns: 1fr;
+  }
+}
+@media (max-width: 640px) {
+  .cc-nav-wrap {
+    background: rgba(4, 16, 20, .985);
+  }
+  .cc-ref-developer-main {
+    align-items: flex-start;
+    gap: 12px;
+    padding: 15px;
+  }
+  .cc-ref-dev-avatar {
+    width: 54px;
+    height: 64px;
+  }
+}
