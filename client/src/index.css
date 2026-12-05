@@ -841,7 +841,7 @@ body {
 }
 
 .cc-tech-art {
-  z-index: 1;
+  z-index: 2;
   background-image:
     linear-gradient(
       180deg,
@@ -881,7 +881,7 @@ body {
 /* CodeCollab Arena — animated radial glow layer */
 .cc-tech-glow {
   position: absolute;
-  z-index: 2;
+  z-index: 1;
   display: block;
   border-radius: 50%;
   pointer-events: none;
