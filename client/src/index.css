@@ -1115,3 +1115,12 @@ body {
   position: relative;
   z-index: 6;
 }
+
+
+/* Remove the solid dark backing; keep the decorative neon layers transparent. */
+.cc-reference-home {
+  background: transparent !important;
+}
+.cc-tech-base {
+  background: transparent !important;
+}
