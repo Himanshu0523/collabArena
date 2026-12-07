@@ -31,7 +31,7 @@ export default function LoginPage() {
   };
 
   return (
-    <main className="relative isolate min-h-screen overflow-hidden bg-[#07131b] px-4 py-8 text-slate-100 sm:px-6 lg:px-8">
+    <main className="relative isolate min-h-[100svh] overflow-x-hidden overflow-y-auto bg-[#07131b] px-3 py-4 text-slate-100 sm:px-6 sm:py-6 lg:px-8 lg:py-8">
       <div aria-hidden="true" className="pointer-events-none absolute inset-0 -z-10 overflow-hidden">
         <div className="absolute -left-40 top-1/3 h-96 w-96 rounded-full bg-emerald-500/10 blur-[120px]" />
         <div className="absolute -right-24 -top-28 h-[30rem] w-[30rem] rounded-full bg-teal-400/10 blur-[130px]" />
@@ -40,14 +40,14 @@ export default function LoginPage() {
         <div className="absolute bottom-0 left-1/3 h-px w-1/2 bg-gradient-to-r from-transparent via-emerald-400/30 to-transparent" />
       </div>
 
-      <div className="mx-auto grid min-h-[calc(100vh-4rem)] w-full max-w-6xl overflow-hidden rounded-[28px] border border-white/10 bg-slate-900/35 shadow-[0_30px_100px_rgba(0,0,0,.38)] backdrop-blur-xl lg:grid-cols-[1.08fr_.92fr]">
-        <section className="relative flex flex-col justify-between border-b border-white/10 p-7 sm:p-10 lg:border-b-0 lg:border-r lg:p-12">
+      <div className="mx-auto grid min-h-[calc(100svh-2rem)] w-full max-w-6xl overflow-hidden rounded-2xl sm:rounded-[28px] border border-white/10 bg-slate-900/35 shadow-[0_30px_100px_rgba(0,0,0,.38)] backdrop-blur-xl lg:grid-cols-[1.08fr_.92fr]">
+        <section className="relative flex flex-col justify-between border-b border-white/10 p-5 sm:p-8 md:p-10 lg:border-b-0 lg:border-r lg:p-12">
           <Link to="/" className="inline-flex w-fit items-center gap-3 rounded-xl focus-visible:outline-none focus-visible:ring-2 focus-visible:ring-emerald-400">
             <span className="grid h-11 w-11 place-items-center rounded-xl border border-emerald-300/30 bg-emerald-400/10 text-emerald-300 shadow-[0_0_28px_rgba(16,185,129,.2)]"><Code2 size={25} strokeWidth={2.5} /></span>
             <span className="text-xl font-bold tracking-tight">CodeCollab <span className="text-emerald-300">Arena</span></span>
           </Link>
 
-          <div className="py-12 lg:py-16">
+          <div className="py-8 sm:py-10 lg:py-16">
             <div className="mb-5 inline-flex items-center gap-2 rounded-full border border-emerald-300/20 bg-emerald-300/[0.07] px-3 py-1.5 text-xs font-medium tracking-wide text-emerald-200"><span className="h-1.5 w-1.5 rounded-full bg-emerald-400 shadow-[0_0_10px_#34d399]" /> THE COMPETITIVE CODING ARENA</div>
             <h1 className="max-w-xl text-4xl font-semibold leading-[1.12] tracking-tight text-white sm:text-5xl">Think faster.<br /><span className="bg-gradient-to-r from-emerald-300 via-teal-300 to-cyan-300 bg-clip-text text-transparent">Battle smarter.</span></h1>
             <p className="mt-5 max-w-lg text-base leading-7 text-slate-400 sm:text-lg">Sign in to challenge developers, sharpen your problem-solving, and build momentum one match at a time.</p>
@@ -65,8 +65,8 @@ export default function LoginPage() {
           <div className="flex items-center gap-2 text-xs text-slate-500"><ShieldCheck size={14} className="text-emerald-400" /> Secure sign-in · Your progress stays yours</div>
         </section>
 
-        <section className="flex items-center justify-center p-5 sm:p-9 lg:p-12">
-          <div className="w-full max-w-md rounded-2xl border border-emerald-200/20 bg-slate-800/55 p-6 shadow-[0_0_55px_rgba(16,185,129,.08),inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-2xl sm:p-8">
+        <section className="flex min-w-0 items-start justify-center p-3 sm:p-6 md:p-8 lg:items-center lg:p-10 xl:p-12">
+          <div className="w-full min-w-0 max-w-md rounded-2xl border border-emerald-200/20 bg-slate-800/55 p-6 shadow-[0_0_55px_rgba(16,185,129,.08),inset_0_1px_0_rgba(255,255,255,.08)] backdrop-blur-2xl sm:p-8">
             <div className="mb-7 text-center">
               <div className="mx-auto mb-4 grid h-12 w-12 place-items-center rounded-2xl border border-emerald-300/30 bg-emerald-300/10 text-emerald-300"><Sparkles size={22} /></div>
               <h2 className="text-2xl font-semibold tracking-tight text-white">Welcome back</h2>
